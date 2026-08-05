@@ -1,5 +1,10 @@
 export type Lang = "ar" | "en";
 
+/** The locale a pathname belongs to — Arabic lives under the /ar prefix. */
+export function langFromPath(pathname: string): Lang {
+  return pathname === "/ar" || pathname.startsWith("/ar/") ? "ar" : "en";
+}
+
 export const dict = {
   ar: {
     nav: { home: "الرئيسية", about: "عني", roadmap: "المسيرة", achievements: "الإنجازات", projects: "المشاريع", contact: "تواصل" },

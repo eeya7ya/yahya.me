@@ -1,9 +1,11 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import { useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { dict, type Lang } from "@/lib/i18n";
+import { dict, langFromPath, type Lang } from "@/lib/i18n";
+import { useHtmlLang } from "@/components/LangProvider";
+import { titleFor } from "@/lib/seo";
 import Hero from "./slides/Hero";
 import About from "./slides/About";
 import Roadmap from "./slides/Roadmap";
@@ -42,14 +44,22 @@ function scrollableAncestor(target: EventTarget | null): HTMLElement | null {
 }
 
 export default function Deck({ content, roadmap, achievements, projects, initialLang = "en" }: Props) {
-  const router = useRouter();
-  const [lang, setLang] = useState<Lang>(initialLang);
+  // The URL is the single source of truth for the language — no second copy in
+  // component state to drift out of sync, so back/forward and a shared link always
+  // agree with what is on screen.
+  const pathname = usePathname();
+  const lang: Lang = pathname ? langFromPath(pathname) : initialLang;
+
   const toggleLang = useCallback(() => {
     const next: Lang = lang === "ar" ? "en" : "ar";
-    setLang(next);
-    // Sync the URL so server-rendered <html lang> stays correct on reload/share.
-    router.replace(next === "ar" ? "/ar" : "/");
-  }, [lang, router]);
+    // Deliberately the native History API and not router.replace(): "/" and "/ar"
+    // are separate route segments, so a router navigation would refetch the
+    // sibling route and remount this whole deck — the page visibly rendering a
+    // second time, and the current slide thrown away with it. Next.js folds
+    // pushState/replaceState into its own router state, so this re-renders the
+    // deck in place (usePathname updates) with no request and no remount.
+    window.history.replaceState(null, "", next === "ar" ? "/ar" : "/");
+  }, [lang]);
   const [index, setIndex] = useState(0);
   const [direction, setDirection] = useState(1);
   const lockRef = useRef(false);
@@ -82,11 +92,14 @@ export default function Deck({ content, roadmap, achievements, projects, initial
     [slides.length],
   );
 
-  // keep <html dir> + lang in sync
+  // keep <html dir> + lang in sync (before paint, so the copy never shows in the
+  // wrong direction/font for a frame)
+  useHtmlLang(lang);
+
+  // The toggle no longer navigates, so Next's metadata doesn't re-run — keep the
+  // tab title in the active language ourselves.
   useEffect(() => {
-    const html = document.documentElement;
-    html.lang = lang;
-    html.dir = lang === "ar" ? "rtl" : "ltr";
+    document.title = titleFor("home", lang);
   }, [lang]);
 
   // lock viewport scroll only while the deck is mounted

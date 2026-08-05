@@ -49,6 +49,14 @@ function copyFor(route: Route, lang: Lang): Copy {
   }
 }
 
+// The document title a route ends up with, mirroring `pageMeta` below plus the
+// `%s — Yahya Khaled` template from app/layout.tsx. Used by client code that
+// changes language without navigating, where Next's metadata doesn't re-run.
+export function titleFor(route: Route, lang: Lang): string {
+  const { title } = copyFor(route, lang);
+  return route === "home" ? title : `${title} — Yahya Khaled`;
+}
+
 export function pageMeta(route: Route, lang: Lang, overrides?: Partial<Copy>): Metadata {
   const { title, description } = { ...copyFor(route, lang), ...overrides };
   const canonical = pathFor(lang, route);
