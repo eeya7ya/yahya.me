@@ -49,7 +49,7 @@ function publicUrl(cfg: NonNullable<ReturnType<typeof r2Config>>, key: string) {
 
 // GET /api/admin/upload?name=foo.png&type=image/png&size=12345
 // Returns a presigned PUT URL so the browser uploads directly to R2,
-// bypassing the Vercel serverless 4.5MB request-body limit.
+// bypassing the host's request-body limit (100 MB on Cloudflare).
 export async function GET(req: Request) {
   const cfg = r2Config();
   if (!cfg) {

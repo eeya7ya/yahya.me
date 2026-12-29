@@ -9,7 +9,7 @@ Interactive CV for Yahya Khaled — Electrical Power Engineer.
 - **framer-motion** for the slide-deck transitions
 - **Neon serverless Postgres** + **Drizzle ORM** (CV content)
 - **Cloudflare R2** for media (photo URL is env-configurable)
-- Deployed on **Vercel**
+- Deployed on **Cloudflare Workers** (OpenNext)
 
 ## Layout
 
@@ -49,17 +49,15 @@ Or apply `drizzle/0000_init.sql` directly in the Neon SQL editor.
 
 ## Deployment
 
-### Vercel
-1. Import the repo into Vercel.
-2. Add environment variables:
-   - `DATABASE_URL` — Neon **pooled** connection string
-   - `NEXT_PUBLIC_PHOTO_URL` — public URL of your photo (R2 or any HTTPS URL)
-3. Deploy.
+### Cloudflare Workers
+Cloudflare builds and deploys the site from this repository on every push to
+`main`. The settings, the domain and the move from Vercel are in
+[`docs/CLOUDFLARE.md`](docs/CLOUDFLARE.md).
 
 ### Cloudflare R2 (photo hosting)
 1. Create an R2 bucket and upload your photo.
 2. Either enable the bucket's public `r2.dev` URL or attach a custom domain.
-3. Set `NEXT_PUBLIC_PHOTO_URL` in Vercel to that URL — no redeploy needed if you redeploy the latest build.
+3. Set it as the photo URL in `/admin`. `NEXT_PUBLIC_PHOTO_URL` (a build variable) is only the fallback.
 
 The default fallback photo is the GitHub raw URL of the file in this repo.
 
