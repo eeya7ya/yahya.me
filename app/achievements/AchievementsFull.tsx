@@ -7,6 +7,8 @@ import type { AchievementRow } from "@/lib/schema";
 import type { SiteContent } from "@/lib/settings";
 import { parseAchievementMedia, type AchievementMedia } from "@/lib/achievements";
 import MediaLightbox from "@/components/MediaLightbox";
+import MediaImage from "@/components/MediaImage";
+import { pictures } from "@/lib/media";
 import VideoCover from "@/components/VideoCover";
 
 const ICONS: Record<string, string> = {
@@ -97,12 +99,10 @@ function AchievementCard({
             {cover.type === "video" ? (
               <VideoCover url={cover.url} />
             ) : (
-              /* eslint-disable-next-line @next/next/no-img-element */
-              <img
-                src={cover.url}
+              <MediaImage
+                sources={pictures(cover, "card")}
                 alt={t}
-                loading="eager"
-                decoding="async"
+                loading={index < 4 ? "eager" : "lazy"}
                 className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
               />
             )}
@@ -133,12 +133,16 @@ function AchievementCard({
                 aria-label={`Open media ${idx + 1}`}
                 className="relative shrink-0 size-14 rounded-lg overflow-hidden border border-[var(--color-orange-300)]/50 opacity-80 hover:opacity-100 hover:border-[var(--color-orange-500)] transition"
               >
-                {m.type === "video" ? (
-                  <span className="absolute inset-0 grid place-items-center bg-black text-white text-base">▶</span>
-                ) : (
-                  /* eslint-disable-next-line @next/next/no-img-element */
-                  <img src={m.url} alt="" className="absolute inset-0 size-full object-cover" />
-                )}
+                <MediaImage
+                  sources={pictures(m, "card")}
+                  alt=""
+                  className="absolute inset-0 size-full object-cover"
+                  fallback={
+                    <span className="absolute inset-0 grid place-items-center bg-black text-white text-base">
+                      {m.type === "video" ? "▶" : "📄"}
+                    </span>
+                  }
+                />
               </button>
             ))}
           </div>

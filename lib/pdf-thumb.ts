@@ -8,7 +8,7 @@ type PdfJsModule = typeof import("pdfjs-dist");
 
 let pdfjsPromise: Promise<PdfJsModule> | null = null;
 
-function loadPdfJs(): Promise<PdfJsModule> {
+export function loadPdfJs(): Promise<PdfJsModule> {
   if (!pdfjsPromise) {
     pdfjsPromise = import("pdfjs-dist").then((mod) => {
       mod.GlobalWorkerOptions.workerSrc = WORKER_URL;
@@ -80,26 +80,6 @@ export async function renderPdfFirstPageToJpeg(
   const doc = await pdfjs.getDocument({ data: data.slice(0) }).promise;
   return firstPageToJpeg(doc, opts);
 }
-
-// Renders the first page straight from a URL using HTTP range requests so only
-// the bytes needed for page 1 are fetched — far faster than downloading the
-// whole PDF. Goes through the same-origin proxy (range-capable) to sidestep
-// missing CORS headers on the bucket.
-export async function renderPdfFirstPageFromUrl(
-  url: string,
-  opts: { width?: number; quality?: number } = {},
-): Promise<Blob> {
-  const pdfjs = await loadPdfJs();
-  const proxied = `/api/pdf-proxy?url=${encodeURIComponent(url)}`;
-  const doc = await pdfjs.getDocument({
-    url: proxied,
-    rangeChunkSize: 65536,
-    disableAutoFetch: true,
-    disableStream: false,
-  }).promise;
-  return firstPageToJpeg(doc, opts);
-}
-
 
 // Tries the URL directly first; on CORS / network failure, falls back to the
 // same-origin proxy so PDFs without CORS headers on the bucket can still be

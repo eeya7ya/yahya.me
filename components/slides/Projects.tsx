@@ -8,6 +8,9 @@ import type { ProjectRow } from "@/lib/schema";
 import type { SiteContent } from "@/lib/settings";
 import { parseProjectMedia, type ProjectMedia } from "@/lib/projects";
 import MediaLightbox from "@/components/MediaLightbox";
+import MediaImage from "@/components/MediaImage";
+import PdfCoverPlaceholder from "@/components/PdfCoverPlaceholder";
+import { pictures } from "@/lib/media";
 import VideoCover from "@/components/VideoCover";
 import ViewMoreButton from "@/components/ViewMoreButton";
 
@@ -137,29 +140,16 @@ export default function Projects({
                                 <div className="relative w-full aspect-[16/9] bg-gradient-to-br from-[var(--color-orange-50)] via-white to-[var(--color-orange-100)]/60 overflow-hidden">
                                   {cover.type === "video" ? (
                                     <VideoCover url={cover.url} />
-                                  ) : cover.type === "pdf" ? (
-                                    <div className="absolute inset-0 bg-white">
-                                      {/* Embed the real PDF (first page) instead of a rendered
-                                          picture. Pointer events stay off so a click still opens
-                                          the lightbox. */}
-                                      <iframe
-                                        src={`${cover.url}#toolbar=0&navpanes=0&scrollbar=0&view=FitH&page=1`}
-                                        title={t}
-                                        loading="eager"
-                                        tabIndex={-1}
-                                        className="absolute inset-0 size-full pointer-events-none"
-                                      />
-                                      <span className="absolute top-3 right-3 rounded-full bg-[var(--color-orange-500)] text-white text-[10px] font-semibold tracking-wider uppercase px-2 py-0.5 shadow">PDF</span>
-                                    </div>
                                   ) : (
-                                    /* eslint-disable-next-line @next/next/no-img-element */
-                                    <img
-                                      src={cover.url}
+                                    <MediaImage
+                                      sources={pictures(cover, "card")}
                                       alt={t}
-                                      loading="eager"
-                                      decoding="async"
-                                      className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                                      className={`absolute inset-0 size-full object-cover ${cover.type === "pdf" ? "object-top" : ""} transition-transform duration-700 group-hover:scale-[1.04]`}
+                                      fallback={<PdfCoverPlaceholder url={cover.url} />}
                                     />
+                                  )}
+                                  {cover.type === "pdf" && (
+                                    <span className="absolute top-3 right-3 rounded-full bg-[var(--color-orange-500)] text-white text-[10px] font-semibold tracking-wider uppercase px-2 py-0.5 shadow">PDF</span>
                                   )}
                                   {media.length > 1 && (
                                     <span className="absolute bottom-3 right-3 rounded-full bg-black/55 text-white text-[11px] px-2 py-0.5 backdrop-blur-sm">

@@ -13,10 +13,20 @@ type Upload = {
   complete(parts: Part[]): Promise<unknown>;
   abort(): Promise<void>;
 };
+type StoredFile = {
+  body: ReadableStream;
+  size: number;
+  httpEtag: string;
+  httpMetadata?: { contentType?: string };
+};
 export type MediaBucket = {
+  get(
+    key: string,
+    options?: { range?: { offset: number; length?: number } },
+  ): Promise<StoredFile | null>;
   createMultipartUpload(
     key: string,
-    options?: { httpMetadata?: { contentType?: string } },
+    options?: { httpMetadata?: { contentType?: string; cacheControl?: string } },
   ): Promise<Upload>;
   resumeMultipartUpload(key: string, uploadId: string): Upload;
 };
@@ -41,9 +51,17 @@ export function buildKey(name: string): string {
   return `${Date.now()}-${Math.random().toString(36).slice(2, 8)}-${safeName}`;
 }
 
-/** True only for keys made by buildKey, so a request cannot name another object. */
+/** Every upload gets a new name, so browsers can keep the file for good. */
+export const KEEP = "public, max-age=31536000, immutable";
+
+/** The name of a small picture of `of` (see lib/media.ts), or null for a bad request. */
+export function coverKey(of: string, size: string): string | null {
+  return isUploadKey(of) && (size === "card" || size === "view") ? `${of}.${size}.webp` : null;
+}
+
+/** True only for keys made by buildKey or coverKey, so a request cannot name another object. */
 export function isUploadKey(key: string): boolean {
-  return /^\d{13}-[a-z0-9]{1,6}-[a-zA-Z0-9._-]{1,150}$/.test(key);
+  return /^\d{13}-[a-z0-9]{1,6}-[a-zA-Z0-9._-]{1,150}(\.(card|view)\.webp)?$/.test(key);
 }
 
 export function publicUrl(publicBase: string, key: string): string {

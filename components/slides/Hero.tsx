@@ -1,11 +1,13 @@
 "use client";
 
+import { useState } from "react";
 import { motion } from "framer-motion";
 import type { Lang, Dict } from "@/lib/i18n";
 import { dict } from "@/lib/i18n";
 import type { SiteContent } from "@/lib/settings";
 import ResumeDropdown from "@/components/ResumeDropdown";
 import HeroTech from "@/components/HeroTech";
+import { coverUrl, fileUrl } from "@/lib/media";
 
 type Props = {
   lang: Lang;
@@ -17,6 +19,7 @@ type Props = {
 export default function Hero({ lang, t, content, onNext }: Props) {
   const h = content.hero;
   const photoUrl = content.photoUrl;
+  const [photoSrc, setPhotoSrc] = useState(coverUrl(photoUrl, "view") ?? photoUrl);
   const greeting = lang === "ar" ? h.greetingAr : h.greetingEn;
   const name = lang === "ar" ? h.nameAr : h.nameEn;
   const role = lang === "ar" ? h.roleAr : h.roleEn;
@@ -42,11 +45,13 @@ export default function Hero({ lang, t, content, onNext }: Props) {
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={photoUrl}
+          src={photoSrc}
+          onError={() => setPhotoSrc(fileUrl(photoUrl))}
           alt={name}
           className="h-full w-full object-contain object-bottom"
           style={{ mixBlendMode: "multiply" }}
           loading="eager"
+          fetchPriority="high"
         />
       </motion.div>
 

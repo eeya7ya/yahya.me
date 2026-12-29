@@ -1,7 +1,9 @@
 import { NextResponse } from "next/server";
 import {
   buildKey,
+  coverKey,
   isUploadKey,
+  KEEP,
   MAX_BYTES,
   mediaBucket,
   PART_BYTES,
@@ -14,6 +16,7 @@ export const runtime = "nodejs";
 // is checked in middleware.ts, as for every /api/admin route.
 //
 // POST { action: "start", name, type, size }           -> { key, uploadId, url, partBytes }
+//      with { coverOf, coverSize } for a small picture of an earlier upload
 // PUT  ?key=&uploadId=&part=1   body: that part's bytes -> { partNumber, etag }
 // POST { action: "complete", key, uploadId, parts }
 // POST { action: "abort", key, uploadId }
@@ -64,10 +67,16 @@ export async function POST(req: Request) {
     const size = Number(body.size);
     if (!(size > 0)) return fail("empty_file", 400);
     if (size > MAX_BYTES) return fail("file_too_large", 413);
-    const key = buildKey(String(body.name ?? ""));
+    const key = body.coverOf
+      ? coverKey(String(body.coverOf), String(body.coverSize))
+      : buildKey(String(body.name ?? ""));
+    if (!key) return fail("bad_cover", 400);
     try {
       const upload = await bucket.createMultipartUpload(key, {
-        httpMetadata: { contentType: String(body.type || "application/octet-stream") },
+        httpMetadata: {
+          contentType: String(body.type || "application/octet-stream"),
+          cacheControl: KEEP,
+        },
       });
       return NextResponse.json({
         key,

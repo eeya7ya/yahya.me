@@ -7,6 +7,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { dict, type Lang } from "@/lib/i18n";
+import { fileUrl } from "@/lib/media";
 import { resumeLabel, type Resume } from "@/lib/resumes";
 
 type Props = {
@@ -107,7 +108,7 @@ export default function ResumeDropdown({ lang, resumes, variant = "solid", align
               <li key={`${r.url}-${i}`} role="none">
                 <a
                   role="menuitem"
-                  href={r.url}
+                  href={fileUrl(r.url)}
                   download
                   target="_blank"
                   rel="noreferrer"

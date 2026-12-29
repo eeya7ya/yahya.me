@@ -23,8 +23,9 @@
   // R2 keys (lib/media-bucket.ts).
   "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "yahya-me" }],
   "vars": {
-    // The bucket's public address, used for the links to new uploads.
-    "R2_PUBLIC_URL": "https://pub-b11fe7b94aad48758f779a5d1de01441.r2.dev"
+    // The bucket's public address, used for the links to new uploads. It is a
+    // custom domain of the bucket, so Cloudflare caches the files (lib/media.ts).
+    "R2_PUBLIC_URL": "https://files.yahyakhaled.com"
   },
   // Keep the values typed into the dashboard when a new version goes up.
   "keep_vars": true,

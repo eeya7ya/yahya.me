@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { S3Client, PutObjectCommand } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
-import { buildKey, MAX_BYTES, mediaBucket, publicUrl } from "@/lib/media-bucket";
+import { buildKey, coverKey, KEEP, MAX_BYTES, mediaBucket, publicUrl } from "@/lib/media-bucket";
 
 export const runtime = "nodejs";
 
@@ -37,6 +37,7 @@ function getClient(cfg: NonNullable<ReturnType<typeof r2Config>>) {
 }
 
 // GET /api/admin/upload?name=foo.png&type=image/png&size=12345
+// (with &coverOf=<key>&coverSize=card for a small picture of an earlier upload)
 // Tells the admin how to upload. On Cloudflare: in parts, through
 // /api/admin/upload/parts. Elsewhere (R2_* keys set): straight to R2 with the
 // presigned PUT URL returned here.
@@ -64,7 +65,9 @@ export async function GET(req: Request) {
     return NextResponse.json({ error: "file_too_large" }, { status: 413 });
   }
 
-  const key = buildKey(name);
+  const coverOf = searchParams.get("coverOf");
+  const key = coverOf ? coverKey(coverOf, searchParams.get("coverSize") ?? "") : buildKey(name);
+  if (!key) return NextResponse.json({ error: "bad_cover" }, { status: 400 });
 
   let uploadUrl: string;
   try {
@@ -89,7 +92,7 @@ export async function GET(req: Request) {
     url: publicUrl(cfg.publicBase, key),
     key,
     contentType: type,
-    headers: { "Content-Type": type },
+    headers: { "Content-Type": type, "Cache-Control": KEEP },
   });
 }
 
@@ -131,6 +134,7 @@ export async function POST(req: Request) {
         Key: key,
         Body: buf,
         ContentType: file.type || "application/octet-stream",
+        CacheControl: KEEP,
         ContentLength: buf.byteLength,
       }),
     );

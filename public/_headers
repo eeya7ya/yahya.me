@@ -1,0 +1,9 @@
+# Names here change with every build, so browsers can keep the files.
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/profile.webp
+  Cache-Control: public, max-age=86400
+
+/pdfjs/*
+  Cache-Control: public, max-age=86400

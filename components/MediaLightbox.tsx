@@ -1,9 +1,12 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import type { AchievementMedia } from "@/lib/achievements";
-import PdfThumb from "@/components/PdfThumb";
+import MediaImage from "@/components/MediaImage";
+import PdfPages from "@/components/PdfPages";
+import { pictures } from "@/lib/media";
 
 type Props = {
   open: boolean;
@@ -15,6 +18,9 @@ type Props = {
 
 export default function MediaLightbox({ open, media, startIndex = 0, title, onClose }: Props) {
   const [index, setIndex] = useState(startIndex);
+  const [body, setBody] = useState<HTMLElement | null>(null);
+
+  useEffect(() => setBody(document.body), []);
 
   useEffect(() => {
     if (open) setIndex(Math.min(startIndex, Math.max(0, media.length - 1)));
@@ -46,7 +52,11 @@ export default function MediaLightbox({ open, media, startIndex = 0, title, onCl
 
   const active = media[index];
 
-  return (
+  if (!body) return null;
+
+  // Straight under <body>: a blurred or animated card around the viewer would
+  // otherwise become its frame, and "full screen" would mean that card.
+  return createPortal(
     <AnimatePresence>
       {open && active && (
         <motion.div
@@ -102,50 +112,30 @@ export default function MediaLightbox({ open, media, startIndex = 0, title, onCl
                 // eslint-disable-next-line jsx-a11y/media-has-caption
                 <video
                   src={active.url}
+                  poster={pictures(active, "view")[0]}
                   controls
                   autoPlay
                   className="max-h-[80vh] max-w-full rounded-lg bg-black"
                 />
               ) : active.type === "pdf" ? (
                 <div className="flex flex-col items-center gap-4 max-w-full">
-                  {/* Desktop: inline PDF viewer (browser's built-in). */}
-                  <iframe
-                    src={active.url}
+                  <PdfPages
+                    url={active.url}
                     title={active.caption ?? title ?? "PDF"}
-                    className="hidden md:block h-[80vh] w-[90vw] max-w-5xl rounded-lg bg-white"
+                    cover={pictures(active, "view")}
                   />
-                  {/* Mobile: thumbnail preview + open-in-new-tab button.
-                      Mobile browsers don't render PDFs inside iframes. */}
-                  <div className="md:hidden flex flex-col items-center gap-4 max-w-[90vw]">
-                    {active.thumbUrl ? (
-                      /* eslint-disable-next-line @next/next/no-img-element */
-                      <img
-                        src={active.thumbUrl}
-                        alt={active.caption ?? title ?? "PDF preview"}
-                        className="max-h-[60vh] max-w-full rounded-lg bg-white object-contain shadow-2xl"
-                      />
-                    ) : (
-                      <PdfThumb
-                        url={active.url}
-                        alt={active.caption ?? title ?? "PDF preview"}
-                        fit="contain"
-                        className="relative w-[78vw] max-w-sm aspect-[3/4] rounded-lg bg-white object-contain shadow-2xl overflow-hidden"
-                      />
-                    )}
-                  </div>
                   <a
                     href={active.url}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full bg-[var(--color-orange-500)] hover:bg-[var(--color-orange-600)] text-white text-sm font-semibold px-5 py-2.5 shadow-md transition md:hidden"
+                    className="inline-flex items-center gap-2 rounded-full bg-[var(--color-orange-500)] hover:bg-[var(--color-orange-600)] text-white text-sm font-semibold px-5 py-2.5 shadow-md transition"
                   >
                     Open PDF
                   </a>
                 </div>
               ) : (
-                /* eslint-disable-next-line @next/next/no-img-element */
-                <img
-                  src={active.url}
+                <MediaImage
+                  sources={pictures(active, "view")}
                   alt={active.caption ?? title ?? ""}
                   className="max-h-[80vh] max-w-full object-contain rounded-lg"
                 />
@@ -184,19 +174,16 @@ export default function MediaLightbox({ open, media, startIndex = 0, title, onCl
                           isActive ? "border-white" : "border-white/20 opacity-60 hover:opacity-100"
                         }`}
                       >
-                        {m.type === "video" ? (
-                          <span className="absolute inset-0 grid place-items-center bg-black text-white text-base">▶</span>
-                        ) : m.type === "pdf" ? (
-                          m.thumbUrl ? (
-                            /* eslint-disable-next-line @next/next/no-img-element */
-                            <img src={m.thumbUrl} alt="" className="absolute inset-0 size-full object-cover" />
-                          ) : (
-                            <span className="absolute inset-0 grid place-items-center bg-white text-[var(--color-orange-700)] text-base">📄</span>
-                          )
-                        ) : (
-                          /* eslint-disable-next-line @next/next/no-img-element */
-                          <img src={m.url} alt="" className="absolute inset-0 size-full object-cover" />
-                        )}
+                        <MediaImage
+                          sources={pictures(m, "card")}
+                          alt=""
+                          className="absolute inset-0 size-full object-cover"
+                          fallback={
+                            <span className="absolute inset-0 grid place-items-center bg-black text-white text-base">
+                              {m.type === "video" ? "▶" : "📄"}
+                            </span>
+                          }
+                        />
                       </button>
                     );
                   })}
@@ -206,6 +193,7 @@ export default function MediaLightbox({ open, media, startIndex = 0, title, onCl
           )}
         </motion.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    body,
   );
 }

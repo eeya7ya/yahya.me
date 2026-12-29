@@ -8,6 +8,8 @@ import ViewMoreButton from "@/components/ViewMoreButton";
 import type { SiteContent } from "@/lib/settings";
 import { parseAchievementMedia, type AchievementMedia } from "@/lib/achievements";
 import MediaLightbox from "@/components/MediaLightbox";
+import MediaImage from "@/components/MediaImage";
+import { pictures } from "@/lib/media";
 import VideoCover from "@/components/VideoCover";
 
 const HOME_PREVIEW_COUNT = 2;
@@ -87,12 +89,9 @@ export default function Achievements({
                     {cover.type === "video" ? (
                       <VideoCover url={cover.url} />
                     ) : (
-                      /* eslint-disable-next-line @next/next/no-img-element */
-                      <img
-                        src={cover.url}
+                      <MediaImage
+                        sources={pictures(cover, "card")}
                         alt={t}
-                        loading="eager"
-                        decoding="async"
                         className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
                       />
                     )}

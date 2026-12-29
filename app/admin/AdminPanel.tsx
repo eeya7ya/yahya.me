@@ -5,6 +5,8 @@ import { useRouter } from "next/navigation";
 import { useRef, useState, useTransition } from "react";
 import type { RoadmapRow, AchievementRow, ProjectRow } from "@/lib/schema";
 import { contentToFlat, type SiteContent } from "@/lib/settings";
+import { fileKey, fileUrl, pictures, type CoverSize } from "@/lib/media";
+import MediaImage from "@/components/MediaImage";
 
 type Props = {
   content: SiteContent;
@@ -781,11 +783,19 @@ function ProjectRow({
 
 /* ---------------- Media: upload + URL input ---------------- */
 
-async function uploadBlob(blob: Blob, name: string, contentType: string): Promise<string> {
+type Cover = { coverOf: string; coverSize: CoverSize };
+
+async function uploadBlob(
+  blob: Blob,
+  name: string,
+  contentType: string,
+  cover?: Cover,
+): Promise<string> {
   const qs = new URLSearchParams({
     name,
     type: contentType,
     size: String(blob.size),
+    ...cover,
   });
   const presignRes = await fetch(`/api/admin/upload?${qs.toString()}`);
   if (!presignRes.ok) {
@@ -798,7 +808,7 @@ async function uploadBlob(blob: Blob, name: string, contentType: string): Promis
     url: string;
     headers?: Record<string, string>;
   };
-  if (plan.mode === "parts") return uploadInParts(blob, name, contentType);
+  if (plan.mode === "parts") return uploadInParts(blob, name, contentType, cover);
   const { uploadUrl, url, headers } = plan;
 
   const putRes = await fetch(uploadUrl, {
@@ -813,7 +823,12 @@ async function uploadBlob(blob: Blob, name: string, contentType: string): Promis
 }
 
 // On Cloudflare the file goes through the site itself, a part at a time.
-async function uploadInParts(blob: Blob, name: string, contentType: string): Promise<string> {
+async function uploadInParts(
+  blob: Blob,
+  name: string,
+  contentType: string,
+  cover?: Cover,
+): Promise<string> {
   const api = "/api/admin/upload/parts";
   async function call<T>(url: string, init: RequestInit): Promise<T> {
     const res = await fetch(url, init);
@@ -833,7 +848,7 @@ async function uploadInParts(blob: Blob, name: string, contentType: string): Pro
     uploadId: string;
     url: string;
     partBytes: number;
-  }>({ action: "start", name, type: contentType, size: blob.size });
+  }>({ action: "start", name, type: contentType, size: blob.size, ...cover });
 
   try {
     const parts: { partNumber: number; etag: string }[] = [];
@@ -857,6 +872,26 @@ async function uploadInParts(blob: Blob, name: string, contentType: string): Pro
 
 async function uploadFile(file: File): Promise<string> {
   return uploadBlob(file, file.name, file.type || "application/octet-stream");
+}
+
+// Stores the small pictures the site shows instead of the full file. Without
+// them the file still works, only slower.
+async function uploadCovers(file: File, url: string): Promise<boolean> {
+  const key = fileKey(url);
+  if (!key) return false;
+  try {
+    const { makeCovers } = await import("@/lib/covers");
+    const covers = await makeCovers(file);
+    if (!covers) return false;
+    for (const size of ["card", "view"] as const) {
+      const blob = covers[size];
+      await uploadBlob(blob, `${size}.webp`, blob.type, { coverOf: key, coverSize: size });
+    }
+    return true;
+  } catch (err) {
+    console.warn("small pictures failed", err);
+    return false;
+  }
 }
 
 async function makeAndUploadPdfThumb(
@@ -888,6 +923,7 @@ function UrlUploadField({
     setBusy(true); setErr(null);
     try {
       const url = await uploadFile(f);
+      await uploadCovers(f, url);
       onChange(url);
     } catch (e2) {
       setErr(e2 instanceof Error ? e2.message : "Upload failed");
@@ -970,22 +1006,19 @@ function MediaGallery({
     setBusy(true);
     try {
       const added: MediaItem[] = [];
+      const withoutPicture: string[] = [];
       for (const f of Array.from(files)) {
         const type = inferType(f);
         const url = await uploadFile(f);
-        const next: MediaItem = { url, type };
-        if (type === "pdf") {
-          try {
-            next.thumbUrl = await makeAndUploadPdfThumb(f, f.name);
-          } catch (err) {
-            console.warn("pdf thumbnail failed", err);
-            flash("Uploaded PDF, but thumbnail render failed");
-          }
-        }
-        added.push(next);
+        if (!(await uploadCovers(f, url))) withoutPicture.push(f.name);
+        added.push({ url, type });
       }
       onChange([...items, ...added]);
-      flash("Uploaded");
+      flash(
+        withoutPicture.length
+          ? `Uploaded, but no small picture could be made for ${withoutPicture.join(", ")}`
+          : "Uploaded",
+      );
     } catch (e) {
       flash(e instanceof Error ? e.message : "Upload failed");
     } finally {
@@ -1070,7 +1103,7 @@ function MediaGallery({
             <li key={i} className="rounded-xl border border-[var(--color-orange-300)]/40 bg-white p-2 space-y-2">
               {m.type === "video" ? (
                 // eslint-disable-next-line jsx-a11y/media-has-caption
-                <video src={m.url} controls className="w-full h-32 rounded-lg object-cover" />
+                <video src={fileUrl(m.url)} poster={pictures(m, "card")[0]} preload="none" controls className="w-full h-32 rounded-lg object-cover" />
               ) : m.type === "pdf" ? (
                 <a
                   href={m.url}
@@ -1078,17 +1111,19 @@ function MediaGallery({
                   rel="noreferrer"
                   className="relative block h-32 w-full overflow-hidden rounded-lg bg-white border border-[var(--color-orange-300)]/40"
                 >
-                  {m.thumbUrl ? (
-                    /* eslint-disable-next-line @next/next/no-img-element */
-                    <img src={m.thumbUrl} alt={m.caption || "PDF preview"} className="size-full object-cover" />
-                  ) : (
-                    <span className="absolute inset-0 grid place-items-center text-3xl text-[var(--color-orange-600)]">📄</span>
-                  )}
+                  <MediaImage
+                    key={m.thumbUrl}
+                    sources={pictures(m, "card")}
+                    alt={m.caption || "PDF preview"}
+                    className="size-full object-cover"
+                    fallback={
+                      <span className="absolute inset-0 grid place-items-center text-3xl text-[var(--color-orange-600)]">📄</span>
+                    }
+                  />
                   <span className="absolute top-1 right-1 rounded-full bg-[var(--color-orange-500)] text-white text-[9px] font-semibold tracking-wider uppercase px-1.5 py-0.5 shadow">PDF</span>
                 </a>
               ) : (
-                /* eslint-disable-next-line @next/next/no-img-element */
-                <img src={m.url} alt={m.caption ?? ""} className="w-full h-32 rounded-lg object-cover" />
+                <MediaImage sources={pictures(m, "card")} alt={m.caption ?? ""} className="w-full h-32 rounded-lg object-cover" />
               )}
               <input
                 type="text"

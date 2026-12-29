@@ -10,7 +10,7 @@ How `yahyakhaled.com` runs on Cloudflare, and how it gets there from Vercel.
 | Address | `yahyakhaled.com` | `www.yahyakhaled.com` sends visitors to it (`next.config.ts`) |
 | DNS | Cloudflare | The registration can follow later, see step 5 |
 | Database | Neon (Postgres) | Not moved, nothing changes in it |
-| Photos, videos, PDFs | Cloudflare R2 | Not moved |
+| Photos, videos, PDFs | Cloudflare R2 | Bucket `yahya-me`, opened at `files.yahyakhaled.com` (R2 > the bucket > Settings > Custom domains) |
 
 ## The move
 

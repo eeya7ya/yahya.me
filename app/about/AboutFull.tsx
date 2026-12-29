@@ -3,6 +3,8 @@
 import { motion } from "framer-motion";
 import { useLang } from "@/components/LangProvider";
 import type { SiteContent } from "@/lib/settings";
+import MediaImage from "@/components/MediaImage";
+import { fileUrl, pictures } from "@/lib/media";
 
 export default function AboutFull({ content }: { content: SiteContent }) {
   const lang = useLang();
@@ -60,10 +62,9 @@ export default function AboutFull({ content }: { content: SiteContent }) {
             >
               {m.type === "video" ? (
                 // eslint-disable-next-line jsx-a11y/media-has-caption
-                <video src={m.url} controls className="w-full h-48 md:h-64 object-cover bg-black" />
+                <video src={fileUrl(m.url)} poster={pictures(m, "view")[0]} controls className="w-full h-48 md:h-64 object-cover bg-black" />
               ) : (
-                /* eslint-disable-next-line @next/next/no-img-element */
-                <img src={m.url} alt={m.caption ?? ""} className="w-full h-48 md:h-64 object-cover" />
+                <MediaImage sources={pictures(m, "view")} alt={m.caption ?? ""} className="w-full h-48 md:h-64 object-cover" />
               )}
               {m.caption && (
                 <figcaption className="px-4 py-2 text-sm text-[var(--color-ink-soft)]">{m.caption}</figcaption>
