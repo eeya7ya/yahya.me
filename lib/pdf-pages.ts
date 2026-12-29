@@ -6,7 +6,12 @@ import { loadPdfJs } from "./pdf-thumb";
 const PART = 256 * 1024;
 
 // The parts come through this site, so they need no CORS headers.
-async function readPart(url: string, begin: number, end: number, again = true): Promise<{ bytes: Uint8Array; total: number }> {
+async function readPart(
+  url: string,
+  begin: number,
+  end: number,
+  triesLeft = 3,
+): Promise<{ bytes: Uint8Array; total: number }> {
   try {
     const res = await fetch(`/api/pdf-proxy?url=${encodeURIComponent(url)}`, {
       headers: { Range: `bytes=${begin}-${end - 1}` },
@@ -15,8 +20,10 @@ async function readPart(url: string, begin: number, end: number, again = true): 
     if (res.status !== 206 || !total) throw new Error(`pdf_part_failed (${res.status})`);
     return { bytes: new Uint8Array(await res.arrayBuffer()), total };
   } catch (err) {
-    if (again) return readPart(url, begin, end, false);
-    throw err;
+    // A phone that changes network drops a request now and then.
+    if (!triesLeft) throw err;
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+    return readPart(url, begin, end, triesLeft - 1);
   }
 }
 
@@ -31,7 +38,10 @@ export async function openPdf(url: string): Promise<PDFDocumentProxy> {
   });
   source.requestDataRange = (begin, end) => {
     readPart(url, begin, end).then(
-      (part) => source.onDataRange(begin, part.bytes),
+      (part) => {
+        // The reader may have been closed while this part was on its way.
+        if (!task.destroyed) source.onDataRange(begin, part.bytes);
+      },
       () => void task.destroy(),
     );
   };
