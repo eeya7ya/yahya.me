@@ -1,10 +1,9 @@
 import { NextResponse } from "next/server";
 import { S3Client, PutObjectCommand } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
+import { buildKey, MAX_BYTES, mediaBucket, publicUrl } from "@/lib/media-bucket";
 
 export const runtime = "nodejs";
-
-const MAX_BYTES = 500 * 1024 * 1024; // 500 MB
 
 function r2Config() {
   const accountId = process.env.R2_ACCOUNT_ID;
@@ -37,20 +36,13 @@ function getClient(cfg: NonNullable<ReturnType<typeof r2Config>>) {
   return _client;
 }
 
-function buildKey(name: string) {
-  const safeName = name.replace(/[^a-zA-Z0-9._-]/g, "_") || "upload";
-  return `${Date.now()}-${Math.random().toString(36).slice(2, 8)}-${safeName}`;
-}
-
-function publicUrl(cfg: NonNullable<ReturnType<typeof r2Config>>, key: string) {
-  const base = cfg.publicBase.replace(/\/+$/, "");
-  return `${base}/${key}`;
-}
-
 // GET /api/admin/upload?name=foo.png&type=image/png&size=12345
-// Returns a presigned PUT URL so the browser uploads directly to R2,
-// bypassing the Vercel serverless 4.5MB request-body limit.
+// Tells the admin how to upload. On Cloudflare: in parts, through
+// /api/admin/upload/parts. Elsewhere (R2_* keys set): straight to R2 with the
+// presigned PUT URL returned here.
 export async function GET(req: Request) {
+  if (mediaBucket()) return NextResponse.json({ mode: "parts" });
+
   const cfg = r2Config();
   if (!cfg) {
     return NextResponse.json(
@@ -94,7 +86,7 @@ export async function GET(req: Request) {
 
   return NextResponse.json({
     uploadUrl,
-    url: publicUrl(cfg, key),
+    url: publicUrl(cfg.publicBase, key),
     key,
     contentType: type,
     headers: { "Content-Type": type },
@@ -149,5 +141,5 @@ export async function POST(req: Request) {
     );
   }
 
-  return NextResponse.json({ url: publicUrl(cfg, key), contentType: file.type, size: file.size });
+  return NextResponse.json({ url: publicUrl(cfg.publicBase, key), contentType: file.type, size: file.size });
 }

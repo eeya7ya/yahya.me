@@ -14,3 +14,9 @@ dist
 .turbo
 next-env.d.ts
 tsconfig.tsbuildinfo
+
+# Cloudflare (OpenNext + wrangler)
+.open-next
+.wrangler
+.dev.vars*
+!.dev.vars.example

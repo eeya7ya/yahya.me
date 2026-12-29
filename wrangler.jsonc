@@ -1,0 +1,32 @@
+// Cloudflare Workers settings for the site (built by @opennextjs/cloudflare).
+// Passwords and keys are NOT kept here: they are stored on the Worker, under
+// Workers & Pages > yahya-me > Settings > Variables and Secrets.
+// See docs/CLOUDFLARE.md.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "yahya-me",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-16",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    {
+      // Must match "name" above.
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "yahya-me"
+    }
+  ],
+  // Photos, videos and PDFs: the site uses the bucket directly, so it needs no
+  // R2 keys (lib/media-bucket.ts).
+  "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "yahya-me" }],
+  "vars": {
+    // The bucket's public address, used for the links to new uploads.
+    "R2_PUBLIC_URL": "https://pub-b11fe7b94aad48758f779a5d1de01441.r2.dev"
+  },
+  // Keep the values typed into the dashboard when a new version goes up.
+  "keep_vars": true,
+  "observability": { "enabled": true }
+}

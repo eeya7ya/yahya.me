@@ -792,11 +792,14 @@ async function uploadBlob(blob: Blob, name: string, contentType: string): Promis
     const data = await presignRes.json().catch(() => ({}));
     throw new Error(data.error || `Upload failed (${presignRes.status})`);
   }
-  const { uploadUrl, url, headers } = (await presignRes.json()) as {
+  const plan = (await presignRes.json()) as {
+    mode?: "parts";
     uploadUrl: string;
     url: string;
     headers?: Record<string, string>;
   };
+  if (plan.mode === "parts") return uploadInParts(blob, name, contentType);
+  const { uploadUrl, url, headers } = plan;
 
   const putRes = await fetch(uploadUrl, {
     method: "PUT",
@@ -805,6 +808,49 @@ async function uploadBlob(blob: Blob, name: string, contentType: string): Promis
   });
   if (!putRes.ok) {
     throw new Error(`Upload failed (${putRes.status})`);
+  }
+  return url;
+}
+
+// On Cloudflare the file goes through the site itself, a part at a time.
+async function uploadInParts(blob: Blob, name: string, contentType: string): Promise<string> {
+  const api = "/api/admin/upload/parts";
+  async function call<T>(url: string, init: RequestInit): Promise<T> {
+    const res = await fetch(url, init);
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || `Upload failed (${res.status})`);
+    return data as T;
+  }
+  const post = <T,>(body: object) =>
+    call<T>(api, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+
+  const { key, uploadId, url, partBytes } = await post<{
+    key: string;
+    uploadId: string;
+    url: string;
+    partBytes: number;
+  }>({ action: "start", name, type: contentType, size: blob.size });
+
+  try {
+    const parts: { partNumber: number; etag: string }[] = [];
+    for (let start = 0; start < blob.size; start += partBytes) {
+      const qs = new URLSearchParams({ key, uploadId, part: String(parts.length + 1) });
+      parts.push(
+        await call(`${api}?${qs.toString()}`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/octet-stream" },
+          body: blob.slice(start, start + partBytes),
+        }),
+      );
+    }
+    await post({ action: "complete", key, uploadId, parts });
+  } catch (err) {
+    await post({ action: "abort", key, uploadId }).catch(() => {});
+    throw err;
   }
   return url;
 }

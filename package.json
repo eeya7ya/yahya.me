@@ -7,6 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
+    "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
     "postinstall": "node scripts/copy-pdf-worker.mjs",
     "prebuild": "node scripts/copy-pdf-worker.mjs",
     "db:generate": "drizzle-kit generate",
@@ -17,9 +19,10 @@
     "@aws-sdk/client-s3": "^3.700.0",
     "@aws-sdk/s3-request-presigner": "^3.1051.0",
     "@neondatabase/serverless": "^0.10.4",
+    "@opennextjs/cloudflare": "^1.21.2",
     "drizzle-orm": "^0.36.4",
     "framer-motion": "^11.15.0",
-    "next": "15.1.11",
+    "next": "^15.5.31",
     "pdfjs-dist": "^4.10.38",
     "react": "19.0.0",
     "react-dom": "19.0.0"
@@ -32,6 +35,7 @@
     "drizzle-kit": "^0.30.1",
     "tailwindcss": "^4.0.0",
     "tsx": "^4.19.2",
-    "typescript": "^5.7.2"
+    "typescript": "^5.7.2",
+    "wrangler": "^4.177.0"
   }
 }
