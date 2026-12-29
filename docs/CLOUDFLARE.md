@@ -1,6 +1,7 @@
 # Hosting on Cloudflare
 
-How `yahyakhaled.com` runs on Cloudflare, and how it gets there from Vercel.
+How `yahyakhaled.com` runs on Cloudflare, and how it got there from Vercel.
+Moved on 29 December 2026: steps 1 to 4 are done, step 5 is optional and open.
 
 ## What runs where
 
@@ -14,7 +15,8 @@ How `yahyakhaled.com` runs on Cloudflare, and how it gets there from Vercel.
 
 ## The move
 
-Steps 1 to 3 change nothing for visitors. Step 4 is the switch.
+The steps as they were done, to check a setting or to repeat them. Step 4 was
+the switch.
 
 ### 1. The Worker
 
@@ -68,8 +70,9 @@ Vercel > Domains > `yahyakhaled.com` > Nameservers: type the two names that
 Cloudflare gives for the domain. When Cloudflare shows the domain as active,
 turn on SSL/TLS > Edge Certificates > Always Use HTTPS.
 
-The way back: put `ns1.vercel-dns.com` and `ns2.vercel-dns.com` there again.
-Keep the Vercel project until the new site has run for a few days.
+The Vercel account is blocked, so changing the nameservers back would not bring
+the site back. To undo a bad version, use Workers & Pages > `yahya-me` >
+Deployments > Rollback.
 
 ### 5. The registration (optional)
 
