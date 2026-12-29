@@ -31,18 +31,21 @@ another branch only makes a test link.
 ### 2. The settings
 
 Workers & Pages > `yahya-me` > Settings > Variables and Secrets, each one as a
-*Secret*, with the same value as on Vercel:
+*Secret*. Vercel does not show the saved values again, so the database address
+comes from the database itself (Neon) and the admin password is typed anew:
 
 | Name | What it is |
 | --- | --- |
 | `DATABASE_URL` | Neon connection string (pooled). Without it the site shows its built-in sample content |
 | `ADMIN_PASSWORD` | Login for `/admin` |
-| `ADMIN_SECRET` | Signs the admin session. Optional |
-| `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET`, `R2_PUBLIC_URL` | Uploads from the admin |
+| `ADMIN_SECRET` | Signs the admin session. Any long random text |
 | `GOOGLE_SITE_VERIFICATION` | Google Search Console. Optional, the DNS record below does the same |
 
-`NEXT_PUBLIC_PHOTO_URL` and `NEXT_PUBLIC_SITE_URL` are read while building. If
-Vercel has them, add them under Settings > Build > Variables and secrets.
+Photos, videos and PDFs need no keys: the bucket `yahya-me` is connected in
+`wrangler.jsonc`, together with its public address (`R2_PUBLIC_URL`).
+
+`NEXT_PUBLIC_PHOTO_URL` and `NEXT_PUBLIC_SITE_URL` are read while building.
+Vercel had neither, so the built-in values are used.
 
 ### 3. The domain's records
 
@@ -93,5 +96,5 @@ and 10 MB on the paid one. The GitHub check "Cloudflare build" shows the size.
 \** Every page reads its content from the database on each visit, so there is
 no page cache to set up or clear.
 
-\*** Uploads go from the browser straight to R2. The bucket's CORS policy must
-allow `https://yahyakhaled.com`, so uploads do not work on the test link.
+\*** Uploads from the admin go through the site in parts of 8 MB, up to 500 MB
+a file. The `R2_*` keys are only for running the site outside Cloudflare.
