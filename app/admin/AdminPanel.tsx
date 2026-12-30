@@ -347,7 +347,7 @@ function RoadmapEditor({
       ...rs,
       {
         id: tempId, year: "", titleAr: "", titleEn: "", descAr: "", descEn: "",
-        sortOrder: rs.length + 1, _isNew: true, _dirty: true,
+        sortOrder: Math.max(0, ...rs.map((r) => r.sortOrder)) + 1, _isNew: true, _dirty: true,
       },
     ]);
   }

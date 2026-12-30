@@ -15,6 +15,9 @@
   --font-arabic: "IBM Plex Sans Arabic", "Noto Naskh Arabic", "Cairo", system-ui, sans-serif;
 }
 
+/* A laptop with the browser bars open. */
+@custom-variant short (@media (min-width: 48rem) and (max-height: 760px));
+
 html, body {
   height: 100%;
   background: var(--color-cream);
@@ -76,3 +79,12 @@ html[dir="ltr"] body {
 }
 
 
+
+/* The roadmap page on a wide screen: the snake runs down the middle, and the
+   texts take turns on both sides of it (components/SnakeRoadmap.tsx). */
+@media (min-width: 64rem) {
+  .snake-row.snake-end { padding-inline: calc(50% + 9rem) 3rem; }
+  .snake-row.snake-start { padding-inline: 3rem calc(50% + 9rem); }
+  .snake-row.snake-end > [data-stop] { inset-inline-start: calc(50% + 6rem); }
+  .snake-row.snake-start > [data-stop] { inset-inline-start: calc(50% - 6rem); }
+}

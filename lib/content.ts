@@ -7,7 +7,7 @@ export async function loadRoadmap(): Promise<RoadmapRow[]> {
   const db = getDb();
   if (!db) return seedRoadmap;
   try {
-    const rows = await db.select().from(roadmap).orderBy(asc(roadmap.sortOrder));
+    const rows = await db.select().from(roadmap).orderBy(asc(roadmap.sortOrder), asc(roadmap.id));
     return rows.length ? rows : seedRoadmap;
   } catch {
     return seedRoadmap;
