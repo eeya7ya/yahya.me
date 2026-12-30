@@ -15,6 +15,9 @@
   --font-arabic: "IBM Plex Sans Arabic", "Noto Naskh Arabic", "Cairo", system-ui, sans-serif;
 }
 
+/* A laptop with the browser bars open. */
+@custom-variant short (@media (min-width: 48rem) and (max-height: 760px));
+
 html, body {
   height: 100%;
   background: var(--color-cream);
@@ -76,3 +79,26 @@ html[dir="ltr"] body {
 }
 
 
+
+/* The winding roadmap (components/SnakeRoadmap.tsx). Every second row runs
+   backwards, so the next stop is always the one after the bend. "dense" lets a
+   later stop sit before an earlier one in the same row. */
+.snake-frame { container-type: inline-size; }
+.snake {
+  display: grid;
+  grid-auto-flow: row dense;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: 2rem;
+  padding-inline: 2.25rem;
+}
+@container (min-width: 34rem) and (max-width: 53.99rem) {
+  .snake { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-inline: 4.5rem; }
+  .snake > :nth-child(4n + 3) { grid-column-start: 2; }
+  .snake > :nth-child(4n + 4) { grid-column-start: 1; }
+}
+@container (min-width: 54rem) {
+  .snake { grid-template-columns: repeat(3, minmax(0, 1fr)); padding-inline: 6rem; }
+  .snake > :nth-child(6n + 4) { grid-column-start: 3; }
+  .snake > :nth-child(6n + 5) { grid-column-start: 2; }
+  .snake > :nth-child(6n + 6) { grid-column-start: 1; }
+}
