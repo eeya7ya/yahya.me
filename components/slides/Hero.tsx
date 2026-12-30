@@ -1,13 +1,12 @@
 "use client";
 
-import { useState } from "react";
 import { motion } from "framer-motion";
 import type { Lang, Dict } from "@/lib/i18n";
 import { dict } from "@/lib/i18n";
 import type { SiteContent } from "@/lib/settings";
 import ResumeDropdown from "@/components/ResumeDropdown";
 import HeroSnake from "@/components/HeroSnake";
-import { coverUrl, fileUrl } from "@/lib/media";
+import Portrait from "@/components/Portrait";
 
 type Props = {
   lang: Lang;
@@ -19,7 +18,6 @@ type Props = {
 export default function Hero({ lang, t, content, onNext }: Props) {
   const h = content.hero;
   const photoUrl = content.photoUrl;
-  const [photoSrc, setPhotoSrc] = useState(coverUrl(photoUrl, "view") ?? photoUrl);
   const greeting = lang === "ar" ? h.greetingAr : h.greetingEn;
   const name = lang === "ar" ? h.nameAr : h.nameEn;
   const role = lang === "ar" ? h.roleAr : h.roleEn;
@@ -42,16 +40,7 @@ export default function Hero({ lang, t, content, onNext }: Props) {
         transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
         className={`absolute inset-x-0 bottom-0 h-[55%] md:inset-y-0 md:h-auto ${isRtl ? "md:left-0" : "md:right-0"} md:inset-x-auto md:w-[58%] lg:w-[52%] z-0 pointer-events-none`}
       >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={photoSrc}
-          onError={() => setPhotoSrc(fileUrl(photoUrl))}
-          alt={name}
-          className="h-full w-full object-contain object-bottom"
-          style={{ mixBlendMode: "var(--photo-blend)" as "multiply" }}
-          loading="eager"
-          fetchPriority="high"
-        />
+        <Portrait url={photoUrl} name={name} />
       </motion.div>
 
       {/* Name + tagline, sits ABOVE the photo */}

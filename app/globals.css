@@ -21,6 +21,8 @@
   --color-snake-1: #ffd7a6;
   --color-snake-2: #f79a3e;
   --color-snake-3: #e0721a;
+  /* His jacket on the first slide where the light falls on it (components/Portrait.tsx). */
+  --color-jacket: #985227;
 
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
   --font-arabic: "IBM Plex Sans Arabic", "Noto Naskh Arabic", "Cairo", system-ui, sans-serif;
@@ -37,13 +39,10 @@
 html {
   color-scheme: light;
   --glow: color-mix(in srgb, var(--color-brand-600) 40%, transparent);
-  /* The portrait sinks into a light page, and stands as it is on a dark one. */
-  --photo-blend: multiply;
 }
 html[data-mode="dark"] {
   color-scheme: dark;
   --glow: color-mix(in srgb, var(--color-brand-500) 25%, transparent);
-  --photo-blend: normal;
 }
 
 html, body {
