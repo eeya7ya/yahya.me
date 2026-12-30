@@ -41,7 +41,7 @@ export default function HeroTech() {
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
       {/* technical grid */}
-      <div className="absolute inset-0 opacity-[0.04] [background-image:linear-gradient(var(--color-orange-600)_1px,transparent_1px),linear-gradient(90deg,var(--color-orange-600)_1px,transparent_1px)] [background-size:46px_46px]" />
+      <div className="absolute inset-0 opacity-[0.04] [background-image:linear-gradient(var(--color-brand-600)_1px,transparent_1px),linear-gradient(90deg,var(--color-brand-600)_1px,transparent_1px)] [background-size:46px_46px]" />
 
       {/* traveling power waveform */}
       <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 h-40 opacity-[0.16]">
@@ -52,7 +52,7 @@ export default function HeroTech() {
         >
           {[0, 1].map((k) => (
             <svg key={k} className="h-full w-1/2" viewBox="0 0 1000 120" preserveAspectRatio="none" fill="none">
-              <path d={wave1} stroke="var(--color-orange-500)" strokeWidth="2" strokeLinecap="round" />
+              <path d={wave1} stroke="var(--color-brand-500)" strokeWidth="2" strokeLinecap="round" />
             </svg>
           ))}
         </motion.div>
@@ -67,7 +67,7 @@ export default function HeroTech() {
         >
           {[0, 1].map((k) => (
             <svg key={k} className="h-full w-1/2" viewBox="0 0 1000 120" preserveAspectRatio="none" fill="none">
-              <path d={wave2} stroke="var(--color-orange-600)" strokeWidth="1.5" strokeLinecap="round" />
+              <path d={wave2} stroke="var(--color-brand-600)" strokeWidth="1.5" strokeLinecap="round" />
             </svg>
           ))}
         </motion.div>
@@ -77,7 +77,7 @@ export default function HeroTech() {
       {TOKENS.map((tk, i) => (
         <motion.span
           key={i}
-          className="absolute select-none font-mono text-[11px] md:text-sm font-medium tracking-wider text-[var(--color-orange-600)]"
+          className="absolute select-none font-mono text-[11px] md:text-sm font-medium tracking-wider text-brand-600"
           style={{ left: tk.left, top: tk.top }}
           initial={{ opacity: 0, y: 0 }}
           animate={reduce ? { opacity: 0.18 } : { opacity: [0, 0.3, 0], y: [0, -14, 0] }}

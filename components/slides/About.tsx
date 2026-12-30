@@ -30,8 +30,8 @@ export default function About({ lang, content }: { lang: Lang; content: SiteCont
             transition={{ duration: 0.5 }}
             className="flex items-center gap-3"
           >
-            <span aria-hidden className="h-px w-10 bg-[var(--color-orange-500)]/70" />
-            <span className="text-[11px] tracking-[0.3em] uppercase text-[var(--color-orange-600)] font-semibold">
+            <span aria-hidden className="h-px w-10 bg-brand-500/70" />
+            <span className="text-[11px] tracking-[0.3em] uppercase text-brand-600 font-semibold">
               {title}
             </span>
           </motion.div>
@@ -40,7 +40,7 @@ export default function About({ lang, content }: { lang: Lang; content: SiteCont
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1, duration: 0.6 }}
-            className="mt-4 md:mt-5 text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold leading-[1.15] text-[var(--color-ink)]"
+            className="mt-4 md:mt-5 text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold leading-[1.15] text-ink"
           >
             {isRtl ? "قصة قصيرة عنّي." : "A short story about me."}
           </motion.h2>
@@ -49,7 +49,7 @@ export default function About({ lang, content }: { lang: Lang; content: SiteCont
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2, duration: 0.6 }}
-            className="mt-4 md:mt-6 max-w-2xl text-sm sm:text-base md:text-lg lg:text-xl leading-[1.75] md:leading-[1.85] text-[var(--color-ink-soft)]"
+            className="mt-4 md:mt-6 max-w-2xl text-sm sm:text-base md:text-lg lg:text-xl leading-[1.75] md:leading-[1.85] text-ink-soft"
           >
             {body}
           </motion.p>
@@ -63,7 +63,7 @@ export default function About({ lang, content }: { lang: Lang; content: SiteCont
             {values.map((v) => (
               <li
                 key={v}
-                className="rounded-full border border-[var(--color-orange-300)]/60 bg-white/70 backdrop-blur-sm px-3 md:px-4 py-1 md:py-1.5 text-xs md:text-sm font-medium text-[var(--color-orange-600)]"
+                className="rounded-full border border-brand-300/60 bg-surface/70 backdrop-blur-sm px-3 md:px-4 py-1 md:py-1.5 text-xs md:text-sm font-medium text-brand-600"
               >
                 {v}
               </li>
@@ -89,7 +89,7 @@ export default function About({ lang, content }: { lang: Lang; content: SiteCont
           className={`lg:col-span-5 ${isRtl ? "lg:order-1" : ""}`}
         >
           {media[0] ? (
-            <figure className="group relative rounded-3xl overflow-hidden border border-[var(--color-orange-300)]/50 bg-white/60 shadow-[0_30px_60px_-30px_rgba(217,112,26,0.35)]">
+            <figure className="group relative rounded-3xl overflow-hidden border border-brand-300/50 bg-surface/60 shadow-[0_30px_60px_-30px_var(--glow)]">
               {media[0].type === "video" ? (
                 // eslint-disable-next-line jsx-a11y/media-has-caption
                 <video src={fileUrl(media[0].url)} poster={pictures(media[0], "view")[0]} controls className="w-full aspect-[3/4] md:aspect-[4/5] object-cover object-top md:object-center bg-black" />
@@ -104,19 +104,19 @@ export default function About({ lang, content }: { lang: Lang; content: SiteCont
               <BurnOverlay />
             </figure>
           ) : (
-            <div className="relative aspect-[16/10] md:aspect-[4/5] rounded-3xl border border-[var(--color-orange-300)]/40 bg-gradient-to-br from-[var(--color-orange-50)] via-white/60 to-[var(--color-orange-100)]/60 backdrop-blur-sm overflow-hidden">
+            <div className="relative aspect-[16/10] md:aspect-[4/5] rounded-3xl border border-brand-300/40 bg-gradient-to-br from-brand-50 via-surface/60 to-brand-100/60 backdrop-blur-sm overflow-hidden">
               <div className="absolute inset-0 grid place-items-center">
                 <div className="text-center px-6">
-                  <span className="block text-[11px] tracking-[0.3em] uppercase text-[var(--color-orange-600)] font-semibold">
+                  <span className="block text-[11px] tracking-[0.3em] uppercase text-brand-600 font-semibold">
                     {isRtl ? "ملخص سريع" : "At a glance"}
                   </span>
-                  <span className="mt-3 block text-4xl md:text-5xl font-bold text-[var(--color-ink)]">
+                  <span className="mt-3 block text-4xl md:text-5xl font-bold text-ink">
                     {isRtl ? "هندسة · حماية · أثر" : "Engineer · Protection · Impact"}
                   </span>
                 </div>
               </div>
-              <span aria-hidden className="absolute -top-10 -right-10 size-40 rounded-full bg-[var(--color-orange-300)]/30 blur-3xl" />
-              <span aria-hidden className="absolute -bottom-10 -left-10 size-40 rounded-full bg-[var(--color-orange-500)]/20 blur-3xl" />
+              <span aria-hidden className="absolute -top-10 -right-10 size-40 rounded-full bg-brand-300/30 blur-3xl" />
+              <span aria-hidden className="absolute -bottom-10 -left-10 size-40 rounded-full bg-brand-500/20 blur-3xl" />
             </div>
           )}
         </motion.div>

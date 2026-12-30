@@ -191,8 +191,8 @@ export function SnakeAcross({
                       className="absolute left-0 -translate-x-1/2 text-center"
                       style={{ width: label(i), [high ? "bottom" : "top"]: high ? ABOVE : BELOW }}
                     >
-                      <span className="block text-sm font-semibold text-[var(--color-orange-600)]">{it.year}</span>
-                      <h3 className="mt-0.5 text-balance break-words text-lg lg:text-xl short:text-lg font-semibold leading-snug text-[var(--color-ink)]">
+                      <span className="block text-sm font-semibold text-brand-600">{it.year}</span>
+                      <h3 className="mt-0.5 text-balance break-words text-lg lg:text-xl short:text-lg font-semibold leading-snug text-ink">
                         {title}
                       </h3>
                     </div>
@@ -211,7 +211,7 @@ export function SnakeAcross({
             type="button"
             onClick={() => scroller.current?.scrollBy({ left: (side === "left" ? -0.6 : 0.6) * width, behavior: reduce ? "auto" : "smooth" })}
             aria-label={(side === "left") !== rtl ? EARLIER[lang] : LATER[lang]}
-            className="absolute z-10 grid size-11 -translate-y-1/2 cursor-pointer place-items-center rounded-full border border-[var(--color-orange-300)]/60 bg-white text-[var(--color-orange-600)] shadow-md transition hover:bg-[var(--color-orange-50)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-orange-500)]/60"
+            className="absolute z-10 grid size-11 -translate-y-1/2 cursor-pointer place-items-center rounded-full border border-brand-300/60 bg-surface text-brand-600 shadow-md transition hover:bg-brand-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/60"
             style={{ top: middle, [side]: (side === "right") !== rtl ? RAIL_SIDE + 6 : 24 }}
           >
             <svg aria-hidden viewBox="0 0 16 16" className={`size-5 ${side === "left" ? "rotate-180" : ""}`}>
@@ -244,7 +244,6 @@ export function SnakeDown({
   const rtl = lang === "ar";
   const frame = useRef<HTMLDivElement>(null);
   const [drawing, setDrawing] = useState<Drawing | null>(null);
-  const reduce = useReducedMotion();
 
   useLayoutEffect(() => {
     const box = frame.current;
@@ -269,18 +268,18 @@ export function SnakeDown({
             <li key={it.id} className={`snake-row relative ps-[8.5rem] pe-5 pb-12 last:pb-0 ${sides[i % 2]}`}>
               <span aria-hidden data-stop className="absolute top-2.5 start-[6.25rem] size-0" />
               <motion.div
-                initial={reduce ? false : { opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.45, delay: 0.1 }}
                 className="break-words text-start"
               >
-                <span className="block text-sm font-semibold text-[var(--color-orange-600)]">{it.year}</span>
-                <h3 className="mt-0.5 text-balance text-lg md:text-xl font-semibold leading-snug text-[var(--color-ink)]">
+                <span className="block text-sm font-semibold text-brand-600">{it.year}</span>
+                <h3 className="mt-0.5 text-balance text-lg md:text-xl font-semibold leading-snug text-ink">
                   {title}
                 </h3>
                 {!brief && desc && (
-                  <p className="pt-2 text-sm leading-relaxed text-[var(--color-ink-soft)]">{desc}</p>
+                  <p className="pt-2 text-sm leading-relaxed text-ink-soft">{desc}</p>
                 )}
               </motion.div>
             </li>
@@ -368,9 +367,9 @@ function SnakeDrawing({
     >
       <defs>
         <linearGradient id={`${id}-skin`} gradientUnits="userSpaceOnUse" {...along}>
-          <stop stopColor="#ffd7a6" />
-          <stop offset="0.55" stopColor="#f79a3e" />
-          <stop offset="1" stopColor="#e0721a" />
+          <stop stopColor="var(--color-snake-1)" />
+          <stop offset="0.55" stopColor="var(--color-snake-2)" />
+          <stop offset="1" stopColor="var(--color-snake-3)" />
         </linearGradient>
         <mask id={`${id}-drawn`} maskUnits="userSpaceOnUse" x={-60} y={-60} width={width + 120} height={height + 120}>
           <motion.path
@@ -396,7 +395,7 @@ function SnakeDrawing({
               transition={{ duration: 0.3, delay: along * seconds }}
             >
               <circle r={r * 1.38} fill="var(--color-cream)" />
-              <circle r={r} fill="var(--color-orange-600)" />
+              <circle r={r} fill="var(--color-brand-600)" />
               <circle r={r * 0.42} fill="var(--color-cream)" />
             </motion.g>
           </g>

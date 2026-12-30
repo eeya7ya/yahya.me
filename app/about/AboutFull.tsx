@@ -20,7 +20,7 @@ export default function AboutFull({ content }: { content: SiteContent }) {
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
-        className="text-xs tracking-[0.3em] uppercase text-[var(--color-orange-600)]"
+        className="text-xs tracking-[0.3em] uppercase text-brand-600"
       >
         {title}
       </motion.span>
@@ -28,7 +28,7 @@ export default function AboutFull({ content }: { content: SiteContent }) {
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.15, duration: 0.6 }}
-        className="mt-5 md:mt-6 text-base md:text-xl leading-[1.8] md:leading-[1.9] text-[var(--color-ink)]"
+        className="mt-5 md:mt-6 text-base md:text-xl leading-[1.8] md:leading-[1.9] text-ink"
       >
         {body}
       </motion.p>
@@ -41,7 +41,7 @@ export default function AboutFull({ content }: { content: SiteContent }) {
         {values.map((v) => (
           <li
             key={v}
-            className="rounded-full border border-[var(--color-orange-300)]/60 bg-white/60 px-5 py-2 text-sm font-medium text-[var(--color-orange-600)]"
+            className="rounded-full border border-brand-300/60 bg-surface/60 px-5 py-2 text-sm font-medium text-brand-600"
           >
             {v}
           </li>
@@ -58,7 +58,7 @@ export default function AboutFull({ content }: { content: SiteContent }) {
           {media.map((m, i) => (
             <figure
               key={i}
-              className="rounded-2xl border border-[var(--color-orange-300)]/40 bg-white/70 overflow-hidden"
+              className="rounded-2xl border border-brand-300/40 bg-surface/70 overflow-hidden"
             >
               {m.type === "video" ? (
                 // eslint-disable-next-line jsx-a11y/media-has-caption
@@ -67,7 +67,7 @@ export default function AboutFull({ content }: { content: SiteContent }) {
                 <MediaImage sources={pictures(m, "view")} alt={m.caption ?? ""} className="w-full h-48 md:h-64 object-cover" />
               )}
               {m.caption && (
-                <figcaption className="px-4 py-2 text-sm text-[var(--color-ink-soft)]">{m.caption}</figcaption>
+                <figcaption className="px-4 py-2 text-sm text-ink-soft">{m.caption}</figcaption>
               )}
             </figure>
           ))}

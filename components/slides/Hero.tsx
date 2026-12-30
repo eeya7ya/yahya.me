@@ -35,7 +35,7 @@ export default function Hero({ lang, t, content, onNext }: Props) {
       {/* Protection-engineer themed backdrop — waveforms, grid, relay tokens */}
       <HeroTech />
 
-      {/* Photo — full-bleed background layer, sits BEHIND the orange UI */}
+      {/* Photo — full-bleed background layer, sits BEHIND the text */}
       <motion.div
         aria-hidden
         initial={{ scale: 1.04, opacity: 0 }}
@@ -49,19 +49,19 @@ export default function Hero({ lang, t, content, onNext }: Props) {
           onError={() => setPhotoSrc(fileUrl(photoUrl))}
           alt={name}
           className="h-full w-full object-contain object-bottom"
-          style={{ mixBlendMode: "multiply" }}
+          style={{ mixBlendMode: "var(--photo-blend)" as "multiply" }}
           loading="eager"
           fetchPriority="high"
         />
       </motion.div>
 
-      {/* Orange UI — name + tagline, sits ABOVE the photo */}
+      {/* Name + tagline, sits ABOVE the photo */}
       <div className="relative z-10 flex h-full flex-col justify-start md:justify-center pt-24 pb-[45%] px-6 sm:px-8 md:px-16 lg:px-24 md:py-20 md:pb-20 md:pt-20 md:max-w-[60%]">
         <motion.span
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.15, duration: 0.6 }}
-          className="text-sm sm:text-base md:text-xl lg:text-2xl text-[var(--color-orange-600)] tracking-widest uppercase"
+          className="text-sm sm:text-base md:text-xl lg:text-2xl text-brand-600 tracking-widest uppercase"
         >
           {greeting}
         </motion.span>
@@ -70,7 +70,7 @@ export default function Hero({ lang, t, content, onNext }: Props) {
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3, duration: 0.7 }}
-          className={`mt-3 text-5xl sm:text-6xl md:text-8xl lg:text-9xl font-bold text-[var(--color-ink)] ${
+          className={`mt-3 text-5xl sm:text-6xl md:text-8xl lg:text-9xl font-bold text-ink ${
             isRtl ? "leading-[1.35] pb-1" : "leading-[1.05]"
           }`}
         >
@@ -81,7 +81,7 @@ export default function Hero({ lang, t, content, onNext }: Props) {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.5, duration: 0.6 }}
-          className="mt-4 text-lg sm:text-xl md:text-2xl lg:text-3xl text-[var(--color-ink-soft)]"
+          className="mt-4 text-lg sm:text-xl md:text-2xl lg:text-3xl text-ink-soft"
         >
           {role}
         </motion.p>
@@ -93,8 +93,8 @@ export default function Hero({ lang, t, content, onNext }: Props) {
           transition={{ delay: 0.7, duration: 0.6 }}
           className="mt-6 md:mt-10 flex items-center gap-2"
         >
-          <span aria-hidden className="size-2.5 rounded-full bg-[var(--color-orange-500)] shadow-[0_0_0_4px_rgba(217,112,26,0.15)]" />
-          <span className="rounded-full border border-[var(--color-orange-300)]/60 bg-white/60 backdrop-blur px-3 py-1 md:px-4 md:py-1.5 text-sm sm:text-base md:text-lg font-semibold tracking-wide text-[var(--color-orange-600)]">
+          <span aria-hidden className="size-2.5 rounded-full bg-brand-500 ring-4 ring-brand-600/15" />
+          <span className="rounded-full border border-brand-300/60 bg-surface/60 backdrop-blur px-3 py-1 md:px-4 md:py-1.5 text-sm sm:text-base md:text-lg font-semibold tracking-wide text-brand-600">
             {tagline}
           </span>
         </motion.div>
@@ -117,11 +117,11 @@ export default function Hero({ lang, t, content, onNext }: Props) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.9, duration: 0.5 }}
-          className="mt-5 inline-flex items-center gap-2 self-start text-xs md:text-sm text-[var(--color-ink-soft)] hover:text-[var(--color-orange-600)] transition"
+          className="mt-5 inline-flex items-center gap-2 self-start text-xs md:text-sm text-ink-soft hover:text-brand-600 transition"
         >
-          <span aria-hidden className="size-1.5 rounded-full bg-[var(--color-orange-500)]/70" />
+          <span aria-hidden className="size-1.5 rounded-full bg-brand-500/70" />
           <span className="tracking-wide">{site}</span>
-          <span aria-hidden className="opacity-60">↗</span>
+          <span aria-hidden>↗</span>
         </motion.a>
       </div>
 
@@ -131,12 +131,12 @@ export default function Hero({ lang, t, content, onNext }: Props) {
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 1, duration: 0.5 }}
-        className="hidden md:inline-flex absolute md:bottom-12 left-1/2 -translate-x-1/2 z-20 group flex-col items-center gap-2 text-sm tracking-[0.2em] uppercase text-[var(--color-ink-soft)] hover:text-[var(--color-orange-600)] transition"
+        className="hidden md:inline-flex absolute md:bottom-12 left-1/2 -translate-x-1/2 z-20 group flex-col items-center gap-2 text-sm tracking-[0.2em] uppercase text-ink-soft hover:text-brand-600 transition"
       >
         <span>{cta}</span>
         <span
           aria-hidden
-          className="inline-flex items-center justify-center size-8 rounded-full border border-[var(--color-orange-300)]/60 bg-white/60 backdrop-blur transition-transform group-hover:translate-y-0.5 group-hover:border-[var(--color-orange-500)]"
+          className="inline-flex items-center justify-center size-8 rounded-full border border-brand-300/60 bg-surface/60 backdrop-blur transition-transform group-hover:translate-y-0.5 group-hover:border-brand-500"
         >
           <svg
             viewBox="0 0 24 24"
@@ -145,7 +145,7 @@ export default function Hero({ lang, t, content, onNext }: Props) {
             strokeWidth="2"
             strokeLinecap="round"
             strokeLinejoin="round"
-            className="size-4 text-[var(--color-orange-600)]"
+            className="size-4 text-brand-600"
           >
             <path d="M12 5v14" />
             <path d="m19 12-7 7-7-7" />

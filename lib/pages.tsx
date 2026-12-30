@@ -7,6 +7,7 @@ import ProjectsFull from "@/app/projects/ProjectsFull";
 import ContactFull from "@/app/contact/ContactFull";
 import { loadContent } from "@/lib/settings";
 import { loadAchievements, loadProjects, loadRoadmap } from "@/lib/content";
+import { contactQr } from "@/lib/vcard";
 import type { Lang } from "@/lib/i18n";
 
 export async function renderAboutPage(lang: Lang) {
@@ -72,7 +73,7 @@ export async function renderContactPage(lang: Lang) {
       <div className="min-h-screen sunglow">
         <SiteHeader current="contact" lang={lang} />
         <main>
-          <ContactFull content={content} />
+          <ContactFull content={content} qr={contactQr(content)} />
         </main>
       </div>
     </LangProvider>

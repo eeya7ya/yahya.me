@@ -74,7 +74,9 @@ Everything also has a code fallback if the DB is unavailable:
 
 - **Hero / nav / UI strings (defaults)** — `lib/i18n.ts`
 - **Static fallback CV data** — `lib/seed-data.ts`
-- **Color palette** — `app/globals.css` (`@theme` block)
+- **Color palettes** — `app/themes.css` (six, each in light and dark; the visitor
+  picks one, `lib/theme.ts`), the names of the colors in `app/globals.css`
+- **Photo in a saved contact** — `lib/contact-photo.ts`
 
 ## Routes
 

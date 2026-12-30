@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import { headers } from "next/headers";
+import { cookies, headers } from "next/headers";
 import JsonLd from "@/components/JsonLd";
 import { loadContent } from "@/lib/settings";
 import { langFromPath } from "@/lib/i18n";
 import { SITE_URL } from "@/lib/seo";
+import { LOOK_COOKIE, parseLook } from "@/lib/theme";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -65,6 +66,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const pathname = hdrs.get("x-pathname") ?? "/";
   const lang = langFromPath(pathname);
   const dir = lang === "ar" ? "rtl" : "ltr";
+
+  const look = parseLook((await cookies()).get(LOOK_COOKIE)?.value);
 
   const content = await loadContent();
   const sameAs = [content.contact.github, content.contact.linkedin, content.contact.website]
@@ -133,7 +136,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   };
 
   return (
-    <html lang={lang} dir={dir} suppressHydrationWarning>
+    <html lang={lang} dir={dir} data-theme={look.theme} data-mode={look.mode} suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />

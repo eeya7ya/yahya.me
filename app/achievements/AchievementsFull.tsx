@@ -38,8 +38,8 @@ export default function AchievementsFull({
         transition={{ duration: 0.5 }}
         className="mb-8 md:mb-12 text-center"
       >
-        <span className="text-[11px] tracking-[0.3em] uppercase text-[var(--color-orange-600)] font-semibold">{subtitle}</span>
-        <h2 className="mt-2 text-3xl sm:text-4xl md:text-5xl font-bold text-[var(--color-ink)] leading-[1.2]">{title}</h2>
+        <span className="text-[11px] tracking-[0.3em] uppercase text-brand-600 font-semibold">{subtitle}</span>
+        <h2 className="mt-2 text-3xl sm:text-4xl md:text-5xl font-bold text-ink leading-[1.2]">{title}</h2>
       </motion.div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6">
@@ -92,10 +92,10 @@ function AchievementCard({
             openAt(0);
           }
         }}
-        className={`group relative flex flex-col overflow-hidden rounded-3xl border border-[var(--color-orange-300)]/40 bg-white/75 backdrop-blur-sm hover:border-[var(--color-orange-500)] hover:shadow-[0_24px_60px_-25px_rgba(217,112,26,0.45)] transition ${hasMedia ? "cursor-pointer" : ""}`}
+        className={`group relative flex flex-col overflow-hidden rounded-3xl border border-brand-300/40 bg-surface/75 backdrop-blur-sm hover:border-brand-500 hover:shadow-[0_24px_60px_-25px_var(--glow)] transition ${hasMedia ? "cursor-pointer" : ""}`}
       >
         {hasMedia && cover && (
-          <div className="relative w-full aspect-[16/9] bg-gradient-to-br from-[var(--color-orange-50)] via-white to-[var(--color-orange-100)]/60 overflow-hidden">
+          <div className="relative w-full aspect-[16/9] bg-gradient-to-br from-brand-50 via-surface to-brand-100/60 overflow-hidden">
             {cover.type === "video" ? (
               <VideoCover url={cover.url} />
             ) : (
@@ -107,14 +107,14 @@ function AchievementCard({
               />
             )}
             {media.length > 1 && (
-              <span className="absolute bottom-3 right-3 rounded-full bg-black/55 text-white text-[11px] px-2 py-0.5 backdrop-blur-sm">
+              <span dir="ltr" className="absolute bottom-3 right-3 rounded-full bg-black/55 text-white text-[11px] px-2 py-0.5 backdrop-blur-sm">
                 +{media.length - 1}
               </span>
             )}
-            <span className="absolute top-3 left-3 rounded-full bg-white/85 backdrop-blur px-2.5 py-1 text-[11px] font-semibold tracking-wide text-[var(--color-orange-600)] border border-[var(--color-orange-300)]/60">
+            <span className="absolute top-3 left-3 rounded-full bg-surface/85 backdrop-blur px-2.5 py-1 text-[11px] font-semibold tracking-wide text-brand-600 border border-brand-300/60">
               {row.year}
             </span>
-            <span className="absolute top-3 right-3 grid place-items-center size-8 rounded-full bg-white/85 backdrop-blur text-base border border-[var(--color-orange-300)]/60">
+            <span className="absolute top-3 right-3 grid place-items-center size-8 rounded-full bg-surface/85 backdrop-blur text-base border border-brand-300/60">
               {ICONS[row.icon] ?? ICONS.spark}
             </span>
           </div>
@@ -131,7 +131,7 @@ function AchievementCard({
                   openAt(idx);
                 }}
                 aria-label={`Open media ${idx + 1}`}
-                className="relative shrink-0 size-14 rounded-lg overflow-hidden border border-[var(--color-orange-300)]/50 opacity-80 hover:opacity-100 hover:border-[var(--color-orange-500)] transition"
+                className="relative shrink-0 size-14 rounded-lg overflow-hidden border border-brand-300/50 opacity-80 hover:opacity-100 hover:border-brand-500 transition"
               >
                 <MediaImage
                   sources={pictures(m, "card")}
@@ -150,21 +150,21 @@ function AchievementCard({
 
         <div className="flex items-start gap-3 md:gap-4 p-4 sm:p-5 md:p-7">
           {!hasMedia && (
-            <span className="grid place-items-center size-14 shrink-0 rounded-xl bg-[var(--color-orange-50)] text-2xl border border-[var(--color-orange-300)]/40">
+            <span className="grid place-items-center size-14 shrink-0 rounded-xl bg-brand-50 text-2xl border border-brand-300/40">
               {ICONS[row.icon] ?? ICONS.spark}
             </span>
           )}
           <div className="flex-1 min-w-0">
             {!hasMedia && (
-              <span className="text-[11px] font-semibold tracking-wide text-[var(--color-orange-600)]">
+              <span className="text-[11px] font-semibold tracking-wide text-brand-600">
                 {row.year}
               </span>
             )}
-            <h3 className={`${hasMedia ? "" : "mt-1"} text-lg sm:text-xl md:text-2xl font-semibold text-[var(--color-ink)] leading-snug`}>
+            <h3 className={`${hasMedia ? "" : "mt-1"} text-lg sm:text-xl md:text-2xl font-semibold text-ink leading-snug`}>
               {t}
             </h3>
             {d && (
-              <p className="mt-1.5 md:mt-2 text-sm md:text-[15px] leading-relaxed text-[var(--color-ink-soft)]">
+              <p className="mt-1.5 md:mt-2 text-sm md:text-[15px] leading-relaxed text-ink-soft">
                 {d}
               </p>
             )}

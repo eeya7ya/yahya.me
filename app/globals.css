@@ -1,15 +1,26 @@
 @import "tailwindcss";
+@import "./themes.css";
 
+/* The names of the colours. The values here are the original orange set; the
+   chosen set in themes.css replaces them. */
 @theme {
   --color-cream: #fffaf3;
-  --color-cream-2: #fff3e2;
-  --color-orange-50: #fff4e6;
-  --color-orange-100: #ffe2bf;
-  --color-orange-300: #ffb066;
-  --color-orange-500: #f08a2b;
-  --color-orange-600: #d9701a;
+  --color-surface: #ffffff;
   --color-ink: #1a1410;
   --color-ink-soft: #4a3a2e;
+  --color-deep: #2b1b0d;
+  --color-on-deep: #f8af6c;
+  --color-brand-50: #fff4e6;
+  --color-brand-100: #ffe2bf;
+  --color-brand-300: #ffb066;
+  --color-brand-400: #f79a3e;
+  --color-brand-500: #f08a2b;
+  --color-brand-600: #d9701a;
+  --color-brand-700: #b4560f;
+  --color-on-brand: #ffffff;
+  --color-snake-1: #ffd7a6;
+  --color-snake-2: #f79a3e;
+  --color-snake-3: #e0721a;
 
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
   --font-arabic: "IBM Plex Sans Arabic", "Noto Naskh Arabic", "Cairo", system-ui, sans-serif;
@@ -17,6 +28,23 @@
 
 /* A laptop with the browser bars open. */
 @custom-variant short (@media (min-width: 48rem) and (max-height: 760px));
+
+/* A phone lying on its side. */
+@custom-variant low (@media (min-width: 37.5rem) and (max-height: 480px));
+
+@custom-variant dark (&:where([data-mode="dark"], [data-mode="dark"] *));
+
+html {
+  color-scheme: light;
+  --glow: color-mix(in srgb, var(--color-brand-600) 40%, transparent);
+  /* The portrait sinks into a light page, and stands as it is on a dark one. */
+  --photo-blend: multiply;
+}
+html[data-mode="dark"] {
+  color-scheme: dark;
+  --glow: color-mix(in srgb, var(--color-brand-500) 25%, transparent);
+  --photo-blend: normal;
+}
 
 html, body {
   height: 100%;
@@ -44,8 +72,8 @@ html[dir="ltr"] body {
 /* soft sun-glow used as a background flourish */
 .sunglow {
   background:
-    radial-gradient(60rem 40rem at 80% -10%, var(--color-orange-100) 0%, transparent 60%),
-    radial-gradient(40rem 30rem at -10% 100%, var(--color-orange-50) 0%, transparent 55%),
+    radial-gradient(60rem 40rem at 80% -10%, var(--color-brand-100) 0%, transparent 60%),
+    radial-gradient(40rem 30rem at -10% 100%, var(--color-brand-50) 0%, transparent 55%),
     var(--color-cream);
 }
 
@@ -69,11 +97,22 @@ html[dir="ltr"] body {
   width: 7px;
   height: 7px;
   border-radius: 9999px;
-  background: radial-gradient(circle, #ffe2b8 0%, #f08a2b 55%, rgba(240,138,43,0) 72%);
+  background: radial-gradient(circle, var(--color-snake-1) 0%, var(--color-brand-500) 55%, transparent 72%);
   animation: ember-rise 2.8s ease-in infinite;
 }
 
+/* The slow breathing glow of the "View more" button. */
+@keyframes cta-glow {
+  0%, 100% { box-shadow: 0 6px 18px -10px color-mix(in srgb, var(--color-brand-500) 50%, transparent); }
+  50% { box-shadow: 0 14px 38px -8px color-mix(in srgb, var(--color-brand-500) 85%, transparent); }
+}
+.cta-glow { animation: cta-glow 2.4s ease-in-out infinite; }
+
+/* Changing the colours: the old page fades into the new one. */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.3s; }
+
 @media (prefers-reduced-motion: reduce) {
+  .cta-glow { animation: none; }
   .burn-flicker { animation: none; }
   .ember { animation: none; opacity: 0; }
 }

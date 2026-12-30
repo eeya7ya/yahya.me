@@ -52,8 +52,8 @@ export default function ResumeDropdown({ lang, resumes, variant = "solid", align
 
   const solid = variant === "solid";
   const triggerClasses = solid
-    ? "bg-[var(--color-orange-500)] hover:bg-[var(--color-orange-600)] text-white"
-    : "border border-[var(--color-orange-300)]/60 bg-white/60 backdrop-blur text-[var(--color-orange-600)] hover:bg-[var(--color-orange-50)]";
+    ? "bg-brand-500 hover:bg-brand-600 text-on-brand"
+    : "border border-brand-300/60 bg-surface/60 backdrop-blur text-brand-600 hover:bg-brand-50";
 
   return (
     <div ref={ref} className={`relative inline-block ${className}`} dir={isRtl ? "rtl" : "ltr"}>
@@ -62,7 +62,7 @@ export default function ResumeDropdown({ lang, resumes, variant = "solid", align
         onClick={() => setOpen((v) => !v)}
         aria-haspopup="menu"
         aria-expanded={open}
-        className={`group inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-orange-600)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--color-cream)] ${triggerClasses}`}
+        className={`group inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2 focus-visible:ring-offset-cream ${triggerClasses}`}
       >
         {/* download glyph */}
         <svg
@@ -100,7 +100,7 @@ export default function ResumeDropdown({ lang, resumes, variant = "solid", align
             animate={reduce ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
             exit={reduce ? { opacity: 0 } : { opacity: 0, y: -6, scale: 0.98 }}
             transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-            className={`absolute z-30 mt-2 min-w-[15rem] overflow-hidden rounded-2xl border border-[var(--color-orange-300)]/60 bg-white/95 backdrop-blur shadow-[0_24px_50px_-24px_rgba(217,112,26,0.45)] ${
+            className={`absolute z-30 mt-2 min-w-[15rem] overflow-hidden rounded-2xl border border-brand-300/60 bg-surface/95 backdrop-blur shadow-[0_24px_50px_-24px_var(--glow)] ${
               menuAlign === "end" ? "end-0" : "start-0"
             }`}
           >
@@ -113,14 +113,14 @@ export default function ResumeDropdown({ lang, resumes, variant = "solid", align
                   target="_blank"
                   rel="noreferrer"
                   onClick={() => setOpen(false)}
-                  className={`flex items-center justify-between gap-3 px-4 py-3 text-sm text-[var(--color-ink)] transition-colors hover:bg-[var(--color-orange-50)] hover:text-[var(--color-orange-600)] ${
-                    i !== 0 ? "border-t border-[var(--color-orange-300)]/30" : ""
+                  className={`flex items-center justify-between gap-3 px-4 py-3 text-sm text-ink transition-colors hover:bg-brand-50 hover:text-brand-600 ${
+                    i !== 0 ? "border-t border-brand-300/30" : ""
                   }`}
                 >
                   <span className="flex items-center gap-2.5">
                     <span
                       aria-hidden
-                      className="grid size-6 place-items-center rounded-full bg-[var(--color-orange-50)] text-[11px] font-bold text-[var(--color-orange-600)]"
+                      className="grid size-6 place-items-center rounded-full bg-brand-50 text-[11px] font-bold text-brand-600"
                     >
                       {i + 1}
                     </span>
@@ -134,7 +134,7 @@ export default function ResumeDropdown({ lang, resumes, variant = "solid", align
                     strokeWidth="2"
                     strokeLinecap="round"
                     strokeLinejoin="round"
-                    className="size-4 shrink-0 text-[var(--color-orange-500)]"
+                    className="size-4 shrink-0 text-brand-500"
                   >
                     <path d="M12 3v12" />
                     <path d="m7 10 5 5 5-5" />

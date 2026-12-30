@@ -1,12 +1,12 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { SnakeAcross, SnakeDown, fitsAcross } from "@/components/SnakeRoadmap";
 import ViewMoreButton from "@/components/ViewMoreButton";
 import { dict, type Lang } from "@/lib/i18n";
 import type { RoadmapRow } from "@/lib/schema";
 import type { SiteContent } from "@/lib/settings";
+import { useSize } from "@/lib/useSize";
 
 export default function Roadmap({
   lang,
@@ -23,17 +23,7 @@ export default function Roadmap({
   const viewMore = dict[lang].ui.viewMore;
   const prefix = lang === "ar" ? "/ar" : "";
 
-  const slide = useRef<HTMLDivElement>(null);
-  const [size, setSize] = useState<{ width: number; height: number } | null>(null);
-  useLayoutEffect(() => {
-    const el = slide.current;
-    if (!el) return;
-    const update = () => setSize({ width: el.clientWidth, height: el.clientHeight });
-    update();
-    const observer = new ResizeObserver(update);
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
+  const [slide, size] = useSize<HTMLDivElement>();
 
   return (
     <div ref={slide} className="absolute inset-0 overflow-y-auto overflow-x-hidden no-scrollbar">
@@ -44,10 +34,10 @@ export default function Roadmap({
           transition={{ duration: 0.5 }}
           className="px-4 pb-4 text-center"
         >
-          <span className="text-[11px] md:text-xs tracking-[0.3em] uppercase text-[var(--color-orange-600)]">
+          <span className="text-[11px] md:text-xs tracking-[0.3em] uppercase text-brand-600">
             {subtitle}
           </span>
-          <h2 className="mt-2 text-3xl sm:text-4xl md:text-5xl short:text-4xl font-bold text-[var(--color-ink)]">{title}</h2>
+          <h2 className="mt-2 text-3xl sm:text-4xl md:text-5xl short:text-4xl font-bold text-ink">{title}</h2>
         </motion.div>
 
         {size &&

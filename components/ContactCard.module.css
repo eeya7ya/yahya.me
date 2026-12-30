@@ -1,0 +1,124 @@
+/* A business card that stands in the room it is given (.stage), as large as fits.
+   Everything on it is sized in em, so the whole card grows and shrinks as one. */
+.stage {
+  position: relative;
+  container-type: size;
+  perspective: 1500px;
+}
+
+/* Lying: 54em wide. His head reaches 14% above the card. */
+.card {
+  --w: min(100cqw, 151cqh, 60rem);
+  --h: calc(var(--w) / 1.75);
+  --edge: 0.32em;
+  position: absolute;
+  left: 50%;
+  top: calc(50% + var(--h) * 0.07);
+  width: var(--w);
+  height: var(--h);
+  margin: calc(var(--h) / -2) 0 0 calc(var(--w) / -2);
+  font-size: calc(var(--w) / 54);
+  transform-style: preserve-3d;
+}
+
+.turn { position: absolute; inset: 0; transform-style: preserve-3d; }
+
+/* The thickness: a stack of sheets in his colour, seen from the side. */
+.sheet {
+  position: absolute;
+  inset: 0;
+  border-radius: 1.5em;
+  background: var(--color-brand-500);
+}
+
+.side { position: absolute; inset: 0; -webkit-backface-visibility: hidden; backface-visibility: hidden; color: #fff; }
+.front { transform: translateZ(var(--edge)); }
+.back { transform: rotateY(180deg) translateZ(var(--edge)); }
+
+.paper {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 1.5em;
+  background: linear-gradient(150deg, color-mix(in srgb, var(--color-deep), #fff 9%), var(--color-deep) 60%);
+}
+.paper::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+}
+.paper svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+[dir="rtl"] .paper svg { transform: scaleX(-1); }
+
+/* Free above the card, cut off by its other sides. */
+.photo { position: absolute; inset: 0; clip-path: inset(-30% 0 0 0 round 0 0 1.5em 1.5em); pointer-events: none; }
+.photo img { position: absolute; max-width: none; top: -8.2em; height: 60em; inset-inline-start: 16.6em; }
+
+/* Any other photo has a background, so it stays on the card and fades into it. */
+.photo.plain { clip-path: inset(0 round 1.5em); }
+.photo.plain img { inset-block: 0; inset-inline: auto 0; width: 24em; height: 100%; object-fit: cover; mask-image: linear-gradient(to right, transparent, #000 45%); }
+[dir="rtl"] .photo.plain img { mask-image: linear-gradient(to left, transparent, #000 45%); }
+
+.who { position: absolute; top: 2.7em; inset-inline-start: 3em; max-width: 27em; }
+.name { font-size: 3.5em; line-height: 1.1; font-weight: 700; letter-spacing: -0.03em; }
+[dir="rtl"] .name { letter-spacing: 0; line-height: 1.4; }
+.role { margin-top: 0.35em; font-size: max(1.25em, 0.7rem); line-height: 1.35; color: var(--color-on-deep); }
+
+/* The space in a link is let out, so that its icon stands under the name. */
+.links { position: absolute; bottom: 1.5em; inset-inline-start: calc(3em / 1.3 - 0.7em); font-size: max(1.3em, 0.75rem); }
+.links li { height: min(2.5em, 7.8em / var(--rows)); }
+.tall { display: none; }
+
+.code { position: absolute; top: 3.4em; inset-inline-start: 3.4em; width: 24em; height: 24em; padding: 1.7em; border-radius: 1.2em; background: #fff; }
+.scan { position: absolute; bottom: 3.4em; inset-inline-start: 30.5em; width: 20em; }
+.scan p { font-size: 2.3em; line-height: 1.15; font-weight: 700; letter-spacing: -0.02em; text-wrap: balance; }
+.scan p + p { margin-top: 0.7em; font-size: 1.2em; line-height: 1.45; font-weight: 400; letter-spacing: 0; color: var(--color-on-deep); }
+[dir="rtl"] .scan p { letter-spacing: 0; line-height: 1.4; }
+
+.flip { position: absolute; top: 1.6em; inset-inline-end: 1.6em; }
+
+/* Standing, on a phone: the photo above, the words below. */
+@container (max-width: 37.5rem) and (max-aspect-ratio: 3/2) {
+  .card {
+    --w: min(100cqw - 0.75rem, max(21rem, 52cqh), 26rem);
+    --h: min(89cqh, var(--w) * 1.52);
+    top: calc(50% + var(--h) * 0.055);
+    font-size: clamp(0.75rem, var(--h) / 30, 1.25rem);
+  }
+  .wide { display: none; }
+  .tall { display: block; }
+  .photo img { inset-inline-start: 45%; height: calc(var(--h) * 1.3); top: calc(var(--h) * -0.193); translate: -50% 0; }
+  [dir="rtl"] .photo img { translate: 50% 0; }
+  .photo.plain img { inset-inline: 0; width: 100%; height: 62%; translate: none; mask-image: none; }
+  [dir="rtl"] .photo.plain img { translate: none; mask-image: none; }
+  .photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent 34%, var(--color-deep) 61%);
+  }
+  .who { top: auto; bottom: calc(var(--rows) * 2.5em + 2.4em); inset-inline: 1.5em; max-width: none; }
+  .name { font-size: 2.1em; }
+  .role { font-size: 1em; margin-top: 0.15em; }
+  .links { bottom: 1.1em; inset-inline-start: 0.8em; font-size: 1em; }
+  .links li { height: 2.5em; }
+  .code { top: 4.4em; inset-inline-start: 50%; width: min(80%, var(--h) - 13em); height: auto; aspect-ratio: 1; padding: 1.1em; translate: -50% 0; }
+  [dir="rtl"] .code { translate: 50% 0; }
+  .scan { bottom: 1.6em; inset-inline: 1.5em; width: auto; }
+  .scan p { font-size: 1.45em; }
+  .scan p + p { font-size: 0.95em; margin-top: 0.4em; }
+  .flip { top: 0.9em; inset-inline-end: 0.9em; }
+}
+
+/* The smallest phones: the code needs the room more than the words under it. */
+@container (max-width: 37.5rem) and (max-aspect-ratio: 3/2) and (max-height: 20rem) {
+  .photo::after { background: linear-gradient(transparent 12%, var(--color-deep) 58%); }
+  .code { top: 1em; inset-inline-start: 1em; width: min(var(--h) - 2em, 100% - 5.5em); padding: 0.8em; translate: none; }
+  [dir="rtl"] .code { translate: none; }
+  .scan { display: none; }
+}
+@container (max-height: 20rem) {
+  .flip span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}

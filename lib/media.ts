@@ -51,7 +51,7 @@ export function fileKey(url: string): string | null {
 }
 
 export function coverUrl(url: string, size: CoverSize): string | null {
-  if (url === "/profile.png") return "/profile.webp";
+  if (url === "/profile.png") return "/profile-cutout.webp";
   const key = fileKey(url);
   return key ? `${FILES_URL}/${key.replace(/\.light\.pdf$/, "")}.${size}.webp` : null;
 }

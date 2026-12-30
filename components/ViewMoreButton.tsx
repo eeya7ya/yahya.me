@@ -21,45 +21,31 @@ export default function ViewMoreButton({ href, label, rtl = false, variant = "so
   const solid = variant === "solid";
 
   const buttonClasses = solid
-    ? "bg-[var(--color-orange-500)] hover:bg-[var(--color-orange-600)] text-white"
-    : "border border-[var(--color-orange-300)]/60 bg-white/60 backdrop-blur text-[var(--color-orange-600)] hover:bg-[var(--color-orange-50)]";
+    ? "bg-brand-500 hover:bg-brand-600 text-on-brand"
+    : "border border-brand-300/60 bg-surface/60 backdrop-blur text-brand-600 hover:bg-brand-50";
 
   const shimmer = solid
-    ? "linear-gradient(110deg, transparent 35%, rgba(255,255,255,0.55) 50%, transparent 65%)"
-    : "linear-gradient(110deg, transparent 35%, rgba(240,138,43,0.28) 50%, transparent 65%)";
+    ? "linear-gradient(110deg, transparent 35%, color-mix(in srgb, var(--color-on-brand) 45%, transparent) 50%, transparent 65%)"
+    : "linear-gradient(110deg, transparent 35%, color-mix(in srgb, var(--color-brand-500) 28%, transparent) 50%, transparent 65%)";
 
   return (
     <motion.div
-      className="relative inline-flex rounded-full"
-      animate={
-        reduce
-          ? undefined
-          : {
-              boxShadow: [
-                "0 6px 18px -10px rgba(240,138,43,0.5)",
-                "0 14px 38px -8px rgba(240,138,43,0.85)",
-                "0 6px 18px -10px rgba(240,138,43,0.5)",
-              ],
-            }
-      }
-      transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
+      className="cta-glow relative inline-flex rounded-full"
       whileHover={reduce ? undefined : { scale: 1.045 }}
       whileTap={{ scale: 0.97 }}
     >
       <Link
         href={href}
-        className={`group relative inline-flex items-center gap-2 overflow-hidden rounded-full px-5 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-orange-600)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--color-cream)] ${buttonClasses}`}
+        className={`group relative inline-flex items-center gap-2 overflow-hidden rounded-full px-5 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2 focus-visible:ring-offset-cream ${buttonClasses}`}
       >
-        {!reduce && (
-          <motion.span
-            aria-hidden
-            className="pointer-events-none absolute inset-0"
-            style={{ backgroundImage: shimmer }}
-            initial={{ x: "-130%" }}
-            animate={{ x: "130%" }}
-            transition={{ duration: 1.05, repeat: Infinity, repeatDelay: 2.4, ease: "easeInOut" }}
-          />
-        )}
+        <motion.span
+          aria-hidden
+          className="pointer-events-none absolute inset-0 motion-reduce:hidden"
+          style={{ backgroundImage: shimmer }}
+          initial={{ x: "-130%" }}
+          animate={{ x: "130%" }}
+          transition={{ duration: 1.05, repeat: Infinity, repeatDelay: 2.4, ease: "easeInOut" }}
+        />
         <span className="relative z-10">{label}</span>
         <motion.span
           aria-hidden

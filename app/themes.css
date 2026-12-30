@@ -1,0 +1,102 @@
+/* The colours of the site: six presets, each one light and dark.
+
+   <html data-theme data-mode> picks one (lib/theme.ts). The selectors also match
+   further down the page, so that a swatch in the picker can show its own colours.
+   In every set but the original orange, texts and buttons have a contrast of at
+   least 4.5 : 1. */
+
+[data-theme="orange"] {
+  --color-cream: #fffaf3; --color-surface: #ffffff; --color-ink: #1a1410; --color-ink-soft: #4a3a2e;
+  --color-deep: #2b1b0d; --color-on-deep: #f8af6c;
+  --color-brand-50: #fff4e6; --color-brand-100: #ffe2bf; --color-brand-300: #ffb066; --color-brand-400: #f79a3e;
+  --color-brand-500: #f08a2b; --color-brand-600: #d9701a; --color-brand-700: #b4560f; --color-on-brand: #ffffff;
+  --color-snake-1: #ffd7a6; --color-snake-2: #f79a3e; --color-snake-3: #e0721a;
+}
+[data-mode="dark"][data-theme="orange"],
+[data-mode="dark"] [data-theme="orange"] {
+  --color-cream: #150f0a; --color-surface: #241c15; --color-ink: #f5efe9; --color-ink-soft: #c5b8ad;
+  --color-deep: #2b1b0d; --color-on-deep: #f8af6c;
+  --color-brand-50: #302114; --color-brand-100: #472c13; --color-brand-300: #915a23; --color-brand-400: #ce7c22;
+  --color-brand-500: #ef9436; --color-brand-600: #f8af6c; --color-brand-700: #ffcca1; --color-on-brand: #1c0e02;
+  --color-snake-1: #623e1c; --color-snake-2: #b66c18; --color-snake-3: #f59d46;
+}
+
+[data-theme="blue"] {
+  --color-cream: #f8fafe; --color-surface: #ffffff; --color-ink: #0f141c; --color-ink-soft: #3b4655;
+  --color-deep: #152030; --color-on-deep: #9ac3ff;
+  --color-brand-50: #ecf3fe; --color-brand-100: #d2e4ff; --color-brand-300: #88b6fa; --color-brand-400: #4a91f8;
+  --color-brand-500: #1a6fe1; --color-brand-600: #005dca; --color-brand-700: #0048a0; --color-on-brand: #ffffff;
+  --color-snake-1: #c0d9fe; --color-snake-2: #609efa; --color-snake-3: #1069da;
+}
+[data-mode="dark"][data-theme="blue"],
+[data-mode="dark"] [data-theme="blue"] {
+  --color-cream: #0d1117; --color-surface: #191e27; --color-ink: #ecf0f7; --color-ink-soft: #b2bbc9;
+  --color-deep: #152030; --color-on-deep: #9ac3ff;
+  --color-brand-50: #1b2534; --color-brand-100: #21334f; --color-brand-300: #4369a2; --color-brand-400: #5992e7;
+  --color-brand-500: #5c9eff; --color-brand-600: #9ac3ff; --color-brand-700: #c0d9fe; --color-on-brand: #081221;
+  --color-snake-1: #2f486d; --color-snake-2: #4c80cd; --color-snake-3: #68a5ff;
+}
+
+[data-theme="green"] {
+  --color-cream: #f6fcf9; --color-surface: #ffffff; --color-ink: #0c1612; --color-ink-soft: #364a41;
+  --color-deep: #0d251b; --color-on-deep: #80d5b1;
+  --color-brand-50: #e8f7f0; --color-brand-100: #c8eddb; --color-brand-300: #7ac7a6; --color-brand-400: #09ac7d;
+  --color-brand-500: #00805b; --color-brand-600: #03684a; --color-brand-700: #014f38; --color-on-brand: #ffffff;
+  --color-snake-1: #b5e4ce; --color-snake-2: #42b68b; --color-snake-3: #057957;
+}
+[data-mode="dark"][data-theme="green"],
+[data-mode="dark"] [data-theme="green"] {
+  --color-cream: #0b120f; --color-surface: #16211c; --color-ink: #eaf2ee; --color-ink-soft: #aebfb7;
+  --color-deep: #0d251b; --color-on-deep: #80d5b1;
+  --color-brand-50: #182921; --color-brand-100: #1a3a2d; --color-brand-300: #33785d; --color-brand-400: #3ea881;
+  --color-brand-500: #52c599; --color-brand-600: #80d5b1; --color-brand-700: #afe6cd; --color-on-brand: #04160e;
+  --color-snake-1: #265240; --color-snake-2: #329470; --color-snake-3: #60cca1;
+}
+
+[data-theme="red"] {
+  --color-cream: #fef8f8; --color-surface: #ffffff; --color-ink: #1b1111; --color-ink-soft: #543f3f;
+  --color-deep: #2e1819; --color-on-deep: #ffa4a7;
+  --color-brand-50: #feeeee; --color-brand-100: #ffd8d8; --color-brand-300: #f59598; --color-brand-400: #eb5a68;
+  --color-brand-500: #cf2946; --color-brand-600: #ba0235; --color-brand-700: #930027; --color-on-brand: #ffffff;
+  --color-snake-1: #ffc7c8; --color-snake-2: #f07079; --color-snake-3: #c81f40;
+}
+[data-mode="dark"][data-theme="red"],
+[data-mode="dark"] [data-theme="red"] {
+  --color-cream: #160e0e; --color-surface: #261b1b; --color-ink: #f7eeed; --color-ink-soft: #c8b5b5;
+  --color-deep: #2e1819; --color-on-deep: #ffa4a7;
+  --color-brand-50: #331e1e; --color-brand-100: #4c2628; --color-brand-300: #9c4d52; --color-brand-400: #dd6870;
+  --color-brand-500: #fa5f6d; --color-brand-600: #ffa4a7; --color-brand-700: #fec8c8; --color-on-brand: #1f0a0b;
+  --color-snake-1: #6a3638; --color-snake-2: #c45a61; --color-snake-3: #fa6773;
+}
+
+[data-theme="violet"] {
+  --color-cream: #faf9ff; --color-surface: #ffffff; --color-ink: #14121b; --color-ink-soft: #464254;
+  --color-deep: #211c2e; --color-on-deep: #c7b3fe;
+  --color-brand-50: #f3f1fe; --color-brand-100: #e5ddfe; --color-brand-300: #baa6f3; --color-brand-400: #9d78ed;
+  --color-brand-500: #7e50d1; --color-brand-600: #6e3dbd; --color-brand-700: #562a99; --color-on-brand: #ffffff;
+  --color-snake-1: #dbcfff; --color-snake-2: #a789f0; --color-snake-3: #794acb;
+}
+[data-mode="dark"][data-theme="violet"],
+[data-mode="dark"] [data-theme="violet"] {
+  --color-cream: #110f16; --color-surface: #1f1c26; --color-ink: #f0eff6; --color-ink-soft: #bbb8c7;
+  --color-deep: #211c2e; --color-on-deep: #c7b3fe;
+  --color-brand-50: #262132; --color-brand-100: #352d4c; --color-brand-300: #6e5c9c; --color-brand-400: #9a7edd;
+  --color-brand-500: #a984fb; --color-brand-600: #c7b3fe; --color-brand-700: #dbcfff; --color-on-brand: #130e1f;
+  --color-snake-1: #4b3f69; --color-snake-2: #886ec4; --color-snake-3: #ae8dfc;
+}
+
+[data-theme="graphite"] {
+  --color-cream: #f9fafc; --color-surface: #ffffff; --color-ink: #121417; --color-ink-soft: #41454c;
+  --color-deep: #1d1f23; --color-on-deep: #dadee6;
+  --color-brand-50: #f1f3f5; --color-brand-100: #dfe3ea; --color-brand-300: #afb4be; --color-brand-400: #8b93a0;
+  --color-brand-500: #404855; --color-brand-600: #363d4a; --color-brand-700: #232934; --color-on-brand: #ffffff;
+  --color-snake-1: #d4d8de; --color-snake-2: #989fab; --color-snake-3: #3b4350;
+}
+[data-mode="dark"][data-theme="graphite"],
+[data-mode="dark"] [data-theme="graphite"] {
+  --color-cream: #0f1113; --color-surface: #1c1e21; --color-ink: #eff0f3; --color-ink-soft: #b7bbc1;
+  --color-deep: #1d1f23; --color-on-deep: #dadee6;
+  --color-brand-50: #222528; --color-brand-100: #303338; --color-brand-300: #656971; --color-brand-400: #8c929e;
+  --color-brand-500: #c4cbd8; --color-brand-600: #dadee6; --color-brand-700: #eff2f7; --color-on-brand: #0f1216;
+  --color-snake-1: #45484d; --color-snake-2: #7b808b; --color-snake-3: #cad1de;
+}

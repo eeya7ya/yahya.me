@@ -73,22 +73,22 @@ export default function AdminPanel({ content, roadmap, achievements, projects, d
 
   return (
     <div className="min-h-screen sunglow">
-      <header className="sticky top-0 z-30 backdrop-blur bg-[var(--color-cream)]/75 border-b border-[var(--color-orange-300)]/30">
+      <header className="sticky top-0 z-30 backdrop-blur bg-cream/75 border-b border-brand-300/30">
         <div className="max-w-6xl mx-auto px-6 md:px-10 py-4 flex items-center justify-between gap-4">
           <div className="flex items-center gap-4">
-            <Link href="/" className="text-sm font-medium text-[var(--color-ink)]/80 hover:text-[var(--color-orange-600)]">
+            <Link href="/" className="text-sm font-medium text-ink/80 hover:text-brand-600">
               ← Site
             </Link>
             <h1 className="text-lg font-bold">Admin</h1>
             {!dbConnected && (
-              <span className="text-xs px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200">
+              <span className="text-xs px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200 dark:bg-amber-950 dark:text-amber-200 dark:border-amber-900">
                 DB not connected — changes won&apos;t persist
               </span>
             )}
           </div>
           <button
             onClick={logout}
-            className="text-xs px-3 py-1.5 rounded-full border border-[var(--color-orange-300)]/60 bg-white/70 hover:bg-[var(--color-orange-50)]"
+            className="text-xs px-3 py-1.5 rounded-full border border-brand-300/60 bg-surface/70 hover:bg-brand-50"
           >
             Sign out
           </button>
@@ -101,8 +101,8 @@ export default function AdminPanel({ content, roadmap, achievements, projects, d
               onClick={() => setTab(t)}
               className={`px-3 py-1.5 rounded-full text-xs transition ${
                 tab === t
-                  ? "bg-[var(--color-orange-500)] text-white"
-                  : "border border-[var(--color-orange-300)]/60 text-[var(--color-ink-soft)] hover:text-[var(--color-orange-600)]"
+                  ? "bg-brand-500 text-on-brand"
+                  : "border border-brand-300/60 text-ink-soft hover:text-brand-600"
               }`}
             >
               {t}
@@ -133,7 +133,7 @@ export default function AdminPanel({ content, roadmap, achievements, projects, d
       </main>
 
       {toast && (
-        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 rounded-full bg-[var(--color-ink)] text-white text-xs px-4 py-2 shadow-lg">
+        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 rounded-full bg-ink text-cream text-xs px-4 py-2 shadow-lg">
           {toast}
         </div>
       )}
@@ -188,12 +188,12 @@ function ContentEditor({
         <Field label="Photo URL" value={draft.photoUrl} onChange={(v) => setDraft({ ...draft, photoUrl: v })} />
         {draft.photoUrl && (
           /* eslint-disable-next-line @next/next/no-img-element */
-          <img src={draft.photoUrl} alt="preview" className="mt-2 h-32 w-32 object-cover rounded-xl border border-[var(--color-orange-300)]/40" />
+          <img src={draft.photoUrl} alt="preview" className="mt-2 h-32 w-32 object-cover rounded-xl border border-brand-300/40" />
         )}
       </Section>
 
       <Section title="Résumés (download dropdown)">
-        <p className="text-xs text-[var(--color-ink-soft)]">
+        <p className="text-xs text-ink-soft">
           Shown as a download dropdown on the home and About sections. Order top-to-bottom is the order visitors see — keep protection first, then networking, then ELV &amp; home automation. Entries without an uploaded file are hidden on the site.
         </p>
         <ResumesEditor
@@ -300,7 +300,7 @@ function ContentEditor({
         <button
           onClick={save}
           disabled={busy}
-          className="rounded-full bg-[var(--color-orange-500)] hover:bg-[var(--color-orange-600)] disabled:opacity-60 text-white text-sm font-semibold px-6 py-2.5 shadow-lg transition"
+          className="rounded-full bg-brand-500 hover:bg-brand-600 disabled:opacity-60 text-on-brand text-sm font-semibold px-6 py-2.5 shadow-lg transition"
         >
           {busy ? "Saving..." : "Save all"}
         </button>
@@ -405,12 +405,12 @@ function RoadmapEditor({
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <h2 className="text-xl font-bold">Roadmap entries</h2>
-        <button onClick={addRow} className="rounded-full border border-[var(--color-orange-300)]/60 bg-white/70 px-3 py-1.5 text-xs hover:bg-[var(--color-orange-50)]">
+        <button onClick={addRow} className="rounded-full border border-brand-300/60 bg-surface/70 px-3 py-1.5 text-xs hover:bg-brand-50">
           + Add entry
         </button>
       </div>
       {rows.map((row) => (
-        <div key={row.id} className="rounded-2xl border border-[var(--color-orange-300)]/40 bg-white/70 p-5 space-y-3">
+        <div key={row.id} className="rounded-2xl border border-brand-300/40 bg-surface/70 p-5 space-y-3">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
             <Field label="Year" value={row.year} onChange={(v) => update(row.id, { year: v })} />
             <Field label="Sort" type="number" value={String(row.sortOrder)} onChange={(v) => update(row.id, { sortOrder: Number(v) || 0 })} />
@@ -424,10 +424,10 @@ function RoadmapEditor({
             <TextareaField label="Desc (EN)" value={row.descEn} onChange={(v) => update(row.id, { descEn: v })} />
           </div>
           <div className="flex items-center justify-end gap-2">
-            <button onClick={() => deleteRow(row)} disabled={busy} className="text-xs px-3 py-1.5 rounded-full border border-red-300 text-red-700 hover:bg-red-50 disabled:opacity-60">
+            <button onClick={() => deleteRow(row)} disabled={busy} className="text-xs px-3 py-1.5 rounded-full border border-red-300 text-red-700 hover:bg-red-50 dark:border-red-900 dark:text-red-300 dark:hover:bg-red-950 disabled:opacity-60">
               Delete
             </button>
-            <button onClick={() => saveRow(row)} disabled={busy} className="text-xs px-4 py-1.5 rounded-full bg-[var(--color-orange-500)] hover:bg-[var(--color-orange-600)] text-white disabled:opacity-60">
+            <button onClick={() => saveRow(row)} disabled={busy} className="text-xs px-4 py-1.5 rounded-full bg-brand-500 hover:bg-brand-600 text-on-brand disabled:opacity-60">
               {row._isNew ? "Create" : "Save"}
             </button>
           </div>
@@ -526,21 +526,21 @@ function AchievementsEditor({
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <h2 className="text-xl font-bold">Achievements</h2>
-        <button onClick={addRow} className="rounded-full border border-[var(--color-orange-300)]/60 bg-white/70 px-3 py-1.5 text-xs hover:bg-[var(--color-orange-50)]">
+        <button onClick={addRow} className="rounded-full border border-brand-300/60 bg-surface/70 px-3 py-1.5 text-xs hover:bg-brand-50">
           + Add entry
         </button>
       </div>
       {rows.map((row) => (
-        <div key={row.id} className="rounded-2xl border border-[var(--color-orange-300)]/40 bg-white/70 p-5 space-y-3">
+        <div key={row.id} className="rounded-2xl border border-brand-300/40 bg-surface/70 p-5 space-y-3">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
             <Field label="Year" value={row.year} onChange={(v) => update(row.id, { year: v })} />
             <Field label="Sort" type="number" value={String(row.sortOrder)} onChange={(v) => update(row.id, { sortOrder: Number(v) || 0 })} />
             <div>
-              <label className="block text-xs font-medium text-[var(--color-ink-soft)]">Icon</label>
+              <label className="block text-xs font-medium text-ink-soft">Icon</label>
               <select
                 value={row.icon}
                 onChange={(e) => update(row.id, { icon: e.target.value })}
-                className="mt-1 w-full rounded-lg border border-[var(--color-orange-300)]/50 bg-white px-2 py-2 text-sm"
+                className="mt-1 w-full rounded-lg border border-brand-300/50 bg-surface px-2 py-2 text-sm"
               >
                 {ICON_OPTIONS.map((i) => <option key={i} value={i}>{i}</option>)}
               </select>
@@ -566,10 +566,10 @@ function AchievementsEditor({
             flash={flash}
           />
           <div className="flex items-center justify-end gap-2">
-            <button onClick={() => deleteRow(row)} disabled={busy} className="text-xs px-3 py-1.5 rounded-full border border-red-300 text-red-700 hover:bg-red-50 disabled:opacity-60">
+            <button onClick={() => deleteRow(row)} disabled={busy} className="text-xs px-3 py-1.5 rounded-full border border-red-300 text-red-700 hover:bg-red-50 dark:border-red-900 dark:text-red-300 dark:hover:bg-red-950 disabled:opacity-60">
               Delete
             </button>
-            <button onClick={() => saveRow(row)} disabled={busy} className="text-xs px-4 py-1.5 rounded-full bg-[var(--color-orange-500)] hover:bg-[var(--color-orange-600)] text-white disabled:opacity-60">
+            <button onClick={() => saveRow(row)} disabled={busy} className="text-xs px-4 py-1.5 rounded-full bg-brand-500 hover:bg-brand-600 text-on-brand disabled:opacity-60">
               {row._isNew ? "Create" : "Save"}
             </button>
           </div>
@@ -693,12 +693,12 @@ function ProjectsEditor({
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <h2 className="text-xl font-bold">Projects</h2>
-        <button onClick={addNewField} className="rounded-full border border-[var(--color-orange-300)]/60 bg-white/70 px-3 py-1.5 text-xs hover:bg-[var(--color-orange-50)]">
+        <button onClick={addNewField} className="rounded-full border border-brand-300/60 bg-surface/70 px-3 py-1.5 text-xs hover:bg-brand-50">
           + Add project
         </button>
       </div>
       {sortedFields.map((field) => (
-        <div key={field} className="rounded-2xl border border-[var(--color-orange-300)]/40 bg-white/70 overflow-hidden">
+        <div key={field} className="rounded-2xl border border-brand-300/40 bg-surface/70 overflow-hidden">
           <button
             onClick={() => setExpandedFields((s) => {
               const next = new Set(s);
@@ -706,21 +706,21 @@ function ProjectsEditor({
               else next.add(field);
               return next;
             })}
-            className="w-full px-5 py-4 flex items-center justify-between hover:bg-[var(--color-orange-50)] transition"
+            className="w-full px-5 py-4 flex items-center justify-between hover:bg-brand-50 transition"
           >
-            <h3 className="font-semibold text-[var(--color-ink)]">{field}</h3>
-            <span className="text-sm text-[var(--color-ink-soft)]">
+            <h3 className="font-semibold text-ink">{field}</h3>
+            <span className="text-sm text-ink-soft">
               {expandedFields.has(field) ? "▼" : "▶"} {groupedByField[field].length}
             </span>
           </button>
           {expandedFields.has(field) && (
-            <div className="px-5 pb-4 space-y-3 border-t border-[var(--color-orange-300)]/20">
+            <div className="px-5 pb-4 space-y-3 border-t border-brand-300/20">
               {groupedByField[field].map((row) => (
                 <ProjectRow key={row.id} row={row} field={field} busy={busy} onUpdate={update} onSave={saveRow} onDelete={deleteRow} flash={flash} />
               ))}
               <button
                 onClick={() => addRowToField(field)}
-                className="w-full text-xs px-3 py-2 rounded-lg border border-dashed border-[var(--color-orange-300)]/40 text-[var(--color-ink-soft)] hover:bg-[var(--color-orange-50)] hover:border-[var(--color-orange-300)]/60 transition"
+                className="w-full text-xs px-3 py-2 rounded-lg border border-dashed border-brand-300/40 text-ink-soft hover:bg-brand-50 hover:border-brand-300/60 transition"
               >
                 + Add project to {field}
               </button>
@@ -750,7 +750,7 @@ function ProjectRow({
   flash: (msg: string) => void;
 }) {
   return (
-    <div className="rounded-xl border border-[var(--color-orange-300)]/30 bg-white/50 p-4 space-y-3">
+    <div className="rounded-xl border border-brand-300/30 bg-surface/50 p-4 space-y-3">
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
         <Field label="Year" value={row.year} onChange={(v) => onUpdate(row.id, { year: v })} />
         <Field label="Sort" type="number" value={String(row.sortOrder)} onChange={(v) => onUpdate(row.id, { sortOrder: Number(v) || 0 })} />
@@ -770,10 +770,10 @@ function ProjectRow({
         allowPdf
       />
       <div className="flex items-center justify-end gap-2">
-        <button onClick={() => onDelete(row)} disabled={busy} className="text-xs px-3 py-1.5 rounded-full border border-red-300 text-red-700 hover:bg-red-50 disabled:opacity-60">
+        <button onClick={() => onDelete(row)} disabled={busy} className="text-xs px-3 py-1.5 rounded-full border border-red-300 text-red-700 hover:bg-red-50 dark:border-red-900 dark:text-red-300 dark:hover:bg-red-950 disabled:opacity-60">
           Delete
         </button>
-        <button onClick={() => onSave(row)} disabled={busy} className="text-xs px-4 py-1.5 rounded-full bg-[var(--color-orange-500)] hover:bg-[var(--color-orange-600)] text-white disabled:opacity-60">
+        <button onClick={() => onSave(row)} disabled={busy} className="text-xs px-4 py-1.5 rounded-full bg-brand-500 hover:bg-brand-600 text-on-brand disabled:opacity-60">
           {row._isNew ? "Create" : "Save"}
         </button>
       </div>
@@ -935,21 +935,21 @@ function UrlUploadField({
 
   return (
     <div>
-      <label className="block text-xs font-medium text-[var(--color-ink-soft)]">{label}</label>
+      <label className="block text-xs font-medium text-ink-soft">{label}</label>
       <div className="mt-1 flex items-center gap-2">
         <input
           type="text"
           value={value}
           onChange={(e) => onChange(e.target.value)}
           placeholder="https://… or upload"
-          className="flex-1 rounded-lg border border-[var(--color-orange-300)]/50 bg-white px-3 py-2 text-sm focus:outline-none focus:border-[var(--color-orange-500)]"
+          className="flex-1 rounded-lg border border-brand-300/50 bg-surface px-3 py-2 text-sm focus:outline-none focus:border-brand-500"
           dir="ltr"
         />
         <button
           type="button"
           onClick={() => inputRef.current?.click()}
           disabled={busy}
-          className="shrink-0 text-xs px-3 py-2 rounded-lg border border-[var(--color-orange-300)]/60 bg-white/70 hover:bg-[var(--color-orange-50)] disabled:opacity-60"
+          className="shrink-0 text-xs px-3 py-2 rounded-lg border border-brand-300/60 bg-surface/70 hover:bg-brand-50 disabled:opacity-60"
         >
           {busy ? "Uploading…" : "Upload"}
         </button>
@@ -957,22 +957,22 @@ function UrlUploadField({
           <button
             type="button"
             onClick={() => onChange("")}
-            className="shrink-0 text-xs px-2 py-2 rounded-lg border border-red-300 text-red-700 hover:bg-red-50"
+            className="shrink-0 text-xs px-2 py-2 rounded-lg border border-red-300 text-red-700 hover:bg-red-50 dark:border-red-900 dark:text-red-300 dark:hover:bg-red-950"
           >
             Clear
           </button>
         )}
         <input ref={inputRef} type="file" accept={accept} className="hidden" onChange={onPick} />
       </div>
-      {err && <p className="mt-1 text-xs text-red-700">{err}</p>}
+      {err && <p className="mt-1 text-xs text-red-700 dark:text-red-300">{err}</p>}
       {value && !err && (
         <div className="mt-2">
           {isVideo ? (
             // eslint-disable-next-line jsx-a11y/media-has-caption
-            <video src={value} controls className="max-h-40 rounded-lg border border-[var(--color-orange-300)]/40" />
+            <video src={value} controls className="max-h-40 rounded-lg border border-brand-300/40" />
           ) : (
             /* eslint-disable-next-line @next/next/no-img-element */
-            <img src={value} alt="preview" className="max-h-40 rounded-lg border border-[var(--color-orange-300)]/40 object-contain" />
+            <img src={value} alt="preview" className="max-h-40 rounded-lg border border-brand-300/40 object-contain" />
           )}
         </div>
       )}
@@ -1067,12 +1067,12 @@ function MediaGallery({
   return (
     <div>
       <div className="flex items-center justify-between">
-        <label className="block text-xs font-medium text-[var(--color-ink-soft)]">Media (images / videos)</label>
+        <label className="block text-xs font-medium text-ink-soft">Media (images / videos)</label>
         <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={addByUrl}
-            className="text-xs px-3 py-1.5 rounded-full border border-[var(--color-orange-300)]/60 bg-white/70 hover:bg-[var(--color-orange-50)]"
+            className="text-xs px-3 py-1.5 rounded-full border border-brand-300/60 bg-surface/70 hover:bg-brand-50"
           >
             + URL
           </button>
@@ -1080,7 +1080,7 @@ function MediaGallery({
             type="button"
             onClick={() => inputRef.current?.click()}
             disabled={busy}
-            className="text-xs px-3 py-1.5 rounded-full border border-[var(--color-orange-300)]/60 bg-white/70 hover:bg-[var(--color-orange-50)] disabled:opacity-60"
+            className="text-xs px-3 py-1.5 rounded-full border border-brand-300/60 bg-surface/70 hover:bg-brand-50 disabled:opacity-60"
           >
             {busy ? "Uploading…" : "+ Upload"}
           </button>
@@ -1096,11 +1096,11 @@ function MediaGallery({
       </div>
 
       {items.length === 0 ? (
-        <p className="mt-2 text-xs text-[var(--color-ink-soft)]">No media yet. Upload certificates, photos, or short videos.</p>
+        <p className="mt-2 text-xs text-ink-soft">No media yet. Upload certificates, photos, or short videos.</p>
       ) : (
         <ul className="mt-3 grid grid-cols-2 md:grid-cols-3 gap-3">
           {items.map((m, i) => (
-            <li key={i} className="rounded-xl border border-[var(--color-orange-300)]/40 bg-white p-2 space-y-2">
+            <li key={i} className="rounded-xl border border-brand-300/40 bg-surface p-2 space-y-2">
               {m.type === "video" ? (
                 // eslint-disable-next-line jsx-a11y/media-has-caption
                 <video src={fileUrl(m.url)} poster={pictures(m, "card")[0]} preload="none" controls className="w-full h-32 rounded-lg object-cover" />
@@ -1109,7 +1109,7 @@ function MediaGallery({
                   href={m.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="relative block h-32 w-full overflow-hidden rounded-lg bg-white border border-[var(--color-orange-300)]/40"
+                  className="relative block h-32 w-full overflow-hidden rounded-lg bg-surface border border-brand-300/40"
                 >
                   <MediaImage
                     key={m.thumbUrl}
@@ -1117,10 +1117,10 @@ function MediaGallery({
                     alt={m.caption || "PDF preview"}
                     className="size-full object-cover"
                     fallback={
-                      <span className="absolute inset-0 grid place-items-center text-3xl text-[var(--color-orange-600)]">📄</span>
+                      <span className="absolute inset-0 grid place-items-center text-3xl text-brand-600">📄</span>
                     }
                   />
-                  <span className="absolute top-1 right-1 rounded-full bg-[var(--color-orange-500)] text-white text-[9px] font-semibold tracking-wider uppercase px-1.5 py-0.5 shadow">PDF</span>
+                  <span className="absolute top-1 right-1 rounded-full bg-brand-500 text-on-brand text-[9px] font-semibold tracking-wider uppercase px-1.5 py-0.5 shadow">PDF</span>
                 </a>
               ) : (
                 <MediaImage sources={pictures(m, "card")} alt={m.caption ?? ""} className="w-full h-32 rounded-lg object-cover" />
@@ -1130,17 +1130,17 @@ function MediaGallery({
                 value={m.caption ?? ""}
                 onChange={(e) => updateItem(i, { caption: e.target.value })}
                 placeholder="Caption (optional)"
-                className="w-full rounded-md border border-[var(--color-orange-300)]/40 bg-white px-2 py-1 text-xs"
+                className="w-full rounded-md border border-brand-300/40 bg-surface px-2 py-1 text-xs"
               />
               <div className="flex items-center justify-between text-xs gap-2">
-                <span className="text-[var(--color-ink-soft)] shrink-0">{m.type}</span>
+                <span className="text-ink-soft shrink-0">{m.type}</span>
                 <div className="flex items-center gap-1.5">
                   {m.type === "pdf" && (
                     <button
                       type="button"
                       onClick={() => regenerateThumb(i)}
                       disabled={busy}
-                      className="px-2 py-0.5 rounded-full border border-[var(--color-orange-300)]/60 text-[var(--color-orange-700)] hover:bg-[var(--color-orange-50)] disabled:opacity-60"
+                      className="px-2 py-0.5 rounded-full border border-brand-300/60 text-brand-700 hover:bg-brand-50 disabled:opacity-60"
                       title="Render the PDF's first page and store it as the cover"
                     >
                       {m.thumbUrl ? "Re-render" : "Generate thumb"}
@@ -1149,7 +1149,7 @@ function MediaGallery({
                   <button
                     type="button"
                     onClick={() => removeItem(i)}
-                    className="px-2 py-0.5 rounded-full border border-red-300 text-red-700 hover:bg-red-50"
+                    className="px-2 py-0.5 rounded-full border border-red-300 text-red-700 hover:bg-red-50 dark:border-red-900 dark:text-red-300 dark:hover:bg-red-950"
                   >
                     Remove
                   </button>
@@ -1194,18 +1194,18 @@ function ResumesEditor({
   return (
     <div className="space-y-3">
       {items.length === 0 && (
-        <p className="text-xs text-[var(--color-ink-soft)]">No résumés yet — add one below.</p>
+        <p className="text-xs text-ink-soft">No résumés yet — add one below.</p>
       )}
       {items.map((r, i) => (
-        <div key={i} className="rounded-xl border border-[var(--color-orange-300)]/30 bg-white/50 p-4 space-y-3">
+        <div key={i} className="rounded-xl border border-brand-300/30 bg-surface/50 p-4 space-y-3">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-[var(--color-ink-soft)]">#{i + 1}</span>
+            <span className="text-xs font-semibold text-ink-soft">#{i + 1}</span>
             <div className="flex items-center gap-1.5">
               <button
                 type="button"
                 onClick={() => move(i, -1)}
                 disabled={i === 0}
-                className="px-2 py-0.5 rounded-full border border-[var(--color-orange-300)]/60 text-[var(--color-ink-soft)] hover:bg-[var(--color-orange-50)] disabled:opacity-40"
+                className="px-2 py-0.5 rounded-full border border-brand-300/60 text-ink-soft hover:bg-brand-50 disabled:opacity-40"
                 title="Move up"
               >
                 ↑
@@ -1214,7 +1214,7 @@ function ResumesEditor({
                 type="button"
                 onClick={() => move(i, 1)}
                 disabled={i === items.length - 1}
-                className="px-2 py-0.5 rounded-full border border-[var(--color-orange-300)]/60 text-[var(--color-ink-soft)] hover:bg-[var(--color-orange-50)] disabled:opacity-40"
+                className="px-2 py-0.5 rounded-full border border-brand-300/60 text-ink-soft hover:bg-brand-50 disabled:opacity-40"
                 title="Move down"
               >
                 ↓
@@ -1222,7 +1222,7 @@ function ResumesEditor({
               <button
                 type="button"
                 onClick={() => remove(i)}
-                className="px-2 py-0.5 rounded-full border border-red-300 text-red-700 hover:bg-red-50 text-xs"
+                className="px-2 py-0.5 rounded-full border border-red-300 text-red-700 hover:bg-red-50 dark:border-red-900 dark:text-red-300 dark:hover:bg-red-950 text-xs"
               >
                 Remove
               </button>
@@ -1238,7 +1238,7 @@ function ResumesEditor({
       <button
         type="button"
         onClick={add}
-        className="w-full text-xs px-3 py-2 rounded-lg border border-dashed border-[var(--color-orange-300)]/40 text-[var(--color-ink-soft)] hover:bg-[var(--color-orange-50)] hover:border-[var(--color-orange-300)]/60 transition"
+        className="w-full text-xs px-3 py-2 rounded-lg border border-dashed border-brand-300/40 text-ink-soft hover:bg-brand-50 hover:border-brand-300/60 transition"
       >
         + Add résumé
       </button>
@@ -1276,21 +1276,21 @@ function ResumeFileField({
 
   return (
     <div>
-      <label className="block text-xs font-medium text-[var(--color-ink-soft)]">PDF file</label>
+      <label className="block text-xs font-medium text-ink-soft">PDF file</label>
       <div className="mt-1 flex items-center gap-2">
         <input
           type="text"
           value={value}
           onChange={(e) => onChange(e.target.value)}
           placeholder="https://… or upload a PDF"
-          className="flex-1 rounded-lg border border-[var(--color-orange-300)]/50 bg-white px-3 py-2 text-sm focus:outline-none focus:border-[var(--color-orange-500)]"
+          className="flex-1 rounded-lg border border-brand-300/50 bg-surface px-3 py-2 text-sm focus:outline-none focus:border-brand-500"
           dir="ltr"
         />
         <button
           type="button"
           onClick={() => inputRef.current?.click()}
           disabled={busy}
-          className="shrink-0 text-xs px-3 py-2 rounded-lg border border-[var(--color-orange-300)]/60 bg-white/70 hover:bg-[var(--color-orange-50)] disabled:opacity-60"
+          className="shrink-0 text-xs px-3 py-2 rounded-lg border border-brand-300/60 bg-surface/70 hover:bg-brand-50 disabled:opacity-60"
         >
           {busy ? "Uploading…" : "Upload"}
         </button>
@@ -1299,7 +1299,7 @@ function ResumeFileField({
             href={value}
             target="_blank"
             rel="noreferrer"
-            className="shrink-0 text-xs px-2 py-2 rounded-lg border border-[var(--color-orange-300)]/60 bg-white/70 hover:bg-[var(--color-orange-50)]"
+            className="shrink-0 text-xs px-2 py-2 rounded-lg border border-brand-300/60 bg-surface/70 hover:bg-brand-50"
           >
             View
           </a>
@@ -1308,7 +1308,7 @@ function ResumeFileField({
           <button
             type="button"
             onClick={() => onChange("")}
-            className="shrink-0 text-xs px-2 py-2 rounded-lg border border-red-300 text-red-700 hover:bg-red-50"
+            className="shrink-0 text-xs px-2 py-2 rounded-lg border border-red-300 text-red-700 hover:bg-red-50 dark:border-red-900 dark:text-red-300 dark:hover:bg-red-950"
           >
             Clear
           </button>
@@ -1323,7 +1323,7 @@ function ResumeFileField({
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="rounded-2xl border border-[var(--color-orange-300)]/40 bg-white/70 p-5 md:p-6 space-y-4">
+    <section className="rounded-2xl border border-brand-300/40 bg-surface/70 p-5 md:p-6 space-y-4">
       <h3 className="text-base font-semibold">{title}</h3>
       {children}
     </section>
@@ -1337,12 +1337,12 @@ function Field({
 }) {
   return (
     <div>
-      <label className="block text-xs font-medium text-[var(--color-ink-soft)]">{label}</label>
+      <label className="block text-xs font-medium text-ink-soft">{label}</label>
       <input
         type={type}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="mt-1 w-full rounded-lg border border-[var(--color-orange-300)]/50 bg-white px-3 py-2 text-sm focus:outline-none focus:border-[var(--color-orange-500)]"
+        className="mt-1 w-full rounded-lg border border-brand-300/50 bg-surface px-3 py-2 text-sm focus:outline-none focus:border-brand-500"
         dir="auto"
       />
     </div>
@@ -1354,12 +1354,12 @@ function TextareaField({
 }: { label: string; value: string; onChange: (v: string) => void }) {
   return (
     <div>
-      <label className="block text-xs font-medium text-[var(--color-ink-soft)]">{label}</label>
+      <label className="block text-xs font-medium text-ink-soft">{label}</label>
       <textarea
         value={value}
         onChange={(e) => onChange(e.target.value)}
         rows={3}
-        className="mt-1 w-full rounded-lg border border-[var(--color-orange-300)]/50 bg-white px-3 py-2 text-sm focus:outline-none focus:border-[var(--color-orange-500)]"
+        className="mt-1 w-full rounded-lg border border-brand-300/50 bg-surface px-3 py-2 text-sm focus:outline-none focus:border-brand-500"
         dir="auto"
       />
     </div>

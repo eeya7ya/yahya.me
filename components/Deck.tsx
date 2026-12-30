@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { dict, langFromPath, type Lang } from "@/lib/i18n";
 import { useHtmlLang } from "@/components/LangProvider";
+import ThemePicker from "@/components/ThemePicker";
 import { titleFor } from "@/lib/seo";
 import Hero from "./slides/Hero";
 import About from "./slides/About";
@@ -14,9 +15,12 @@ import Projects from "./slides/Projects";
 import Contact from "./slides/Contact";
 import type { RoadmapRow, AchievementRow, ProjectRow } from "@/lib/schema";
 import type { SiteContent } from "@/lib/settings";
+import type { Qr } from "@/lib/vcard";
 
 type Props = {
   content: SiteContent;
+  /** The code on the back of the contact card. */
+  qr: Qr;
   roadmap: RoadmapRow[];
   achievements: AchievementRow[];
   projects: ProjectRow[];
@@ -25,6 +29,8 @@ type Props = {
 
 const WHEEL_LOCK_MS = 700;
 const TOUCH_THRESHOLD = 50;
+/** Its pictures reach up to the side rail, so the rail names it only on hover. */
+const PROJECTS_SLIDE = 4;
 
 // Find the nearest vertically-scrollable ancestor of an event target, so the
 // deck can let a tall slide scroll its own content instead of immediately
@@ -43,7 +49,7 @@ function scrollableAncestor(target: EventTarget | null): HTMLElement | null {
   return null;
 }
 
-export default function Deck({ content, roadmap, achievements, projects, initialLang = "en" }: Props) {
+export default function Deck({ content, qr, roadmap, achievements, projects, initialLang = "en" }: Props) {
   // The URL is the single source of truth for the language — no second copy in
   // component state to drift out of sync, so back/forward and a shared link always
   // agree with what is on screen.
@@ -74,7 +80,7 @@ export default function Deck({ content, roadmap, achievements, projects, initial
     <Roadmap key="roadmap" lang={lang} content={content} items={roadmap} />,
     <Achievements key="ach" lang={lang} content={content} items={achievements} />,
     <Projects key="projects" lang={lang} content={content} items={projects} />,
-    <Contact key="contact" lang={lang} t={t} content={content} />,
+    <Contact key="contact" lang={lang} content={content} qr={qr} />,
   ];
 
   const go = useCallback(
@@ -126,6 +132,8 @@ export default function Deck({ content, roadmap, achievements, projects, initial
       go(e.deltaY > 0 ? 1 : -1);
     };
     const onKey = (e: KeyboardEvent) => {
+      // Space presses the button or link that has the focus.
+      if (e.key === " " && (e.target as Element).closest?.("button, a, [role=button]")) return;
       if (["ArrowDown", "PageDown", " "].includes(e.key)) { e.preventDefault(); go(1); }
       else if (["ArrowUp", "PageUp"].includes(e.key)) { e.preventDefault(); go(-1); }
       else if (e.key === "Home") { e.preventDefault(); setIndex(0); }
@@ -165,20 +173,23 @@ export default function Deck({ content, roadmap, achievements, projects, initial
   return (
     <main className="fixed inset-0 overflow-hidden">
       {/* Top bar */}
-      <header className="absolute top-0 inset-x-0 z-30 flex items-center justify-between px-6 md:px-10 py-5">
+      <header className="absolute top-0 inset-x-0 z-40 flex items-center justify-between px-6 md:px-10 py-5">
         <button
           onClick={() => setIndex(0)}
-          className="text-sm md:text-base font-medium tracking-wide text-[var(--color-ink)]/80 hover:text-[var(--color-orange-600)] transition"
+          className="text-sm md:text-base font-medium tracking-wide text-ink/80 hover:text-brand-600 transition"
         >
           {lang === "ar" ? "يحيى خالد" : "Yahya Khaled"}
         </button>
-        <button
-          onClick={toggleLang}
-          aria-label="Toggle language"
-          className="size-10 rounded-full border border-[var(--color-orange-300)]/60 bg-white/70 backdrop-blur text-sm font-semibold text-[var(--color-orange-600)] hover:bg-[var(--color-orange-50)] transition"
-        >
-          {t.ui.switchLang}
-        </button>
+        <div className="flex items-center gap-2">
+          <ThemePicker lang={lang} />
+          <button
+            onClick={toggleLang}
+            aria-label="Toggle language"
+            className="size-10 rounded-full border border-brand-300/60 bg-surface/70 backdrop-blur text-sm font-semibold text-brand-600 hover:bg-brand-50 transition"
+          >
+            {t.ui.switchLang}
+          </button>
+        </div>
       </header>
 
       {/* Slide */}
@@ -205,7 +216,7 @@ export default function Deck({ content, roadmap, achievements, projects, initial
           {/* vertical thread connecting the dots */}
           <span
             aria-hidden
-            className="absolute inset-y-3 left-1/2 -translate-x-1/2 w-px bg-gradient-to-b from-[var(--color-orange-300)]/0 via-[var(--color-ink)]/15 to-[var(--color-orange-300)]/0"
+            className="absolute inset-y-3 left-1/2 -translate-x-1/2 w-px bg-gradient-to-b from-brand-300/0 via-ink/15 to-brand-300/0"
           />
           {navLabels.map((label, i) => {
             const active = i === index;
@@ -215,24 +226,24 @@ export default function Deck({ content, roadmap, achievements, projects, initial
                 onClick={() => { setDirection(i > index ? 1 : -1); setIndex(i); }}
                 aria-label={label}
                 aria-current={active ? "true" : undefined}
-                className="group relative flex items-center"
+                className="group relative flex items-center after:absolute after:-inset-2"
               >
                 {/* dot marker */}
                 <span
                   className={`relative z-10 block rounded-full transition-all duration-300 ${
                     active
-                      ? "size-2.5 bg-[var(--color-orange-500)] ring-4 ring-[var(--color-orange-500)]/15 scale-110"
-                      : "size-2 bg-[var(--color-ink)]/30 group-hover:bg-[var(--color-orange-400)] group-hover:scale-110"
+                      ? "size-2.5 bg-brand-500 ring-4 ring-brand-500/15 scale-110"
+                      : "size-2 bg-ink/30 group-hover:bg-brand-400 group-hover:scale-110"
                   }`}
                 />
                 {/* label chip — appears for active, fades in on hover otherwise */}
                 <span
-                  className={`absolute ${
+                  className={`pointer-events-none absolute ${
                     lang === "ar" ? "left-5" : "right-5"
                   } whitespace-nowrap rounded-full border px-3 py-1 text-[11px] tracking-[0.18em] uppercase transition-all duration-300 ${
-                    active
-                      ? "opacity-100 border-[var(--color-orange-300)]/60 bg-white/70 backdrop-blur text-[var(--color-orange-600)]"
-                      : "opacity-0 border-transparent bg-transparent text-[var(--color-ink-soft)] group-hover:opacity-70 group-hover:border-[var(--color-orange-300)]/40 group-hover:bg-white/60"
+                    active && i !== PROJECTS_SLIDE
+                      ? "opacity-100 border-brand-300/60 bg-surface/70 backdrop-blur text-brand-600"
+                      : "opacity-0 border-brand-300/60 bg-surface text-ink-soft group-hover:opacity-100"
                   }`}
                 >
                   {label}
@@ -248,7 +259,7 @@ export default function Deck({ content, roadmap, achievements, projects, initial
         className="md:hidden absolute bottom-4 inset-x-0 z-30 flex items-center justify-center"
         aria-label="Slide navigation"
       >
-        <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/80 backdrop-blur border border-[var(--color-orange-300)]/50 shadow-sm">
+        <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface/80 backdrop-blur border border-brand-300/50 shadow-sm">
           {navLabels.map((label, i) => {
             const active = i === index;
             return (
@@ -259,8 +270,8 @@ export default function Deck({ content, roadmap, achievements, projects, initial
                 aria-current={active ? "true" : undefined}
                 className={`rounded-full transition-all duration-300 ${
                   active
-                    ? "w-5 h-1.5 bg-[var(--color-orange-500)]"
-                    : "size-1.5 bg-[var(--color-ink)]/25"
+                    ? "w-5 h-1.5 bg-brand-500"
+                    : "size-1.5 bg-ink/25"
                 }`}
               />
             );

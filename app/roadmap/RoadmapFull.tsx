@@ -26,8 +26,8 @@ export default function RoadmapFull({
         transition={{ duration: 0.5 }}
         className="px-4 text-center"
       >
-        <span className="text-[11px] md:text-xs tracking-[0.3em] uppercase text-[var(--color-orange-600)]">{subtitle}</span>
-        <h2 className="mt-2 text-3xl sm:text-4xl md:text-5xl font-bold text-[var(--color-ink)]">{title}</h2>
+        <span className="text-[11px] md:text-xs tracking-[0.3em] uppercase text-brand-600">{subtitle}</span>
+        <h2 className="mt-2 text-3xl sm:text-4xl md:text-5xl font-bold text-ink">{title}</h2>
       </motion.div>
 
       <SnakeDown items={items} lang={lang} />

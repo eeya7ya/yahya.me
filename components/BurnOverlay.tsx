@@ -17,9 +17,9 @@ export default function BurnOverlay() {
       className="pointer-events-none absolute inset-0 z-10 rounded-[inherit] opacity-0 transition-opacity duration-500 group-hover:opacity-100"
     >
       {/* heat glow rising from the bottom edge */}
-      <div className="burn-flicker absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-[var(--color-orange-500)]/55 via-[var(--color-orange-400)]/20 to-transparent" />
+      <div className="burn-flicker absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-brand-500/55 via-brand-400/20 to-transparent" />
       {/* ignited rim */}
-      <div className="absolute inset-0 rounded-[inherit] ring-1 ring-inset ring-[var(--color-orange-400)]/40 shadow-[inset_0_-30px_50px_-20px_rgba(240,138,43,0.6)]" />
+      <div className="absolute inset-0 rounded-[inherit] ring-1 ring-inset ring-brand-400/40 shadow-[inset_0_-30px_50px_-20px_color-mix(in_srgb,var(--color-brand-500)_60%,transparent)]" />
       {/* rising sparks */}
       {EMBERS.map((e, i) => (
         <span

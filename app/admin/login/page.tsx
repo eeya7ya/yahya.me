@@ -47,26 +47,26 @@ function AdminLogin() {
     <div className="min-h-screen sunglow grid place-items-center px-6">
       <form
         onSubmit={submit}
-        className="w-full max-w-sm rounded-2xl border border-[var(--color-orange-300)]/40 bg-white/80 backdrop-blur p-8 shadow-[0_20px_60px_-30px_rgba(217,112,26,0.4)]"
+        className="w-full max-w-sm rounded-2xl border border-brand-300/40 bg-surface/80 backdrop-blur p-8 shadow-[0_20px_60px_-30px_var(--glow)]"
       >
-        <h1 className="text-2xl font-bold text-[var(--color-ink)]">Admin</h1>
-        <p className="mt-1 text-sm text-[var(--color-ink-soft)]">Sign in to edit site content.</p>
+        <h1 className="text-2xl font-bold text-ink">Admin</h1>
+        <p className="mt-1 text-sm text-ink-soft">Sign in to edit site content.</p>
 
-        <label className="block mt-6 text-xs font-medium text-[var(--color-ink-soft)]">Password</label>
+        <label className="block mt-6 text-xs font-medium text-ink-soft">Password</label>
         <input
           type="password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           autoFocus
-          className="mt-1 w-full rounded-lg border border-[var(--color-orange-300)]/50 bg-white px-3 py-2 text-sm focus:outline-none focus:border-[var(--color-orange-500)]"
+          className="mt-1 w-full rounded-lg border border-brand-300/50 bg-surface px-3 py-2 text-sm focus:outline-none focus:border-brand-500"
         />
 
-        {error && <div className="mt-3 text-sm text-red-600">{error}</div>}
+        {error && <div className="mt-3 text-sm text-red-600 dark:text-red-300">{error}</div>}
 
         <button
           type="submit"
           disabled={busy}
-          className="mt-6 w-full rounded-lg bg-[var(--color-orange-500)] hover:bg-[var(--color-orange-600)] disabled:opacity-60 text-white text-sm font-semibold py-2.5 transition"
+          className="mt-6 w-full rounded-lg bg-brand-500 hover:bg-brand-600 disabled:opacity-60 text-on-brand text-sm font-semibold py-2.5 transition"
         >
           {busy ? "..." : "Sign in"}
         </button>

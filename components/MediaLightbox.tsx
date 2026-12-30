@@ -128,7 +128,7 @@ export default function MediaLightbox({ open, media, startIndex = 0, title, onCl
                     href={active.url}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full bg-[var(--color-orange-500)] hover:bg-[var(--color-orange-600)] text-white text-sm font-semibold px-5 py-2.5 shadow-md transition"
+                    className="inline-flex items-center gap-2 rounded-full bg-brand-500 hover:bg-brand-600 text-on-brand text-sm font-semibold px-5 py-2.5 shadow-md transition"
                   >
                     Open PDF
                   </a>

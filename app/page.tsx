@@ -2,6 +2,7 @@ import Deck from "@/components/Deck";
 import { loadAchievements, loadProjects, loadRoadmap } from "@/lib/content";
 import { loadContent } from "@/lib/settings";
 import { pageMeta } from "@/lib/seo";
+import { contactQr } from "@/lib/vcard";
 
 export const revalidate = 60;
 
@@ -16,5 +17,5 @@ export default async function Page() {
     loadAchievements(),
     loadProjects(),
   ]);
-  return <Deck content={content} roadmap={roadmap} achievements={achievements} projects={projects} initialLang="en" />;
+  return <Deck content={content} qr={contactQr(content)} roadmap={roadmap} achievements={achievements} projects={projects} initialLang="en" />;
 }
