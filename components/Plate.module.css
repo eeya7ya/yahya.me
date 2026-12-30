@@ -16,6 +16,8 @@
 
 /* A video has no size of its own here, and an entry without a file no picture. */
 .wide { width: min(var(--pw), var(--ph) * 1.7778); aspect-ratio: 16 / 9; }
+.cut { width: min(var(--pw), var(--ph) * var(--shape)); aspect-ratio: var(--shape); }
+.cut img { width: 100%; height: 100%; object-fit: cover; }
 .drawn {
   display: flex;
   flex-direction: column;

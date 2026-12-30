@@ -1,7 +1,8 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, type PointerEvent } from "react";
 import Link from "next/link";
+import LinkArrow from "@/components/LinkArrow";
 import MediaImage from "@/components/MediaImage";
 import type { Lang } from "@/lib/i18n";
 import { pictures } from "@/lib/media";
@@ -10,9 +11,8 @@ import { useSize } from "@/lib/useSize";
 
 /**
  * One picture panel per field of work, side by side. The panel under the mouse
- * opens wide, and a click on the open one leads to its projects. On a phone, or
- * when there are too many to stand side by side, they lie under each other and
- * the first tap opens one.
+ * opens wide. On a phone, or when there are too many to stand side by side, they
+ * lie under each other. One press on any of them leads to its projects.
  */
 
 const NARROWEST = 76; // a closed panel standing
@@ -74,9 +74,20 @@ function Panel({
   standing: boolean;
   openWidth: number;
 }) {
-  // A tap also gives the focus, which opens the panel: only a tap on a panel
-  // that was open before it may follow the link.
-  const wasOpen = useRef(true);
+  // The panels slide while the mouse travels over them, so the one that was
+  // pressed may have moved away before the button is let go, and the browser
+  // then reports no click. It was meant all the same.
+  const clicked = useRef(false);
+  const press = (e: PointerEvent<HTMLAnchorElement>) => {
+    if (e.pointerType !== "mouse" || e.button !== 0) return;
+    const { currentTarget: link, clientX, clientY } = e;
+    clicked.current = false;
+    const release = (up: globalThis.PointerEvent) => {
+      if (Math.hypot(up.clientX - clientX, up.clientY - clientY) > 12) return;
+      setTimeout(() => clicked.current || link.click());
+    };
+    window.addEventListener("pointerup", release, { once: true });
+  };
 
   const count = countProjects(field.items.length, lang);
   const newestTitle = projectTitle(field.items[field.items.length - 1], lang);
@@ -89,14 +100,17 @@ function Panel({
   return (
     <Link
       href={href}
+      prefetch
+      draggable={false}
       aria-label={`${field.name}, ${count}`}
       onPointerEnter={(e) => e.pointerType === "mouse" && onOpen()}
-      onPointerDown={() => (wasOpen.current = open)}
-      onFocus={onOpen}
-      onClick={(e) => {
-        if (!wasOpen.current) e.preventDefault();
-        wasOpen.current = true;
+      onFocus={(e) => e.currentTarget.matches(":focus-visible") && onOpen()}
+      // Not earlier than the click: the panels would move away under the finger.
+      onClick={() => {
+        clicked.current = true;
+        onOpen();
       }}
+      onPointerDown={press}
       style={{ flex: size }}
       className="group relative block min-w-0 overflow-hidden rounded-2xl bg-deep text-white transition-[flex] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
     >
@@ -147,9 +161,9 @@ function Panel({
             {count}
             {field.items.length > 1 && (lang === "ar" ? `، أحدثها: ${newestTitle}` : `, newest: ${newestTitle}`)}
           </span>
-          <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="size-5 shrink-0 transition-transform group-hover:translate-x-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1">
-            <path d="M5 12h14m-6-6 6 6-6 6" />
-          </svg>
+          <span className="shrink-0 transition-transform group-hover:translate-x-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1">
+            <LinkArrow className="size-5" />
+          </span>
         </span>
       </span>
     </Link>

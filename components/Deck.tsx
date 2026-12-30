@@ -263,7 +263,8 @@ export default function Deck({ content, qr, roadmap, achievements, projects, ini
 
       {/* Mobile-only: horizontal dot indicator */}
       <nav
-        className="md:hidden absolute bottom-4 inset-x-0 z-30 flex items-center justify-center"
+        // Only the dots take presses: a button may lie behind the rest.
+        className="pointer-events-none md:hidden absolute bottom-4 inset-x-0 z-30 flex items-center justify-center"
         aria-label="Slide navigation"
       >
         <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface/80 backdrop-blur border border-brand-300/50 shadow-sm">
@@ -275,7 +276,7 @@ export default function Deck({ content, qr, roadmap, achievements, projects, ini
                 onClick={() => { setDirection(i > index ? 1 : -1); setIndex(i); }}
                 aria-label={label}
                 aria-current={active ? "true" : undefined}
-                className={`rounded-full transition-all duration-300 ${
+                className={`pointer-events-auto rounded-full transition-all duration-300 ${
                   active
                     ? "w-5 h-1.5 bg-brand-500"
                     : "size-1.5 bg-ink/25"

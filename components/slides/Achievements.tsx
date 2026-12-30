@@ -52,7 +52,6 @@ export default function Achievements({
               <ViewMoreButton
                 href={front === newest ? page : `${page}#${items[front].id}`}
                 label={dict[lang].ui.viewMore}
-                rtl={lang === "ar"}
               />
             </div>
           </div>

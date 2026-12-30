@@ -1,0 +1,44 @@
+.doors { display: grid; gap: 2rem; }
+
+.door {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr;
+  align-items: center;
+  gap: 1.5rem;
+  border-radius: 0.75rem;
+  user-select: none;
+}
+.door:focus-visible { outline: 3px solid var(--color-brand-600); outline-offset: 0.75rem; }
+
+/* Too small for words on the plate. */
+@media (max-width: 47.99rem) { .stage p { display: none; } }
+
+/* The link keeps its place and size; only the plate in it turns. */
+.stage {
+  --pw: 100cqw;
+  --ph: 6.5rem;
+  --edge: 4px;
+  --round: 0.45rem;
+  --lean: 14deg;
+  container-type: inline-size;
+  display: block;
+  perspective: 900px;
+  perspective-origin: -40% 35%;
+}
+.turn {
+  display: block;
+  width: fit-content;
+  transform-style: preserve-3d;
+  transform: rotateX(3deg) rotateY(var(--lean));
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.door:hover .turn, .door:focus-visible .turn { transform: rotateY(0deg) translateY(-0.4rem); }
+:global([dir="rtl"]) .stage { --lean: -14deg; perspective-origin: 140% 35%; }
+
+@media (min-width: 48rem) {
+  .doors { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 2.5rem; }
+  .door { display: flex; flex-direction: column; align-items: stretch; height: 100%; gap: 1.75rem; }
+  .stage { --ph: min(15rem, 21vw); --edge: 7px; --round: 0.6rem; --lean: 11deg; display: flex; align-items: flex-end; height: var(--ph); perspective: 1600px; }
+}
+@media (min-width: 64rem) { .doors { gap: 4rem; } }
+@media (prefers-reduced-motion: reduce) { .turn { transition: none; } }

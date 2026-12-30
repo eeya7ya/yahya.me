@@ -3,11 +3,11 @@
 import { motion } from "framer-motion";
 import { dict, type Lang } from "@/lib/i18n";
 import type { SiteContent } from "@/lib/settings";
-import MediaImage from "@/components/MediaImage";
 import { fileUrl, pictures } from "@/lib/media";
 import ViewMoreButton from "@/components/ViewMoreButton";
 import ResumeDropdown from "@/components/ResumeDropdown";
-import BurnOverlay from "@/components/BurnOverlay";
+import TiltPlate from "@/components/TiltPlate";
+import Values from "@/components/Values";
 
 export default function About({ lang, content }: { lang: Lang; content: SiteContent }) {
   const a = content.about;
@@ -54,21 +54,14 @@ export default function About({ lang, content }: { lang: Lang; content: SiteCont
             {body}
           </motion.p>
 
-          <motion.ul
+          <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.4, duration: 0.6 }}
-            className="mt-5 md:mt-8 flex flex-wrap gap-2 md:gap-2.5"
+            className="mt-6 md:mt-8"
           >
-            {values.map((v) => (
-              <li
-                key={v}
-                className="rounded-full border border-brand-300/60 bg-surface/70 backdrop-blur-sm px-3 md:px-4 py-1 md:py-1.5 text-xs md:text-sm font-medium text-brand-600"
-              >
-                {v}
-              </li>
-            ))}
-          </motion.ul>
+            <Values values={values} />
+          </motion.div>
 
           <motion.div
             initial={{ opacity: 0, y: 8 }}
@@ -76,7 +69,7 @@ export default function About({ lang, content }: { lang: Lang; content: SiteCont
             transition={{ delay: 0.55, duration: 0.5 }}
             className="mt-8 flex flex-wrap items-center gap-3"
           >
-            <ViewMoreButton href={`${prefix}/about`} label={viewMore} rtl={isRtl} />
+            <ViewMoreButton href={`${prefix}/about`} label={viewMore} />
             <ResumeDropdown lang={lang} resumes={content.resumes} variant="outline" />
           </motion.div>
         </div>
@@ -89,19 +82,14 @@ export default function About({ lang, content }: { lang: Lang; content: SiteCont
           className={`lg:col-span-5 ${isRtl ? "lg:order-1" : ""}`}
         >
           {media[0] ? (
-            <figure className="group relative rounded-3xl overflow-hidden border border-brand-300/50 bg-surface/60 shadow-[0_30px_60px_-30px_var(--glow)]">
+            <figure className="max-lg:mx-auto max-lg:max-w-md">
               {media[0].type === "video" ? (
                 // eslint-disable-next-line jsx-a11y/media-has-caption
-                <video src={fileUrl(media[0].url)} poster={pictures(media[0], "view")[0]} controls className="w-full aspect-[3/4] md:aspect-[4/5] object-cover object-top md:object-center bg-black" />
+                <video src={fileUrl(media[0].url)} poster={pictures(media[0], "view")[0]} controls className="aspect-video w-full rounded-xl bg-black" />
               ) : (
-                <MediaImage sources={pictures(media[0], "view")} alt={media[0].caption ?? ""} className="w-full aspect-[3/4] md:aspect-[4/5] object-cover object-top md:object-center transition-transform duration-500 group-hover:scale-[1.03]" />
+                <TiltPlate media={media[0]} title={media[0].caption ?? ""} lang={lang} maxHeight="66svh" shape={0.8} />
               )}
-              {media[0].caption && (
-                <figcaption className="absolute inset-x-0 bottom-0 z-20 p-4 bg-gradient-to-t from-black/55 to-transparent text-sm text-white">
-                  {media[0].caption}
-                </figcaption>
-              )}
-              <BurnOverlay />
+              {media[0].caption && <figcaption className="mt-5 text-center text-sm text-ink-soft">{media[0].caption}</figcaption>}
             </figure>
           ) : (
             <div className="relative aspect-[16/10] md:aspect-[4/5] rounded-3xl border border-brand-300/40 bg-gradient-to-br from-brand-50 via-surface/60 to-brand-100/60 backdrop-blur-sm overflow-hidden">

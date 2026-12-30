@@ -3,6 +3,7 @@
 import type { CSSProperties } from "react";
 import { motion, useTransform } from "framer-motion";
 import Plate from "@/components/Plate";
+import RibbonRound from "@/components/RibbonRound";
 import type { Lang } from "@/lib/i18n";
 import type { MediaItem } from "@/lib/media";
 import { useMouseTilt } from "@/lib/useMouseTilt";
@@ -13,6 +14,8 @@ export default function TiltPlate({
   title,
   lang,
   maxHeight = "62svh",
+  shape,
+  ribbon = false,
   label,
   onClick,
 }: {
@@ -20,6 +23,10 @@ export default function TiltPlate({
   title: string;
   lang: Lang;
   maxHeight?: string;
+  /** Width over height, to cut the picture to. */
+  shape?: number;
+  /** The snake goes round it. */
+  ribbon?: boolean;
   /** What a click does. */
   label?: string;
   onClick?: () => void;
@@ -27,19 +34,20 @@ export default function TiltPlate({
   const mouse = useMouseTilt();
   const rotateY = useTransform(mouse.x, (v) => (lang === "ar" ? -10 : 10) + v * 6);
   const rotateX = useTransform(mouse.y, (v) => 3 - v * 4);
-  const plate = <Plate media={media} title={title} sharp />;
+  const plate = <Plate media={media} title={title} shape={shape} sharp />;
   return (
     <div
       // Seen a little from the side, so that its thickness shows.
-      className="[container-type:inline-size] [perspective:2200px] [perspective-origin:-40%_35%] rtl:[perspective-origin:140%_35%]"
-      style={{ "--pw": "100cqw", "--ph": `min(100cqw, ${maxHeight})`, "--edge": "9px" } as CSSProperties}
+      className="[container-type:inline-size]"
+      style={{ "--pw": "100cqw", "--ph": `min(${shape ? "1000cqw" : "100cqw"}, ${maxHeight})`, "--edge": "9px" } as CSSProperties}
     >
+      <div className="relative isolate mx-auto w-fit [perspective:2200px] [perspective-origin:-40%_35%] rtl:[perspective-origin:140%_35%]">
+      {ribbon && <RibbonRound half="behind" />}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.35 }}
         style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
-        className="mx-auto w-fit"
       >
         {onClick ? (
           <button
@@ -55,6 +63,8 @@ export default function TiltPlate({
           plate
         )}
       </motion.div>
+      {ribbon && <RibbonRound half="before" />}
+      </div>
     </div>
   );
 }

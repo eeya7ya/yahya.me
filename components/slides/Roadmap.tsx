@@ -48,7 +48,7 @@ export default function Roadmap({
           ))}
 
         <div className="mt-5 flex justify-center">
-          <ViewMoreButton href={`${prefix}/roadmap`} label={viewMore} rtl={lang === "ar"} />
+          <ViewMoreButton href={`${prefix}/roadmap`} label={viewMore} />
         </div>
       </div>
     </div>

@@ -3,7 +3,7 @@
 // A picture as a thick plate in the colour of the site, like the contact card:
 // the certificates and the projects stand on these.
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import MediaImage from "@/components/MediaImage";
 import VideoCover from "@/components/VideoCover";
 import { pictures, type MediaItem } from "@/lib/media";
@@ -27,12 +27,15 @@ export default function Plate({
   media,
   title,
   sharp = false,
+  shape,
   children,
 }: {
   media: MediaItem | undefined;
   title: string;
   /** Load the large picture too, once the small one is there. */
   sharp?: boolean;
+  /** Width over height, to cut the picture to; without it the picture stays whole. */
+  shape?: number;
   /** Lies on top of the picture. */
   children?: ReactNode;
 }) {
@@ -61,6 +64,10 @@ export default function Plate({
         ) : media.type === "video" ? (
           <div className={css.wide}>
             <VideoCover url={media.url} />
+          </div>
+        ) : shape ? (
+          <div className={css.cut} style={{ "--shape": shape } as CSSProperties}>
+            <MediaImage sources={pictures(media, "view")} alt={title} />
           </div>
         ) : (
           <>
