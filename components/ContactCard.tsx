@@ -5,11 +5,12 @@
 
 import { useEffect, useId, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode, type Ref } from "react";
 import { flushSync } from "react-dom";
-import { motion, useReducedMotion, useSpring, useTransform, type MotionValue } from "framer-motion";
+import { motion, useReducedMotion, useTransform, type MotionValue } from "framer-motion";
 import { dict, type Lang } from "@/lib/i18n";
 import { coverUrl, fileUrl } from "@/lib/media";
 import type { SiteContent } from "@/lib/settings";
 import { snake, type Point } from "@/lib/snake";
+import { useMouseTilt } from "@/lib/useMouseTilt";
 import { contactLinks, type ContactLink } from "@/lib/contact-links";
 import type { Qr } from "@/lib/vcard";
 import css from "./ContactCard.module.css";
@@ -100,19 +101,7 @@ function Card({ content, lang, qr }: Props) {
   const name = rtl ? content.hero.nameAr : content.hero.nameEn;
   const role = rtl ? content.hero.roleAr : content.hero.roleEn;
 
-  // Where the mouse is: -1 to 1 from side to side, and from top to bottom.
-  const x = useSpring(0, { stiffness: 120, damping: 18 });
-  const y = useSpring(0, { stiffness: 120, damping: 18 });
-  useEffect(() => {
-    if (reduce) return;
-    const move = (e: PointerEvent) => {
-      if (e.pointerType !== "mouse") return;
-      x.set((e.clientX / window.innerWidth) * 2 - 1);
-      y.set((e.clientY / window.innerHeight) * 2 - 1);
-    };
-    window.addEventListener("pointermove", move, { passive: true });
-    return () => window.removeEventListener("pointermove", move);
-  }, [reduce, x, y]);
+  const { x, y } = useMouseTilt();
   const rest = rtl ? 7 : -7;
   const rotateY = useTransform(x, (v) => rest + v * 9);
   const rotateX = useTransform(y, (v) => 4 - v * 7);

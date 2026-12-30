@@ -5,7 +5,7 @@ import Link from "next/link";
 import MediaImage from "@/components/MediaImage";
 import type { Lang } from "@/lib/i18n";
 import { pictures } from "@/lib/media";
-import { countProjects, parseProjectMedia, type Field } from "@/lib/projects";
+import { countProjects, fieldCover, largestField, projectTitle, type Field } from "@/lib/projects";
 import { useSize } from "@/lib/useSize";
 
 /**
@@ -23,9 +23,7 @@ const OPEN_LEAST = 300;
 export default function FieldPanels({ fields, lang, page }: { fields: Field[]; lang: Lang; page: string }) {
   const [row, size] = useSize<HTMLDivElement>();
   // Open at first: the field with the most projects.
-  const [openId, setOpenId] = useState(
-    () => fields.reduce((most, f) => (f.items.length > most.items.length ? f : most)).id,
-  );
+  const [openId, setOpenId] = useState(() => largestField(fields).id);
   const width = size?.width ?? 0;
   const closed = fields.length - 1;
   const openWidth = closed ? Math.max(OPEN_LEAST, Math.round(width * OPEN_SHARE)) : width;
@@ -81,10 +79,8 @@ function Panel({
   const wasOpen = useRef(true);
 
   const count = countProjects(field.items.length, lang);
-  const newest = field.items[field.items.length - 1];
-  const newestTitle = (lang === "ar" ? newest.titleAr || newest.titleEn : newest.titleEn || newest.titleAr).trim();
-  // The newest project that has a picture.
-  const cover = field.items.map((p) => parseProjectMedia(p)[0]).findLast((m) => m && pictures(m, "card").length > 0);
+  const newestTitle = projectTitle(field.items[field.items.length - 1], lang);
+  const cover = fieldCover(field);
 
   const size = standing
     ? open ? `0 0 ${openWidth}px` : "1 1 0px"

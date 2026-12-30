@@ -1,0 +1,37 @@
+/* The row of certificates, as large as the room it is given (.stage). */
+.stage {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  perspective: 1400px;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  /* The outer ones go into the page instead of ending at an edge. */
+  mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
+}
+
+.row {
+  --ph: min(90cqh, 62cqw);
+  --pw: min(var(--ph) * 1.42, 74cqw);
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  /* It stands before the ones at the sides and would catch their clicks. */
+  pointer-events: none;
+}
+
+.slot {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transform-style: preserve-3d;
+}
+.press { display: block; cursor: pointer; pointer-events: auto; transform-style: preserve-3d; border-radius: 0.6rem; }
+.press:focus-visible { outline: 3px solid var(--color-brand-600); outline-offset: 6px; }
+
+/* On a phone it may be nearly as wide as the screen. */
+@container (max-width: 37.5rem) {
+  .row { --ph: min(90cqh, 80cqw); --pw: min(var(--ph) * 1.42, 78cqw); }
+}
