@@ -81,7 +81,7 @@ export default function ThemePicker({ lang }: { lang: Lang }) {
         aria-label={LABELS.button[lang]}
         aria-expanded={open}
         aria-controls={`${id}-panel`}
-        className="size-10 grid place-items-center rounded-full border border-brand-300/60 bg-surface/70 backdrop-blur hover:bg-brand-50 transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600"
+        className="size-10 grid place-items-center rounded-full border border-brand-300/60 bg-surface hover:bg-brand-50 transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600"
       >
         <span
           aria-hidden

@@ -16,18 +16,17 @@ type Props = {
   resumes: Resume[];
   /** Visual weight of the trigger button. */
   variant?: "solid" | "outline";
-  /** Which edge the menu aligns to. Defaults to the reading-start edge. */
-  align?: "start" | "end";
   className?: string;
 };
 
-export default function ResumeDropdown({ lang, resumes, variant = "solid", align, className = "" }: Props) {
+export default function ResumeDropdown({ lang, resumes, variant = "solid", className = "" }: Props) {
   const reduce = useReducedMotion();
   const [open, setOpen] = useState(false);
+  // Above the button when the window ends too soon below it.
+  const [above, setAbove] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const isRtl = lang === "ar";
   const label = dict[lang].ui.downloadResume;
-  const menuAlign = align ?? (isRtl ? "end" : "start");
 
   // Only show résumés that actually have a downloadable file.
   const available = resumes.filter((r) => r.url && r.url.trim().length > 0);
@@ -59,7 +58,12 @@ export default function ResumeDropdown({ lang, resumes, variant = "solid", align
     <div ref={ref} className={`relative inline-block ${className}`} dir={isRtl ? "rtl" : "ltr"}>
       <button
         type="button"
-        onClick={() => setOpen((v) => !v)}
+        onClick={() => {
+          const box = ref.current?.getBoundingClientRect();
+          const needed = available.length * 66 + 16;
+          setAbove(Boolean(box && window.innerHeight - box.bottom < needed && box.top > needed));
+          setOpen((v) => !v);
+        }}
         aria-haspopup="menu"
         aria-expanded={open}
         className={`group inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2 focus-visible:ring-offset-cream ${triggerClasses}`}
@@ -100,8 +104,8 @@ export default function ResumeDropdown({ lang, resumes, variant = "solid", align
             animate={reduce ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
             exit={reduce ? { opacity: 0 } : { opacity: 0, y: -6, scale: 0.98 }}
             transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-            className={`absolute z-30 mt-2 min-w-[15rem] overflow-hidden rounded-2xl border border-brand-300/60 bg-surface/95 backdrop-blur shadow-[0_24px_50px_-24px_var(--glow)] ${
-              menuAlign === "end" ? "end-0" : "start-0"
+            className={`absolute start-0 z-30 min-w-[15rem] overflow-hidden rounded-2xl border border-brand-300/60 bg-surface/95 backdrop-blur shadow-[0_24px_50px_-24px_var(--glow)] ${
+              above ? "bottom-full mb-2" : "mt-2"
             }`}
           >
             {available.map((r, i) => (
