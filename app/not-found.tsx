@@ -11,7 +11,7 @@ export default async function NotFound() {
         <p className="mt-4 mb-8 text-ink-soft">
           {ar ? "ربما تغيّر الرابط أو كُتب بشكل خاطئ." : "The link may have changed, or it was typed wrong."}
         </p>
-        <ViewMoreButton href={ar ? "/ar" : "/"} label={ar ? "الصفحة الرئيسية" : "Go to the home page"} rtl={ar} />
+        <ViewMoreButton href={ar ? "/ar" : "/"} label={ar ? "الصفحة الرئيسية" : "Go to the home page"} />
       </div>
     </main>
   );

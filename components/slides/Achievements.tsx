@@ -2,24 +2,11 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
+import CertificateFlow, { CertificateName } from "@/components/CertificateFlow";
+import ViewMoreButton from "@/components/ViewMoreButton";
 import { dict, type Lang } from "@/lib/i18n";
 import type { AchievementRow } from "@/lib/schema";
-import ViewMoreButton from "@/components/ViewMoreButton";
 import type { SiteContent } from "@/lib/settings";
-import { parseAchievementMedia, type AchievementMedia } from "@/lib/achievements";
-import MediaLightbox from "@/components/MediaLightbox";
-import MediaImage from "@/components/MediaImage";
-import { pictures } from "@/lib/media";
-import VideoCover from "@/components/VideoCover";
-
-const HOME_PREVIEW_COUNT = 2;
-
-const ICONS: Record<string, string> = {
-  trophy: "🏆",
-  bolt: "⚡",
-  sun: "☀",
-  spark: "✦",
-};
 
 export default function Achievements({
   lang,
@@ -33,122 +20,43 @@ export default function Achievements({
   const a = content.achievements;
   const title = lang === "ar" ? a.titleAr : a.titleEn;
   const subtitle = lang === "ar" ? a.subtitleAr : a.subtitleEn;
-  const viewMore = dict[lang].ui.viewMore;
-  const prefix = lang === "ar" ? "/ar" : "";
-  const previewItems = items.slice(-HOME_PREVIEW_COUNT);
-  const hasMore = items.length > previewItems.length;
-  const [lightbox, setLightbox] = useState<{ media: AchievementMedia[]; title: string } | null>(null);
+  const page = lang === "ar" ? "/ar/achievements" : "/achievements";
+  // The newest stands in front at first.
+  const newest = items.length - 1;
+  const [front, setFront] = useState(newest);
 
   return (
-    <div className="absolute inset-0 overflow-y-auto no-scrollbar flex flex-col items-center px-4 sm:px-6 md:px-12 pt-20 md:pt-24 pb-20 md:pb-12">
-      <div className="w-full max-w-6xl">
+    <div className="absolute inset-0 overflow-y-auto overflow-x-hidden no-scrollbar">
+      <div className="flex min-h-full flex-col pt-20 pb-16 md:pb-8 short:pt-10 short:pb-5 low:pt-4 low:pb-2">
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="mb-6 md:mb-8 text-center"
+          className="px-4 pb-3 md:pb-5 short:pb-3 text-center"
         >
-          <span className="text-[11px] tracking-[0.3em] uppercase text-brand-600 font-semibold">
-            {subtitle}
-          </span>
-          <h2 className="mt-2 text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-ink leading-[1.2]">
-            {title}
-          </h2>
+          <span className="text-[11px] tracking-[0.3em] uppercase text-brand-600 font-semibold">{subtitle}</span>
+          <h2 className="mt-2 text-3xl sm:text-4xl md:text-5xl short:text-4xl low:mt-0 low:text-2xl font-bold text-ink">{title}</h2>
         </motion.div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          {previewItems.map((it, i) => {
-            const t = lang === "ar" ? it.titleAr : it.titleEn;
-            const d = lang === "ar" ? it.descAr : it.descEn;
-            const media = parseAchievementMedia(it);
-            const cover = media[0];
-            const hasMedia = Boolean(cover);
-            return (
-              <motion.article
-                key={it.id}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{ duration: 0.45, delay: i * 0.06 }}
-                onClick={() => {
-                  if (hasMedia) setLightbox({ media, title: t });
-                }}
-                role={hasMedia ? "button" : undefined}
-                tabIndex={hasMedia ? 0 : undefined}
-                onKeyDown={(e) => {
-                  if (!hasMedia) return;
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    setLightbox({ media, title: t });
-                  }
-                }}
-                className={`${i >= 1 ? "hidden sm:flex" : "flex"} group relative flex-col overflow-hidden rounded-2xl border border-brand-300/40 bg-surface/75 backdrop-blur-sm hover:border-brand-500 hover:shadow-[0_18px_50px_-20px_var(--glow)] transition ${hasMedia ? "cursor-pointer" : ""}`}
-              >
-                {hasMedia && cover ? (
-                  <div className="relative w-full aspect-[16/9] bg-gradient-to-br from-brand-50 via-surface to-brand-100/60 overflow-hidden">
-                    {cover.type === "video" ? (
-                      <VideoCover url={cover.url} />
-                    ) : (
-                      <MediaImage
-                        sources={pictures(cover, "card")}
-                        alt={t}
-                        className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
-                      />
-                    )}
-                    {media.length > 1 && (
-                      <span dir="ltr" className="absolute bottom-3 right-3 rounded-full bg-black/55 text-white text-[11px] px-2 py-0.5 backdrop-blur-sm">
-                        +{media.length - 1}
-                      </span>
-                    )}
-                    <span className="absolute top-3 left-3 rounded-full bg-surface/85 backdrop-blur px-2.5 py-1 text-[11px] font-semibold tracking-wide text-brand-600 border border-brand-300/60">
-                      {it.year}
-                    </span>
-                    <span className="absolute top-3 right-3 grid place-items-center size-8 rounded-full bg-surface/85 backdrop-blur text-base border border-brand-300/60">
-                      {ICONS[it.icon] ?? ICONS.spark}
-                    </span>
-                  </div>
-                ) : null}
-
-                <div className={`flex items-start gap-4 p-5 ${hasMedia ? "" : "md:p-6"}`}>
-                  {!hasMedia && (
-                    <span className="grid place-items-center size-12 shrink-0 rounded-xl bg-brand-50 text-2xl border border-brand-300/40">
-                      {ICONS[it.icon] ?? ICONS.spark}
-                    </span>
-                  )}
-                  <div className="flex-1 min-w-0">
-                    {!hasMedia && (
-                      <span className="text-[11px] font-semibold tracking-wide text-brand-600">
-                        {it.year}
-                      </span>
-                    )}
-                    <h3 className={`${hasMedia ? "" : "mt-1"} text-base md:text-lg font-semibold text-ink leading-snug`}>
-                      {t}
-                    </h3>
-                    {d && (
-                      <p className="mt-1.5 text-[13px] md:text-sm leading-relaxed text-ink-soft">
-                        {d}
-                      </p>
-                    )}
-                  </div>
-                </div>
-              </motion.article>
-            );
-          })}
-        </div>
-
-        {hasMore && (
-          <div className="mt-6 md:mt-8 flex justify-center">
-            <ViewMoreButton href={`${prefix}/achievements`} label={viewMore} rtl={lang === "ar"} />
+        {items.length === 0 ? (
+          <p className="text-center text-sm text-ink-soft">
+            {lang === "ar" ? "لا توجد إنجازات بعد." : "No achievements yet."}
+          </p>
+        ) : (
+          <div className="my-auto flex w-full flex-1 flex-col max-md:max-h-[32rem]">
+            <CertificateFlow items={items} lang={lang} front={front} onFront={setFront} arrives className="min-h-[13rem] low:min-h-[9rem] max-h-[36rem] flex-1 max-md:max-h-[74vw]" />
+            <div className="mt-3 md:mt-5 short:mt-2 low:mt-0">
+              <CertificateName items={items} lang={lang} front={front} onFront={setFront} />
+            </div>
+            <div className="mt-5 md:mt-6 short:mt-3 low:mt-1 flex justify-center">
+              <ViewMoreButton
+                href={front === newest ? page : `${page}#${items[front].id}`}
+                label={dict[lang].ui.viewMore}
+              />
+            </div>
           </div>
         )}
       </div>
-
-      <MediaLightbox
-        open={lightbox !== null}
-        media={lightbox?.media ?? []}
-        title={lightbox?.title}
-        onClose={() => setLightbox(null)}
-      />
     </div>
   );
 }

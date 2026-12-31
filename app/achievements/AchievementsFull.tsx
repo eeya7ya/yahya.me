@@ -1,22 +1,17 @@
 "use client";
 
-import { useState } from "react";
-import { motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import CertificateFlow, { CertificateName, achievementTitle } from "@/components/CertificateFlow";
+import Description from "@/components/Description";
 import { useLang } from "@/components/LangProvider";
+import MediaImage from "@/components/MediaImage";
+import PageTitle from "@/components/PageTitle";
+import { PlateRibbon } from "@/components/Plate";
+import { parseAchievementMedia } from "@/lib/achievements";
+import type { Lang } from "@/lib/i18n";
+import { pictures } from "@/lib/media";
 import type { AchievementRow } from "@/lib/schema";
 import type { SiteContent } from "@/lib/settings";
-import { parseAchievementMedia, type AchievementMedia } from "@/lib/achievements";
-import MediaLightbox from "@/components/MediaLightbox";
-import MediaImage from "@/components/MediaImage";
-import { pictures } from "@/lib/media";
-import VideoCover from "@/components/VideoCover";
-
-const ICONS: Record<string, string> = {
-  trophy: "🏆",
-  bolt: "⚡",
-  sun: "☀",
-  spark: "✦",
-};
 
 export default function AchievementsFull({
   content,
@@ -27,158 +22,96 @@ export default function AchievementsFull({
 }) {
   const lang = useLang();
   const a = content.achievements;
-  const title = lang === "ar" ? a.titleAr : a.titleEn;
-  const subtitle = lang === "ar" ? a.subtitleAr : a.subtitleEn;
+  const [front, setFront] = useState(items.length - 1);
+  const top = useRef<HTMLDivElement>(null);
+
+  // The slide sends the one that stood in front there: /achievements#14
+  useEffect(() => {
+    const asked = items.findIndex((item) => `#${item.id}` === window.location.hash);
+    if (asked >= 0) setFront(asked);
+  }, [items]);
+
+  const bring = (index: number) => {
+    setFront(index);
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    top.current?.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
+  };
 
   return (
-    <section className="max-w-6xl mx-auto px-4 sm:px-6 md:px-10 py-12 md:py-24">
-      <motion.div
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-        className="mb-8 md:mb-12 text-center"
-      >
-        <span className="text-[11px] tracking-[0.3em] uppercase text-brand-600 font-semibold">{subtitle}</span>
-        <h2 className="mt-2 text-3xl sm:text-4xl md:text-5xl font-bold text-ink leading-[1.2]">{title}</h2>
-      </motion.div>
+    <section className="py-10 md:py-14 overflow-x-clip">
+      <PageTitle title={lang === "ar" ? a.titleAr : a.titleEn} subtitle={lang === "ar" ? a.subtitleAr : a.subtitleEn} />
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6">
-        {items.map((it, i) => (
-          <AchievementCard key={it.id} row={it} index={i} lang={lang} />
-        ))}
-      </div>
+      {items.length === 0 ? (
+        <p className="mt-10 text-center text-sm text-ink-soft">
+          {lang === "ar" ? "لا توجد إنجازات بعد." : "No achievements yet."}
+        </p>
+      ) : (
+        <>
+          <div ref={top} className="scroll-mt-28 pt-4 md:scroll-mt-18 md:pt-6">
+            <CertificateFlow items={items} lang={lang} front={front} onFront={setFront} className="h-[clamp(14rem,44svh,30rem)]" />
+          </div>
+          <div className="mt-4 md:mt-6">
+            <CertificateName items={items} lang={lang} front={front} onFront={setFront} />
+          </div>
+          {/* All texts share one place, so that the page keeps its height. */}
+          <div className="mx-auto mt-4 grid max-w-2xl px-5 md:mt-5">
+            {items.map((item, i) => (
+              <div key={item.id} className={`[grid-area:1/1] transition-opacity duration-300 ${i === front ? "" : "invisible opacity-0"}`}>
+                <Description text={(lang === "ar" ? item.descAr : item.descEn) ?? ""} />
+              </div>
+            ))}
+          </div>
+          {items.length > 1 && <Overview items={items} lang={lang} front={front} onPick={bring} />}
+        </>
+      )}
     </section>
   );
 }
 
-function AchievementCard({
-  row,
-  index,
+/** All of them, small and whole, the newest first. */
+function Overview({
+  items,
   lang,
+  front,
+  onPick,
 }: {
-  row: AchievementRow;
-  index: number;
-  lang: "ar" | "en";
+  items: AchievementRow[];
+  lang: Lang;
+  front: number;
+  onPick: (index: number) => void;
 }) {
-  const t = lang === "ar" ? row.titleAr : row.titleEn;
-  const d = lang === "ar" ? row.descAr : row.descEn;
-  const media = parseAchievementMedia(row);
-  const cover: AchievementMedia | undefined = media[0];
-  const hasMedia = Boolean(cover);
-  const [lightboxOpen, setLightboxOpen] = useState(false);
-  const [lightboxStart, setLightboxStart] = useState(0);
-
-  const openAt = (i: number) => {
-    setLightboxStart(i);
-    setLightboxOpen(true);
-  };
-
   return (
-    <>
-      <motion.article
-        initial={{ opacity: 0, y: 16 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 0.5, delay: index * 0.05 }}
-        onClick={() => {
-          if (hasMedia) openAt(0);
-        }}
-        role={hasMedia ? "button" : undefined}
-        tabIndex={hasMedia ? 0 : undefined}
-        onKeyDown={(e) => {
-          if (!hasMedia) return;
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            openAt(0);
-          }
-        }}
-        className={`group relative flex flex-col overflow-hidden rounded-3xl border border-brand-300/40 bg-surface/75 backdrop-blur-sm hover:border-brand-500 hover:shadow-[0_24px_60px_-25px_var(--glow)] transition ${hasMedia ? "cursor-pointer" : ""}`}
-      >
-        {hasMedia && cover && (
-          <div className="relative w-full aspect-[16/9] bg-gradient-to-br from-brand-50 via-surface to-brand-100/60 overflow-hidden">
-            {cover.type === "video" ? (
-              <VideoCover url={cover.url} />
-            ) : (
-              <MediaImage
-                sources={pictures(cover, "card")}
-                alt={t}
-                loading={index < 4 ? "eager" : "lazy"}
-                className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
-              />
-            )}
-            {media.length > 1 && (
-              <span dir="ltr" className="absolute bottom-3 right-3 rounded-full bg-black/55 text-white text-[11px] px-2 py-0.5 backdrop-blur-sm">
-                +{media.length - 1}
-              </span>
-            )}
-            <span className="absolute top-3 left-3 rounded-full bg-surface/85 backdrop-blur px-2.5 py-1 text-[11px] font-semibold tracking-wide text-brand-600 border border-brand-300/60">
-              {row.year}
-            </span>
-            <span className="absolute top-3 right-3 grid place-items-center size-8 rounded-full bg-surface/85 backdrop-blur text-base border border-brand-300/60">
-              {ICONS[row.icon] ?? ICONS.spark}
-            </span>
-          </div>
-        )}
+    <div className="mx-auto mt-8 max-w-6xl px-4 sm:px-6 md:mt-12 md:px-10">
+      <h3 className="text-xl font-bold text-ink md:text-2xl">{lang === "ar" ? "كل الشهادات" : "All certificates"}</h3>
+      <ul className="mt-5 grid grid-cols-2 gap-x-4 gap-y-7 sm:grid-cols-3 md:mt-6 md:grid-cols-4 md:gap-x-6 lg:grid-cols-5">
+        {items.map((item, i) => (
+          <li key={item.id} style={{ order: items.length - i }}>
+            <Small item={item} lang={lang} current={i === front} onClick={() => onPick(i)} />
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
 
-        {media.length > 1 && (
-          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar px-4 pt-3">
-            {media.map((m, idx) => (
-              <button
-                key={`${m.url}-${idx}`}
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  openAt(idx);
-                }}
-                aria-label={`Open media ${idx + 1}`}
-                className="relative shrink-0 size-14 rounded-lg overflow-hidden border border-brand-300/50 opacity-80 hover:opacity-100 hover:border-brand-500 transition"
-              >
-                <MediaImage
-                  sources={pictures(m, "card")}
-                  alt=""
-                  className="absolute inset-0 size-full object-cover"
-                  fallback={
-                    <span className="absolute inset-0 grid place-items-center bg-black text-white text-base">
-                      {m.type === "video" ? "▶" : "📄"}
-                    </span>
-                  }
-                />
-              </button>
-            ))}
-          </div>
-        )}
-
-        <div className="flex items-start gap-3 md:gap-4 p-4 sm:p-5 md:p-7">
-          {!hasMedia && (
-            <span className="grid place-items-center size-14 shrink-0 rounded-xl bg-brand-50 text-2xl border border-brand-300/40">
-              {ICONS[row.icon] ?? ICONS.spark}
-            </span>
-          )}
-          <div className="flex-1 min-w-0">
-            {!hasMedia && (
-              <span className="text-[11px] font-semibold tracking-wide text-brand-600">
-                {row.year}
-              </span>
-            )}
-            <h3 className={`${hasMedia ? "" : "mt-1"} text-lg sm:text-xl md:text-2xl font-semibold text-ink leading-snug`}>
-              {t}
-            </h3>
-            {d && (
-              <p className="mt-1.5 md:mt-2 text-sm md:text-[15px] leading-relaxed text-ink-soft">
-                {d}
-              </p>
-            )}
-          </div>
-        </div>
-      </motion.article>
-
-      <MediaLightbox
-        open={lightboxOpen}
-        media={media}
-        startIndex={lightboxStart}
-        title={t}
-        onClose={() => setLightboxOpen(false)}
-      />
-    </>
+function Small({ item, lang, current, onClick }: { item: AchievementRow; lang: Lang; current: boolean; onClick: () => void }) {
+  const cover = parseAchievementMedia(item)[0];
+  const frame = `rounded-md transition-shadow ${current ? "ring-3 ring-brand-500" : "ring-1 ring-ink/10 group-hover:ring-3 group-hover:ring-brand-300"}`;
+  return (
+    <button type="button" onClick={onClick} aria-current={current ? "true" : undefined} className="group block w-full cursor-pointer text-start focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-600">
+      <span className="flex h-28 items-end md:h-32">
+        <MediaImage
+          sources={cover ? pictures(cover, "card") : []}
+          alt=""
+          loading="lazy"
+          className={`max-h-full max-w-full bg-white ${frame}`}
+          fallback={<PlateRibbon className={`h-full w-full max-w-44 bg-deep ${frame}`} />}
+        />
+      </span>
+      <span className="mt-3 block text-xs font-semibold tabular-nums text-brand-600">{item.year}</span>
+      <span className={`mt-0.5 block text-sm font-medium leading-snug transition-colors group-hover:text-brand-600 ${current ? "text-brand-600" : "text-ink"}`}>
+        {achievementTitle(item, lang)}
+      </span>
+    </button>
   );
 }

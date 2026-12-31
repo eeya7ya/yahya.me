@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import ThemePicker from "@/components/ThemePicker";
@@ -29,17 +30,27 @@ export default function SiteHeader({ current, lang }: { current: Current; lang: 
         ? "/ar"
         : `/ar${pathname}`;
 
+  // On a phone the tabs are wider than the screen: show the open page's one.
+  const strip = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const row = strip.current;
+    const tab = row?.querySelector("[aria-current]");
+    if (!row || !tab) return;
+    const [r, t] = [row.getBoundingClientRect(), tab.getBoundingClientRect()];
+    row.scrollBy({ left: t.left + t.width / 2 - (r.left + r.width / 2) });
+  }, [current, lang]);
+
   return (
     <header className="sticky top-0 z-30 backdrop-blur bg-cream/70 border-b border-brand-300/30">
       <div className="max-w-6xl mx-auto flex items-center justify-between gap-3 md:gap-4 px-4 sm:px-6 md:px-10 py-3 md:py-4">
-        <Link href={homeHref} className="text-sm md:text-base font-medium tracking-wide text-ink/80 hover:text-brand-600 transition">
+        <Link href={homeHref} className="whitespace-nowrap text-sm md:text-base font-medium tracking-wide text-ink/80 hover:text-brand-600 transition">
           {lang === "ar" ? "يحيى خالد" : "Yahya Khaled"}
         </Link>
 
         <nav className="hidden md:flex items-center gap-1">
           <Link
             href={homeHref}
-            className="px-3 py-1.5 rounded-full text-sm text-ink-soft hover:text-brand-600 transition"
+            className="px-2 lg:px-3 py-1.5 rounded-full text-sm text-ink-soft hover:text-brand-600 transition"
           >
             {t.nav.home}
           </Link>
@@ -47,7 +58,10 @@ export default function SiteHeader({ current, lang }: { current: Current; lang: 
             <Link
               key={tab.key}
               href={tab.href}
-              className={`px-3 py-1.5 rounded-full text-sm transition ${
+              prefetch
+              draggable={false}
+              aria-current={tab.key === current ? "page" : undefined}
+              className={`px-2 lg:px-3 py-1.5 rounded-full text-sm transition ${
                 tab.key === current
                   ? "bg-brand-50 text-brand-600 border border-brand-300/60"
                   : "text-ink-soft hover:text-brand-600"
@@ -72,7 +86,7 @@ export default function SiteHeader({ current, lang }: { current: Current; lang: 
       </div>
 
       {/* Mobile tab strip */}
-      <div className="md:hidden flex items-center gap-1 overflow-x-auto px-4 pb-3 no-scrollbar">
+      <div ref={strip} className="md:hidden flex items-center gap-1 overflow-x-auto px-4 pb-3 no-scrollbar">
         <Link href={homeHref} className="shrink-0 px-3 py-1.5 rounded-full text-xs text-ink-soft">
           {t.nav.home}
         </Link>
@@ -80,6 +94,7 @@ export default function SiteHeader({ current, lang }: { current: Current; lang: 
           <Link
             key={tab.key}
             href={tab.href}
+            aria-current={tab.key === current ? "page" : undefined}
             className={`shrink-0 px-3 py-1.5 rounded-full text-xs transition ${
               tab.key === current
                 ? "bg-brand-50 text-brand-600 border border-brand-300/60"

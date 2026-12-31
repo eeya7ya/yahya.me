@@ -29,8 +29,8 @@ type Props = {
 
 const WHEEL_LOCK_MS = 700;
 const TOUCH_THRESHOLD = 50;
-/** Its pictures reach up to the side rail, so the rail names it only on hover. */
-const PROJECTS_SLIDE = 4;
+/** Achievements and projects: their pictures reach up to the side rail, so the rail names them only on hover. */
+const WIDE_SLIDES = [3, 4];
 
 // Find the nearest vertically-scrollable ancestor of an event target, so the
 // deck can let a tall slide scroll its own content instead of immediately
@@ -47,6 +47,11 @@ function scrollableAncestor(target: EventTarget | null): HTMLElement | null {
     el = el.parentElement;
   }
   return null;
+}
+
+/** While a picture is open over the slides, they stay where they are. */
+function viewerOpen(): boolean {
+  return document.querySelector('[aria-modal="true"]') !== null;
 }
 
 export default function Deck({ content, qr, roadmap, achievements, projects, initialLang = "en" }: Props) {
@@ -118,7 +123,7 @@ export default function Deck({ content, qr, roadmap, achievements, projects, ini
   // wheel + keyboard navigation
   useEffect(() => {
     const onWheel = (e: WheelEvent) => {
-      if (Math.abs(e.deltaY) < 8) return;
+      if (Math.abs(e.deltaY) < 8 || viewerOpen()) return;
       // If the hovered slide can still scroll in this direction, let it —
       // only flip to the next/prev slide once it hits the scroll boundary.
       const scroller = scrollableAncestor(e.target);
@@ -132,6 +137,7 @@ export default function Deck({ content, qr, roadmap, achievements, projects, ini
       go(e.deltaY > 0 ? 1 : -1);
     };
     const onKey = (e: KeyboardEvent) => {
+      if (viewerOpen()) return;
       // Space presses the button or link that has the focus.
       if (e.key === " " && (e.target as Element).closest?.("button, a, [role=button]")) return;
       if (["ArrowDown", "PageDown", " "].includes(e.key)) { e.preventDefault(); go(1); }
@@ -140,6 +146,7 @@ export default function Deck({ content, qr, roadmap, achievements, projects, ini
       else if (e.key === "End") { e.preventDefault(); setIndex(slides.length - 1); }
     };
     const onTouchStart = (e: TouchEvent) => {
+      if (viewerOpen()) return;
       touchStartY.current = e.touches[0].clientY;
       touchScroller.current = scrollableAncestor(e.target);
       touchStartScrollTop.current = touchScroller.current?.scrollTop ?? 0;
@@ -241,7 +248,7 @@ export default function Deck({ content, qr, roadmap, achievements, projects, ini
                   className={`pointer-events-none absolute ${
                     lang === "ar" ? "left-5" : "right-5"
                   } whitespace-nowrap rounded-full border px-3 py-1 text-[11px] tracking-[0.18em] uppercase transition-all duration-300 ${
-                    active && i !== PROJECTS_SLIDE
+                    active && !WIDE_SLIDES.includes(i)
                       ? "opacity-100 border-brand-300/60 bg-surface/70 backdrop-blur text-brand-600"
                       : "opacity-0 border-brand-300/60 bg-surface text-ink-soft group-hover:opacity-100"
                   }`}
@@ -256,7 +263,8 @@ export default function Deck({ content, qr, roadmap, achievements, projects, ini
 
       {/* Mobile-only: horizontal dot indicator */}
       <nav
-        className="md:hidden absolute bottom-4 inset-x-0 z-30 flex items-center justify-center"
+        // Only the dots take presses: a button may lie behind the rest.
+        className="pointer-events-none md:hidden absolute bottom-4 inset-x-0 z-30 flex items-center justify-center"
         aria-label="Slide navigation"
       >
         <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface/80 backdrop-blur border border-brand-300/50 shadow-sm">
@@ -268,7 +276,7 @@ export default function Deck({ content, qr, roadmap, achievements, projects, ini
                 onClick={() => { setDirection(i > index ? 1 : -1); setIndex(i); }}
                 aria-label={label}
                 aria-current={active ? "true" : undefined}
-                className={`rounded-full transition-all duration-300 ${
+                className={`pointer-events-auto rounded-full transition-all duration-300 ${
                   active
                     ? "w-5 h-1.5 bg-brand-500"
                     : "size-1.5 bg-ink/25"

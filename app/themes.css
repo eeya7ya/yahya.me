@@ -11,6 +11,7 @@
   --color-brand-50: #fff4e6; --color-brand-100: #ffe2bf; --color-brand-300: #ffb066; --color-brand-400: #f79a3e;
   --color-brand-500: #f08a2b; --color-brand-600: #d9701a; --color-brand-700: #b4560f; --color-on-brand: #ffffff;
   --color-snake-1: #ffd7a6; --color-snake-2: #f79a3e; --color-snake-3: #e0721a;
+  --color-jacket: #985227;
 }
 [data-mode="dark"][data-theme="orange"],
 [data-mode="dark"] [data-theme="orange"] {
@@ -19,6 +20,7 @@
   --color-brand-50: #302114; --color-brand-100: #472c13; --color-brand-300: #915a23; --color-brand-400: #ce7c22;
   --color-brand-500: #ef9436; --color-brand-600: #f8af6c; --color-brand-700: #ffcca1; --color-on-brand: #1c0e02;
   --color-snake-1: #623e1c; --color-snake-2: #b66c18; --color-snake-3: #f59d46;
+  --color-jacket: #b56433;
 }
 
 [data-theme="blue"] {
@@ -27,6 +29,7 @@
   --color-brand-50: #ecf3fe; --color-brand-100: #d2e4ff; --color-brand-300: #88b6fa; --color-brand-400: #4a91f8;
   --color-brand-500: #1a6fe1; --color-brand-600: #005dca; --color-brand-700: #0048a0; --color-on-brand: #ffffff;
   --color-snake-1: #c0d9fe; --color-snake-2: #609efa; --color-snake-3: #1069da;
+  --color-jacket: #234179;
 }
 [data-mode="dark"][data-theme="blue"],
 [data-mode="dark"] [data-theme="blue"] {
@@ -35,6 +38,7 @@
   --color-brand-50: #1b2534; --color-brand-100: #21334f; --color-brand-300: #4369a2; --color-brand-400: #5992e7;
   --color-brand-500: #5c9eff; --color-brand-600: #9ac3ff; --color-brand-700: #c0d9fe; --color-on-brand: #081221;
   --color-snake-1: #2f486d; --color-snake-2: #4c80cd; --color-snake-3: #68a5ff;
+  --color-jacket: #305191;
 }
 
 [data-theme="green"] {
@@ -43,6 +47,7 @@
   --color-brand-50: #e8f7f0; --color-brand-100: #c8eddb; --color-brand-300: #7ac7a6; --color-brand-400: #09ac7d;
   --color-brand-500: #00805b; --color-brand-600: #03684a; --color-brand-700: #014f38; --color-on-brand: #ffffff;
   --color-snake-1: #b5e4ce; --color-snake-2: #42b68b; --color-snake-3: #057957;
+  --color-jacket: #1c6347;
 }
 [data-mode="dark"][data-theme="green"],
 [data-mode="dark"] [data-theme="green"] {
@@ -51,6 +56,7 @@
   --color-brand-50: #182921; --color-brand-100: #1a3a2d; --color-brand-300: #33785d; --color-brand-400: #3ea881;
   --color-brand-500: #52c599; --color-brand-600: #80d5b1; --color-brand-700: #afe6cd; --color-on-brand: #04160e;
   --color-snake-1: #265240; --color-snake-2: #329470; --color-snake-3: #60cca1;
+  --color-jacket: #277858;
 }
 
 [data-theme="red"] {
@@ -59,6 +65,7 @@
   --color-brand-50: #feeeee; --color-brand-100: #ffd8d8; --color-brand-300: #f59598; --color-brand-400: #eb5a68;
   --color-brand-500: #cf2946; --color-brand-600: #ba0235; --color-brand-700: #930027; --color-on-brand: #ffffff;
   --color-snake-1: #ffc7c8; --color-snake-2: #f07079; --color-snake-3: #c81f40;
+  --color-jacket: #852038;
 }
 [data-mode="dark"][data-theme="red"],
 [data-mode="dark"] [data-theme="red"] {
@@ -67,6 +74,7 @@
   --color-brand-50: #331e1e; --color-brand-100: #4c2628; --color-brand-300: #9c4d52; --color-brand-400: #dd6870;
   --color-brand-500: #fa5f6d; --color-brand-600: #ffa4a7; --color-brand-700: #fec8c8; --color-on-brand: #1f0a0b;
   --color-snake-1: #6a3638; --color-snake-2: #c45a61; --color-snake-3: #fa6773;
+  --color-jacket: #9f2c47;
 }
 
 [data-theme="violet"] {
@@ -75,6 +83,7 @@
   --color-brand-50: #f3f1fe; --color-brand-100: #e5ddfe; --color-brand-300: #baa6f3; --color-brand-400: #9d78ed;
   --color-brand-500: #7e50d1; --color-brand-600: #6e3dbd; --color-brand-700: #562a99; --color-on-brand: #ffffff;
   --color-snake-1: #dbcfff; --color-snake-2: #a789f0; --color-snake-3: #794acb;
+  --color-jacket: #523283;
 }
 [data-mode="dark"][data-theme="violet"],
 [data-mode="dark"] [data-theme="violet"] {
@@ -83,6 +92,7 @@
   --color-brand-50: #262132; --color-brand-100: #352d4c; --color-brand-300: #6e5c9c; --color-brand-400: #9a7edd;
   --color-brand-500: #a984fb; --color-brand-600: #c7b3fe; --color-brand-700: #dbcfff; --color-on-brand: #130e1f;
   --color-snake-1: #4b3f69; --color-snake-2: #886ec4; --color-snake-3: #ae8dfc;
+  --color-jacket: #64419c;
 }
 
 [data-theme="graphite"] {
@@ -91,6 +101,7 @@
   --color-brand-50: #f1f3f5; --color-brand-100: #dfe3ea; --color-brand-300: #afb4be; --color-brand-400: #8b93a0;
   --color-brand-500: #404855; --color-brand-600: #363d4a; --color-brand-700: #232934; --color-on-brand: #ffffff;
   --color-snake-1: #d4d8de; --color-snake-2: #989fab; --color-snake-3: #3b4350;
+  --color-jacket: #48515e;
 }
 [data-mode="dark"][data-theme="graphite"],
 [data-mode="dark"] [data-theme="graphite"] {
@@ -99,4 +110,5 @@
   --color-brand-50: #222528; --color-brand-100: #303338; --color-brand-300: #656971; --color-brand-400: #8c929e;
   --color-brand-500: #c4cbd8; --color-brand-600: #dadee6; --color-brand-700: #eff2f7; --color-on-brand: #0f1216;
   --color-snake-1: #45484d; --color-snake-2: #7b808b; --color-snake-3: #cad1de;
+  --color-jacket: #596373;
 }

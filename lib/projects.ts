@@ -1,4 +1,4 @@
-import { parseMedia, type MediaItem } from "./media";
+import { parseMedia, pictures, type MediaItem } from "./media";
 import type { Lang } from "./i18n";
 import type { ProjectRow } from "./schema";
 
@@ -29,6 +29,20 @@ export function byField(items: ProjectRow[], lang: Lang): Field[] {
       id: name.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "") || "general",
       items: rows,
     }));
+}
+
+export function projectTitle(row: ProjectRow, lang: Lang): string {
+  return ((lang === "ar" ? row.titleAr || row.titleEn : row.titleEn || row.titleAr) ?? "").trim();
+}
+
+/** The field that is open at first: the one with the most projects. */
+export function largestField(fields: Field[]): Field {
+  return fields.reduce((most, f) => (f.items.length > most.items.length ? f : most));
+}
+
+/** The picture of a field: of its newest project that has one. */
+export function fieldCover(field: Field): ProjectMedia | undefined {
+  return field.items.map((p) => parseProjectMedia(p)[0]).findLast((m) => m && pictures(m, "card").length > 0);
 }
 
 export function countProjects(n: number, lang: Lang): string {

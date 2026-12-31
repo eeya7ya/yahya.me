@@ -43,7 +43,7 @@ export default function Projects({
           <>
             <FieldPanels fields={byField(items, lang)} lang={lang} page={page} />
             <div className="mt-5 md:mt-8 short:mt-5 flex justify-center">
-              <ViewMoreButton href={page} label={dict[lang].ui.viewMore} rtl={lang === "ar"} />
+              <ViewMoreButton href={page} label={dict[lang].ui.viewMore} />
             </div>
           </>
         )}

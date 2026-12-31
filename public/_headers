@@ -5,5 +5,8 @@
 /profile-cutout.webp
   Cache-Control: public, max-age=86400
 
+/profile-jacket.webp
+  Cache-Control: public, max-age=86400
+
 /pdfjs/*
   Cache-Control: public, max-age=86400

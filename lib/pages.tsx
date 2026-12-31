@@ -7,17 +7,23 @@ import ProjectsFull from "@/app/projects/ProjectsFull";
 import ContactFull from "@/app/contact/ContactFull";
 import { loadContent } from "@/lib/settings";
 import { loadAchievements, loadProjects, loadRoadmap } from "@/lib/content";
+import { storyDoors } from "@/lib/story";
 import { contactQr } from "@/lib/vcard";
 import type { Lang } from "@/lib/i18n";
 
 export async function renderAboutPage(lang: Lang) {
-  const content = await loadContent();
+  const [content, roadmap, achievements, projects] = await Promise.all([
+    loadContent(),
+    loadRoadmap(),
+    loadAchievements(),
+    loadProjects(),
+  ]);
   return (
     <LangProvider initialLang={lang}>
       <div className="min-h-screen sunglow">
         <SiteHeader current="about" lang={lang} />
         <main>
-          <AboutFull content={content} />
+          <AboutFull content={content} doors={storyDoors(roadmap, achievements, projects, lang)} />
         </main>
       </div>
     </LangProvider>

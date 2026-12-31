@@ -1,0 +1,44 @@
+/* A picture as a thick plate, never cut. What holds it sets --pw and --ph, the
+   most room it may take. */
+.plate { position: relative; transform-style: preserve-3d; }
+
+.sheet { position: absolute; inset: 0; border-radius: var(--round, 0.6rem); background: var(--color-brand-500); }
+
+.face {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--round, 0.6rem);
+  background: #fff;
+  transform: translateZ(var(--edge, 5px));
+}
+.face > img { display: block; width: auto; height: auto; max-width: var(--pw); max-height: var(--ph); }
+.face > img.sharp { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* A video has no size of its own here, and an entry without a file no picture. */
+.wide { width: min(var(--pw), var(--ph) * 1.7778); aspect-ratio: 16 / 9; }
+.cut { width: min(var(--pw), var(--ph) * var(--shape)); aspect-ratio: var(--shape); }
+.cut img { width: 100%; height: 100%; object-fit: cover; }
+.drawn {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  width: min(var(--pw), var(--ph) * 1.42);
+  aspect-ratio: 1.42;
+  padding: 7%;
+  color: #fff;
+  background: linear-gradient(150deg, color-mix(in srgb, var(--color-deep), #fff 9%), var(--color-deep) 60%);
+}
+.drawn svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.drawn p { position: relative; font-weight: 700; font-size: clamp(1rem, var(--ph) / 15, 1.75rem); line-height: 1.25; text-wrap: balance; }
+
+/* A white page on a light ground still needs an outline. */
+.face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.09);
+  pointer-events: none;
+}
+
+.veil { position: absolute; inset: 0; background: var(--color-cream); pointer-events: none; }
