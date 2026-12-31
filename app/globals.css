@@ -100,3 +100,10 @@ html[dir="ltr"] body {
   .snake-row.snake-end > [data-stop] { inset-inline-start: calc(50% + 6rem); }
   .snake-row.snake-start > [data-stop] { inset-inline-start: calc(50% - 6rem); }
 }
+
+/* The view behind his desk (components/DeskPhoto.tsx): grey, with the colour of
+   the site from its dark parts to its light ones. */
+.desk-view {
+  background: url("/about-view.webp") center / cover color-mix(in oklab, var(--color-brand-500) 76%, #5a6270);
+  background-blend-mode: hard-light;
+}

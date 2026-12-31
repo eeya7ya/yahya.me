@@ -9,9 +9,11 @@ import { motion, useReducedMotion, useTransform } from "framer-motion";
 import { snake, type Point } from "@/lib/snake";
 import { useMouseTilt } from "@/lib/useMouseTilt";
 import { useSize } from "@/lib/useSize";
+import DeskPhoto, { isDeskPhoto } from "@/components/DeskPhoto";
 import MediaImage from "@/components/MediaImage";
 
 type Props = {
+  url: string;
   sources: string[];
   alt: string;
   /** The photo is beside the text, not under it. */
@@ -42,12 +44,15 @@ export default function PhotoByTheSnake(props: Props) {
   );
 }
 
-function Scene({ sources, alt, beside, rtl, w, h }: Props & { w: number; h: number }) {
+function Scene({ url, sources, alt, beside, rtl, w, h }: Props & { w: number; h: number }) {
   const id = useId().replace(/:/g, "");
   const reduce = useReducedMotion();
   const { x, y } = useMouseTilt();
   const photoX = useTransform(x, (v) => v * 16);
   const photoY = useTransform(y, (v) => v * 12);
+  // What is far away moves less than he does.
+  const viewX = useTransform(x, (v) => v * -13);
+  const viewY = useTransform(y, (v) => v * -9);
 
   const v = (px: number, py: number): Point => ({ x: (rtl ? 1 - px : px) * w, y: py * h, heading: "v" });
   const a = (px: number, py: number): Point => ({ x: (rtl ? 1 - px : px) * w, y: py * h, heading: "h" });
@@ -89,18 +94,21 @@ function Scene({ sources, alt, beside, rtl, w, h }: Props & { w: number; h: numb
           animate={{ scale: 1 }}
           transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
         >
-          <MediaImage
-            sources={sources}
-            alt={alt}
-            onShape={setShape}
-            className="absolute max-w-none"
+          <div
+            className="absolute"
             style={{
               width: imgW,
               height: imgH,
               left: place(imgW, FACE.x, faceAt, boxW),
               top: place(imgH, FACE.y, boxH * (beside ? 0.24 : 0.3), boxH),
             }}
-          />
+          >
+            {isDeskPhoto(url) ? (
+              <DeskPhoto alt={alt} view={{ x: viewX, y: viewY, scale: 1.05 }} />
+            ) : (
+              <MediaImage sources={sources} alt={alt} onShape={setShape} className="size-full" />
+            )}
+          </div>
         </motion.div>
       </motion.div>
 

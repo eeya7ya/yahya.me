@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { dict, langFromPath, type Lang } from "@/lib/i18n";
 import { useHtmlLang } from "@/components/LangProvider";
+import { isDeskPhoto, loadDeskPhoto } from "@/components/DeskPhoto";
 import ThemePicker from "@/components/ThemePicker";
 import { titleFor } from "@/lib/seo";
 import Hero from "./slides/Hero";
@@ -113,6 +114,14 @@ export default function Deck({ content, qr, roadmap, achievements, projects, ini
     document.title = titleFor("home", lang);
   }, [lang]);
 
+  // The next slide has a large photo: load it once this one is done.
+  const aboutPhoto = content.about.media?.[0]?.url;
+  useEffect(() => {
+    if (!aboutPhoto || !isDeskPhoto(aboutPhoto)) return;
+    const timer = setTimeout(loadDeskPhoto, 1500);
+    return () => clearTimeout(timer);
+  }, [aboutPhoto]);
+
   // lock viewport scroll only while the deck is mounted
   useEffect(() => {
     const html = document.documentElement;
@@ -178,7 +187,7 @@ export default function Deck({ content, qr, roadmap, achievements, projects, ini
   const navLabels = [t.nav.home, t.nav.about, t.nav.roadmap, t.nav.achievements, t.nav.projects, t.nav.contact];
 
   // On the about slide the dots of the side rail lie on his photo.
-  const overPhoto = index === 1 && Boolean(content.about.media?.[0]);
+  const overPhoto = index === 1 && Boolean(aboutPhoto);
 
   return (
     <main className="fixed inset-0 overflow-hidden">

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 /** Shows the first of `sources` that loads, or `fallback` when none does. */
 export default function MediaImage({
@@ -9,7 +9,6 @@ export default function MediaImage({
   className,
   loading = "eager",
   fallback = null,
-  style,
   onShape,
 }: {
   sources: string[];
@@ -17,7 +16,6 @@ export default function MediaImage({
   className?: string;
   loading?: "eager" | "lazy";
   fallback?: ReactNode;
-  style?: CSSProperties;
   /** Told the width of the picture for a height of 1, once it is there. */
   onShape?: (shape: number) => void;
 }) {
@@ -42,7 +40,6 @@ export default function MediaImage({
       loading={loading}
       decoding="async"
       className={className}
-      style={style}
       onLoad={onShape && ((e) => onShape(e.currentTarget.naturalWidth / (e.currentTarget.naturalHeight || 1)))}
       onError={() => setIndex((i) => i + 1)}
     />

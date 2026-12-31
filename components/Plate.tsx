@@ -4,6 +4,7 @@
 // the certificates and the projects stand on these.
 
 import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
+import DeskPhoto, { isDeskPhoto } from "@/components/DeskPhoto";
 import MediaImage from "@/components/MediaImage";
 import VideoCover from "@/components/VideoCover";
 import { pictures, type MediaItem } from "@/lib/media";
@@ -61,6 +62,8 @@ export default function Plate({
       <div className={css.face}>
         {!media ? (
           drawn
+        ) : isDeskPhoto(media.url) && !shape ? (
+          <DeskPhoto alt={title} className="" />
         ) : media.type === "video" ? (
           <div className={css.wide}>
             <VideoCover url={media.url} />

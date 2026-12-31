@@ -28,6 +28,7 @@ export default function About({ lang, content }: { lang: Lang; content: SiteCont
   const photo = media && (
     <PhotoByTheSnake
       key={`${beside}-${lang}`}
+      url={media.url}
       sources={media.type === "image" ? pictures(media, "view") : pictures(media, "view").slice(0, 1)}
       alt={media.caption || name}
       beside={beside}
