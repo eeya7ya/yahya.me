@@ -9,12 +9,15 @@ export default function MediaImage({
   className,
   loading = "eager",
   fallback = null,
+  onShape,
 }: {
   sources: string[];
   alt: string;
   className?: string;
   loading?: "eager" | "lazy";
   fallback?: ReactNode;
+  /** Told the width of the picture for a height of 1, once it is there. */
+  onShape?: (shape: number) => void;
 }) {
   const [index, setIndex] = useState(0);
   const ref = useRef<HTMLImageElement>(null);
@@ -37,6 +40,7 @@ export default function MediaImage({
       loading={loading}
       decoding="async"
       className={className}
+      onLoad={onShape && ((e) => onShape(e.currentTarget.naturalWidth / (e.currentTarget.naturalHeight || 1)))}
       onError={() => setIndex((i) => i + 1)}
     />
   );

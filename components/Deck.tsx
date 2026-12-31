@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { dict, langFromPath, type Lang } from "@/lib/i18n";
 import { useHtmlLang } from "@/components/LangProvider";
+import { isDeskPhoto, loadDeskPhoto } from "@/components/DeskPhoto";
 import ThemePicker from "@/components/ThemePicker";
 import { titleFor } from "@/lib/seo";
 import Hero from "./slides/Hero";
@@ -113,6 +114,14 @@ export default function Deck({ content, qr, roadmap, achievements, projects, ini
     document.title = titleFor("home", lang);
   }, [lang]);
 
+  // The next slide has a large photo: load it once this one is done.
+  const aboutPhoto = content.about.media?.[0]?.url;
+  useEffect(() => {
+    if (!aboutPhoto || !isDeskPhoto(aboutPhoto)) return;
+    const timer = setTimeout(loadDeskPhoto, 1500);
+    return () => clearTimeout(timer);
+  }, [aboutPhoto]);
+
   // lock viewport scroll only while the deck is mounted
   useEffect(() => {
     const html = document.documentElement;
@@ -177,6 +186,9 @@ export default function Deck({ content, qr, roadmap, achievements, projects, ini
 
   const navLabels = [t.nav.home, t.nav.about, t.nav.roadmap, t.nav.achievements, t.nav.projects, t.nav.contact];
 
+  // On the about slide the dots of the side rail lie on his photo.
+  const overPhoto = index === 1 && Boolean(aboutPhoto);
+
   return (
     <main className="fixed inset-0 overflow-hidden">
       {/* Top bar */}
@@ -192,7 +204,7 @@ export default function Deck({ content, qr, roadmap, achievements, projects, ini
           <button
             onClick={toggleLang}
             aria-label="Toggle language"
-            className="size-10 rounded-full border border-brand-300/60 bg-surface/70 backdrop-blur text-sm font-semibold text-brand-600 hover:bg-brand-50 transition"
+            className="size-10 rounded-full border border-brand-300/60 bg-surface text-sm font-semibold text-brand-600 hover:bg-brand-50 transition"
           >
             {t.ui.switchLang}
           </button>
@@ -216,10 +228,14 @@ export default function Deck({ content, qr, roadmap, achievements, projects, ini
 
       {/* Side rail — modular dots threaded by a vertical guide (desktop only) */}
       <nav
-        className={`hidden md:block absolute top-1/2 -translate-y-1/2 z-30 ${lang === "ar" ? "md:left-8" : "md:right-8"}`}
+        className={`hidden md:block absolute top-1/2 -translate-y-1/2 z-30 ${lang === "ar" ? "md:left-6" : "md:right-6"}`}
         aria-label="Slide navigation"
       >
-        <div className="relative flex flex-col items-center gap-6 py-3">
+        <div
+          className={`relative flex flex-col items-center gap-6 rounded-full px-2 py-4 transition-colors duration-300 ${
+            overPhoto ? "bg-surface" : ""
+          }`}
+        >
           {/* vertical thread connecting the dots */}
           <span
             aria-hidden
@@ -246,10 +262,10 @@ export default function Deck({ content, qr, roadmap, achievements, projects, ini
                 {/* label chip — appears for active, fades in on hover otherwise */}
                 <span
                   className={`pointer-events-none absolute ${
-                    lang === "ar" ? "left-5" : "right-5"
+                    lang === "ar" ? "left-6" : "right-6"
                   } whitespace-nowrap rounded-full border px-3 py-1 text-[11px] tracking-[0.18em] uppercase transition-all duration-300 ${
                     active && !WIDE_SLIDES.includes(i)
-                      ? "opacity-100 border-brand-300/60 bg-surface/70 backdrop-blur text-brand-600"
+                      ? "opacity-100 border-brand-300/60 bg-surface text-brand-600"
                       : "opacity-0 border-brand-300/60 bg-surface text-ink-soft group-hover:opacity-100"
                   }`}
                 >
