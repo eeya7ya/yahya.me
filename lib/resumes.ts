@@ -17,7 +17,7 @@ export const defaultResumes: Resume[] = [
   {
     labelEn: "Protection and Studies",
     labelAr: "الوقاية ودراسات أنظمة القوى",
-    url: `${FILES_URL}/1798815073210-nobn7x-Yahya_Khaled_Fraj_CV_Protection_and_Studies.pdf`,
+    url: `${FILES_URL}/1798815830521-yta6ns-Yahya_Khaled_Fraj_CV_Protection_and_Studies.pdf`,
   },
   {
     labelEn: "Light Current and Networking",
