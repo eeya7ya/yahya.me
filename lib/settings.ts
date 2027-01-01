@@ -2,7 +2,7 @@ import { cache } from "react";
 import { ensureSchema, getDb } from "./db";
 import { siteSettings } from "./schema";
 import { dict } from "./i18n";
-import { defaultResumes, type Resume } from "./resumes";
+import { currentResumes, defaultResumes, type Resume } from "./resumes";
 
 const DEFAULT_PHOTO = "/profile.png";
 
@@ -124,13 +124,15 @@ function applyOverrides(base: SiteContent, map: Map<string, string>): SiteConten
     try {
       const parsed = JSON.parse(vResumes);
       if (Array.isArray(parsed)) {
-        c.resumes = parsed
-          .filter((r) => r && typeof r === "object")
-          .map((r) => ({
-            labelEn: typeof r.labelEn === "string" ? r.labelEn : "",
-            labelAr: typeof r.labelAr === "string" ? r.labelAr : "",
-            url: typeof r.url === "string" ? r.url : "",
-          }));
+        c.resumes = currentResumes(
+          parsed
+            .filter((r) => r && typeof r === "object")
+            .map((r) => ({
+              labelEn: typeof r.labelEn === "string" ? r.labelEn : "",
+              labelAr: typeof r.labelAr === "string" ? r.labelAr : "",
+              url: typeof r.url === "string" ? r.url : "",
+            })),
+        );
       }
     } catch {}
   }

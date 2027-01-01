@@ -40,7 +40,7 @@ export const dict = {
     hero: {
       greeting: "Hello, I'm",
       name: "Yahya Khaled",
-      role: "Power System Protection and Study Engineer",
+      role: "Power System Protection and Studies Engineer",
       tagline: "Protection Systems · Networking · ELV & Home Automation",
       site: "eSpark.dev",
       cta: "Learn more",

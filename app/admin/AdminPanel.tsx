@@ -194,7 +194,7 @@ function ContentEditor({
 
       <Section title="Résumés (download dropdown)">
         <p className="text-xs text-ink-soft">
-          Shown as a download dropdown on the home and About sections. Order top-to-bottom is the order visitors see — keep protection first, then networking, then ELV &amp; home automation. Entries without an uploaded file are hidden on the site.
+          Shown as a download dropdown on the home and About sections. Order top-to-bottom is the order visitors see — keep protection first, then light current and networking, then AI applications. Entries without an uploaded file are hidden on the site.
         </p>
         <ResumesEditor
           items={draft.resumes}

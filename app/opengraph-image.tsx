@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Yahya Khaled — Power System Protection and Study Engineer";
+export const alt = "Yahya Khaled — Power System Protection and Studies Engineer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -60,7 +60,7 @@ export default async function OpengraphImage() {
             Yahya Khaled
           </span>
           <span style={{ fontSize: 44, fontWeight: 500, color: "#5C3A1F", marginTop: 12 }}>
-            Power System Protection and Study Engineer
+            Power System Protection and Studies Engineer
           </span>
         </div>
 
