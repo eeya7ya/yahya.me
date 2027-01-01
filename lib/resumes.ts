@@ -22,7 +22,7 @@ export const defaultResumes: Resume[] = [
   {
     labelEn: "Light Current and Networking",
     labelAr: "التيار الخفيف والشبكات",
-    url: `${FILES_URL}/1798816569204-cl7hxs-Yahya_Khaled_Fraj_CV_Light_Current_and_Networking.pdf`,
+    url: `${FILES_URL}/1798817617510-aqu9yv-Yahya_Khaled_Fraj_CV_Light_Current_and_Networking.pdf`,
   },
   {
     labelEn: "AI Applications",

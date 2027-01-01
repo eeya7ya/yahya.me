@@ -89,9 +89,10 @@ async function updateContent(sql: NonNullable<ReturnType<typeof getSql>>): Promi
 
     // The storage area
     sql`UPDATE "projects" SET
-      "title_ar" = replace("title_ar", 'كبرا', 'كبرى'),
-      "desc_en" = 'Completed the design stage of the CCTV and access control systems for a new storage and office facility, covering a storage area of 35,000 m² per floor.',
-      "desc_ar" = 'إنجاز مرحلة التصميم لأنظمة المراقبة بالكاميرات (CCTV) والتحكم في الدخول (Access Control) لمنشأة تخزين ومكاتب جديدة، تغطي مساحة تخزين تبلغ 35,000 م² لكل طابق.',
+      "title_en" = 'New storage area for an airline',
+      "title_ar" = 'منطقة تخزين جديدة لشركة طيران',
+      "desc_en" = 'Completed the design stage of the CCTV and access control systems for an airline''s new storage facility, covering a storage area of 35,000 m² per floor.',
+      "desc_ar" = 'إنجاز مرحلة التصميم لأنظمة المراقبة بالكاميرات (CCTV) والتحكم في الدخول (Access Control) لمنشأة تخزين جديدة تابعة لشركة طيران، تغطي مساحة تخزين تبلغ 35,000 م² لكل طابق.',
       "media" = regexp_replace("media", '1780338090401-0j4r36-[A-Za-z_]+[.]pdf', '1798816572885-q6wl5f-Storage_area_CCTV_and_access_control.pdf')
       WHERE "id" = 13 AND "title_en" LIKE 'New storage area%'`,
   ]);
