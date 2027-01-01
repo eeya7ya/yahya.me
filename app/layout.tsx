@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { cookies, headers } from "next/headers";
 import JsonLd from "@/components/JsonLd";
+import { updateContentOnce } from "@/lib/content-update";
 import { loadContent } from "@/lib/settings";
 import { langFromPath } from "@/lib/i18n";
 import { SITE_URL } from "@/lib/seo";
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
     template: "%s — Yahya Khaled",
   },
   description:
-    "Yahya Khaled (يحيى خالد) — Power System Protection and Studies Engineer. Interactive CV covering his roadmap, achievements, and projects across protection systems, networking, and ELV & home automation.",
+    "Yahya Khaled (يحيى خالد) — Power System Protection and Studies Engineer. Interactive CV: protection design and coordination, arc-flash and power system studies, with light current, networking and AI applications.",
   applicationName: "Yahya Khaled",
   authors: [{ name: "Yahya Khaled", url: SITE_URL }],
   creator: "Yahya Khaled",
@@ -31,6 +32,9 @@ export const metadata: Metadata = {
     "Power System Protection and Studies Engineer",
     "Electrical Power Engineer",
     "Protection Systems",
+    "Protection Coordination",
+    "Power System Studies",
+    "Arc Flash Study",
     "Networking",
     "ELV",
     "Home Automation",
@@ -69,6 +73,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 
   const look = parseLook((await cookies()).get(LOOK_COOKIE)?.value);
 
+  await updateContentOnce(hdrs.get("host"));
   const content = await loadContent();
   const sameAs = [content.contact.github, content.contact.linkedin, content.contact.website]
     .filter((v): v is string => Boolean(v && v.trim()));
@@ -93,7 +98,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         familyName: "Khaled",
         jobTitle: "Power System Protection and Studies Engineer",
         description:
-          "Yahya Khaled is a Power System Protection and Studies Engineer working across protection systems, networking, and ELV & home automation.",
+          "Yahya Khaled is a Power System Protection and Studies Engineer: protection design and coordination, arc-flash and power system studies, with light current, networking and AI applications.",
         url: SITE_URL,
         image: `${SITE_URL}/profile.png`,
         email,
@@ -105,6 +110,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           "Power System Protection",
           "Electrical Power Engineering",
           "Protection Systems",
+          "Protection Coordination",
+          "Power System Studies",
+          "Arc Flash Studies",
           "Networking",
           "ELV Systems",
           "Home Automation",

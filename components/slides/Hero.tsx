@@ -21,7 +21,8 @@ export default function Hero({ lang, t, content, onNext }: Props) {
   const greeting = lang === "ar" ? h.greetingAr : h.greetingEn;
   const name = lang === "ar" ? h.nameAr : h.nameEn;
   const role = lang === "ar" ? h.roleAr : h.roleEn;
-  const tagline = lang === "ar" ? h.taglineAr : h.taglineEn;
+  // What he mainly does, and after a bar what comes second.
+  const [tagline, second] = (lang === "ar" ? h.taglineAr : h.taglineEn).split("|").map((s) => s.trim());
   const cta = lang === "ar" ? h.ctaAr : h.ctaEn;
   const site = dict[lang].hero.site;
   void t;
@@ -81,11 +82,21 @@ export default function Hero({ lang, t, content, onNext }: Props) {
           transition={{ delay: 0.7, duration: 0.6 }}
           className="mt-6 md:mt-10 short:mt-6 low:mt-3 flex items-center gap-2"
         >
-          <span aria-hidden className="size-2.5 rounded-full bg-brand-500 ring-4 ring-brand-600/15" />
-          <span className="rounded-full border border-brand-300/60 bg-surface/60 backdrop-blur px-3 py-1 md:px-4 md:py-1.5 text-sm sm:text-base md:text-lg font-semibold tracking-wide text-brand-600">
+          <span aria-hidden className="size-2.5 shrink-0 rounded-full bg-brand-500 ring-4 ring-brand-600/15" />
+          <span className="rounded-full border border-brand-300/60 bg-surface/60 backdrop-blur px-3 py-1 md:px-4 md:py-1.5 text-sm sm:text-base md:text-lg low:text-sm font-semibold tracking-wide text-brand-600">
             {tagline}
           </span>
         </motion.div>
+        {second && (
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.75, duration: 0.5 }}
+            className="mt-2.5 ps-5 text-xs text-ink-soft sm:text-sm md:text-base low:mt-1.5 low:text-xs"
+          >
+            {second}
+          </motion.p>
+        )}
 
         {/* Résumé download dropdown */}
         <motion.div

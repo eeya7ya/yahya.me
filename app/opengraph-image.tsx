@@ -76,7 +76,7 @@ export default async function OpengraphImage() {
               fontWeight: 600,
             }}
           >
-            Protection Systems · Networking · ELV &amp; Home Automation
+            Protection Design and Coordination · Power System Studies
           </span>
         </div>
       </div>

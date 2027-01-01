@@ -35,7 +35,7 @@ function copyFor(route: Route, lang: Lang): Copy {
   const t = dict[lang];
   switch (route) {
     case "home":
-      return { title: `${t.hero.name} — ${t.hero.role}`, description: t.hero.tagline };
+      return { title: `${t.hero.name} — ${t.hero.role}`, description: t.hero.tagline.replace(/\s*\|\s*/, ". ") };
     case "about":
       return { title: t.about.title, description: t.about.body.slice(0, 160) };
     case "roadmap":

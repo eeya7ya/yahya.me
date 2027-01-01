@@ -21,6 +21,11 @@ export function getDb() {
   return connect()?.db ?? null;
 }
 
+/** For several statements in one transaction: `sql.transaction([...])`. */
+export function getSql() {
+  return connect()?.sql ?? null;
+}
+
 // Idempotent runtime migration. Runs on first DB use per cold start, so a new
 // Neon database "just works" without a manual `db:push`.
 //
