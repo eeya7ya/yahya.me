@@ -24,12 +24,12 @@ export default function Projects({
 
   return (
     <div className="absolute inset-0 overflow-y-auto overflow-x-hidden no-scrollbar">
-      <div className="flex min-h-full flex-col pt-20 pb-16 md:pb-8 short:pt-10 short:pb-5">
+      <div className="flex min-h-full flex-col pt-[clamp(4rem,9.4svh,5rem)] pb-11 md:pt-20 md:pb-8 short:pt-10 short:pb-5">
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="px-4 pb-4 md:pb-8 short:pb-5 text-center"
+          className="px-4 pb-[clamp(0.5rem,2svh,1rem)] md:pb-8 short:pb-5 text-center"
         >
           <span className="text-[11px] tracking-[0.3em] uppercase text-brand-600 font-semibold">{subtitle}</span>
           <h2 className="mt-2 text-3xl sm:text-4xl md:text-5xl short:text-4xl font-bold text-ink">{title}</h2>
@@ -42,7 +42,7 @@ export default function Projects({
         ) : (
           <>
             <FieldPanels fields={byField(items, lang)} lang={lang} page={page} />
-            <div className="mt-5 md:mt-8 short:mt-5 flex justify-center">
+            <div className="mt-[clamp(0.75rem,2svh,1.25rem)] md:mt-8 short:mt-5 flex justify-center">
               <ViewMoreButton href={page} label={dict[lang].ui.viewMore} />
             </div>
           </>

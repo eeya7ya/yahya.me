@@ -12,8 +12,9 @@ import { useSize } from "@/lib/useSize";
 
 /**
  * One picture panel per field of work, side by side. The panel under the mouse
- * opens wide. On a phone, or when there are too many to stand side by side, they
- * lie under each other. One press on any of them leads to its projects.
+ * opens wide, and a click leads to its projects. A finger opens a panel with the
+ * first press and goes to its projects with the second. On a phone, or when there
+ * are too many to stand side by side, they lie under each other.
  */
 
 const NARROWEST = 76; // a closed panel standing
@@ -80,7 +81,9 @@ function Panel({
   // pressed may have moved away before the button is let go, and the browser
   // then reports no click. It was meant all the same.
   const clicked = useRef(false);
+  const finger = useRef(false);
   const press = (e: PointerEvent<HTMLAnchorElement>) => {
+    finger.current = e.pointerType !== "mouse";
     if (e.pointerType !== "mouse" || e.button !== 0) return;
     const { currentTarget: link, clientX, clientY } = e;
     clicked.current = false;
@@ -97,7 +100,7 @@ function Panel({
 
   const size = standing
     ? open ? `0 0 ${openWidth}px` : "1 1 0px"
-    : open ? "1 0 13rem" : "0 0 3.75rem";
+    : open ? "1 0 clamp(8.5rem, 21svh, 13rem)" : "0 0 clamp(2.75rem, 6.7svh, 3.75rem)";
 
   return (
     <Link
@@ -108,8 +111,10 @@ function Panel({
       onPointerEnter={(e) => e.pointerType === "mouse" && onOpen()}
       onFocus={(e) => e.currentTarget.matches(":focus-visible") && onOpen()}
       // Not earlier than the click: the panels would move away under the finger.
-      onClick={() => {
+      onClick={(e) => {
         clicked.current = true;
+        if (finger.current && !open) e.preventDefault();
+        finger.current = false;
         onOpen();
       }}
       onPointerDown={press}
@@ -143,12 +148,19 @@ function Panel({
         <span
           dir="auto"
           className={`font-semibold leading-tight ${
-            standing ? "max-h-full rotate-180 text-lg [writing-mode:vertical-rl]" : "min-w-0 line-clamp-2 text-base"
+            standing ? "max-h-full rotate-180 text-lg [writing-mode:vertical-rl]" : "min-w-0 line-clamp-2 text-[15px] sm:text-base"
           }`}
         >
           {field.name}
         </span>
-        {!standing && <span className="shrink-0 text-sm tabular-nums">{field.items.length}</span>}
+        {!standing && (
+          <span className="flex shrink-0 items-center gap-2.5 text-sm tabular-nums">
+            {field.items.length}
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" className="size-4">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </span>
+        )}
       </span>
 
       {/* Open: the name, how many, and the newest one. */}
