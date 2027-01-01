@@ -1,7 +1,7 @@
 import { parseAchievementMedia } from "./achievements";
 import type { Lang } from "./i18n";
 import { pictures, type MediaItem } from "./media";
-import { byField, countProjects, fieldCover, largestField } from "./projects";
+import { byField, countProjects, fieldCover } from "./projects";
 import type { AchievementRow, ProjectRow, RoadmapRow } from "./schema";
 
 /** One of the ways on from the about page, told by what the site holds now. */
@@ -67,7 +67,7 @@ export function storyDoors(
       line: ar
         ? `${count} في ${countAr(n, "مجال واحد", "مجالين", "مجالات", "مجالاً")}`
         : `${count} in ${n === 1 ? "1 field" : `${n} fields`}`,
-      media: fieldCover(largestField(fields)),
+      media: fieldCover(fields[0]),
       plate: "",
     });
   }

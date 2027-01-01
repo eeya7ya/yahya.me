@@ -4,9 +4,10 @@ import { useRef, useState, type PointerEvent } from "react";
 import Link from "next/link";
 import LinkArrow from "@/components/LinkArrow";
 import MediaImage from "@/components/MediaImage";
+import { PlateRibbon } from "@/components/Plate";
 import type { Lang } from "@/lib/i18n";
 import { pictures } from "@/lib/media";
-import { countProjects, fieldCover, largestField, projectTitle, type Field } from "@/lib/projects";
+import { countProjects, fieldCover, projectTitle, type Field } from "@/lib/projects";
 import { useSize } from "@/lib/useSize";
 
 /**
@@ -19,11 +20,11 @@ const NARROWEST = 76; // a closed panel standing
 const GAP = 10;
 const OPEN_SHARE = 0.5; // of the row
 const OPEN_LEAST = 300;
+const LYING = 768; // max-w-3xl
 
 export default function FieldPanels({ fields, lang, page }: { fields: Field[]; lang: Lang; page: string }) {
   const [row, size] = useSize<HTMLDivElement>();
-  // Open at first: the field with the most projects.
-  const [openId, setOpenId] = useState(() => largestField(fields).id);
+  const [openId, setOpenId] = useState(fields[0].id);
   const width = size?.width ?? 0;
   const closed = fields.length - 1;
   const openWidth = closed ? Math.max(OPEN_LEAST, Math.round(width * OPEN_SHARE)) : width;
@@ -31,8 +32,9 @@ export default function FieldPanels({ fields, lang, page }: { fields: Field[]; l
 
   return (
     <div className="flex flex-1 flex-col px-4 md:px-[4.5rem]">
+      {/* Measured here: the panels are narrower when they lie. */}
+      <div ref={row} />
       <div
-        ref={row}
         className={
           standing
             ? "flex min-h-[18rem] max-h-[36rem] flex-1 gap-2.5"
@@ -49,7 +51,7 @@ export default function FieldPanels({ fields, lang, page }: { fields: Field[]; l
               open={field.id === openId}
               onOpen={() => setOpenId(field.id)}
               standing={standing}
-              openWidth={standing ? openWidth : width}
+              openWidth={standing ? openWidth : Math.min(width, LYING)}
             />
           ))}
       </div>
@@ -125,6 +127,7 @@ function Panel({
           />
         </span>
       )}
+      {!cover && <PlateRibbon className="absolute inset-x-0 top-[12%] h-3/5 w-full" />}
       <span
         className={`absolute inset-0 bg-deep transition-opacity duration-500 ${open ? "opacity-0" : "opacity-80"}`}
       />

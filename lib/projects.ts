@@ -15,15 +15,19 @@ export type Field = {
   items: ProjectRow[];
 };
 
-/** The projects by field, in alphabetical order, those without a field last. */
+/** What he mainly does. It comes first and is open at first. */
+export const MAIN_FIELD = "Power System Protection and Studies";
+
+/** The projects by field: the main one, then by alphabet, those without a field last. */
 export function byField(items: ProjectRow[], lang: Lang): Field[] {
   const groups = new Map<string, ProjectRow[]>();
   for (const row of items) {
     const name = row.field?.trim() ?? "";
     groups.set(name, [...(groups.get(name) ?? []), row]);
   }
+  const place = (name: string) => (name === MAIN_FIELD ? 0 : name ? 1 : 2);
   return [...groups]
-    .sort(([a], [b]) => (a === "" ? 1 : b === "" ? -1 : a.localeCompare(b)))
+    .sort(([a], [b]) => place(a) - place(b) || a.localeCompare(b))
     .map(([name, rows]) => ({
       name: name || (lang === "ar" ? "عام" : "General"),
       id: name.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "") || "general",
@@ -33,11 +37,6 @@ export function byField(items: ProjectRow[], lang: Lang): Field[] {
 
 export function projectTitle(row: ProjectRow, lang: Lang): string {
   return ((lang === "ar" ? row.titleAr || row.titleEn : row.titleEn || row.titleAr) ?? "").trim();
-}
-
-/** The field that is open at first: the one with the most projects. */
-export function largestField(fields: Field[]): Field {
-  return fields.reduce((most, f) => (f.items.length > most.items.length ? f : most));
 }
 
 /** The picture of a field: of its newest project that has one. */

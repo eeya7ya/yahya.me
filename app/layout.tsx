@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { cookies, headers } from "next/headers";
 import JsonLd from "@/components/JsonLd";
-import { updateContentOnce } from "@/lib/content-update";
 import { loadContent } from "@/lib/settings";
 import { langFromPath } from "@/lib/i18n";
 import { SITE_URL } from "@/lib/seo";
@@ -73,7 +72,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 
   const look = parseLook((await cookies()).get(LOOK_COOKIE)?.value);
 
-  await updateContentOnce(hdrs.get("host"));
   const content = await loadContent();
   const sameAs = [content.contact.github, content.contact.linkedin, content.contact.website]
     .filter((v): v is string => Boolean(v && v.trim()));
