@@ -12,14 +12,14 @@ export const dict = {
       greeting: "مرحباً، أنا",
       name: "يحيى خالد",
       role: "مهندس وقاية ودراسات أنظمة القوى الكهربائية",
-      tagline: "حماية أنظمة القوى · الشبكات · الأنظمة منخفضة الجهد وأتمتة المنازل",
+      tagline: "تصميم وتنسيق الوقاية · دراسات أنظمة القوى | وأيضاً: التيار الخفيف والشبكات · تطبيقات الذكاء الاصطناعي",
       site: "eSpark.dev",
       cta: "اعرف المزيد",
     },
     about: {
       title: "عنّي",
       body:
-        "مهندس وقاية ودراسات أنظمة القوى الكهربائية، متخصص في تنسيق الريليهات ودراسات تيار القصر وتقييم مخاطر القوس الكهربائي، مع خبرة عملية في تصميم أنظمة الجهد المنخفض وELV على AutoCAD وRevit. تركيزي مرتّب: أنظمة الحماية أولاً، ثم الشبكات، ثم الأنظمة منخفضة الجهد وأتمتة المنازل. ومن خلال eSpark أقدّم هندسة دقيقة قائمة على المعايير تحوّل المتطلبات المعقّدة إلى أنظمة كهربائية آمنة وانتقائية وموثوقة.",
+        "مهندس وقاية ودراسات أنظمة القوى الكهربائية، لديه خبرة في تصميم أنظمة الوقاية وحساب ضبط أجهزة الوقاية الذكية (IED) وتنسيق الوقاية، مع فهم قوي للمحطات الرقمية وفق IEC 61850. يُجري دراسات سريان الأحمال وتيارات القصر والانتقائية وبدء تشغيل المحركات والتوافقيات، وتقييم مخاطر الوميض القوسي، من جمع البيانات ونمذجة الشبكة حتى إصدار التقرير. ويُعدّ المواصفات الفنية ويراجع مستندات الموردين، مع معرفة عملية ببرامج DIGSI 5 وPCM600 وEasergy Pro وSEL AcSELerator QuickSet. مهارات مساندة: أنظمة التيار الخفيف والشبكات وتطبيقات الذكاء الاصطناعي.",
       values: ["دقة", "تصميم", "أثر"],
     },
     roadmap: { title: "خارطة الطريق", subtitle: "المحطات الكبرى في رحلتي" },
@@ -40,15 +40,15 @@ export const dict = {
     hero: {
       greeting: "Hello, I'm",
       name: "Yahya Khaled",
-      role: "Power System Protection and Study Engineer",
-      tagline: "Protection Systems · Networking · ELV & Home Automation",
+      role: "Power System Protection and Studies Engineer",
+      tagline: "Protection Design and Coordination · Power System Studies | Also: Light Current and Networking · AI Applications",
       site: "eSpark.dev",
       cta: "Learn more",
     },
     about: {
       title: "About",
       body:
-        "Power system protection engineer specializing in relay coordination, short-circuit studies, and arc-flash assessments, with hands-on LV/ELV system design in AutoCAD & Revit. My focus runs in order — protection systems first, then networking, then ELV & home automation. Through eSpark I deliver precise, standards-driven engineering that turns complex requirements into safe, selective, and reliable electrical systems.",
+        "Power system protection and studies engineer, experienced in protection design, IED setting calculation and protection coordination, with a strong understanding of IEC 61850 digital substations. Performs load flow, short-circuit, selectivity, motor starting and harmonic studies, and arc-flash risk assessments, from data collection and network modelling to the issued report. Prepares technical specifications and reviews vendor submittals, with working knowledge of DIGSI 5, PCM600, Easergy Pro and SEL AcSELerator QuickSet. Supporting skills: light current systems, networking and AI applications.",
       values: ["Precision", "Design", "Impact"],
     },
     roadmap: { title: "Roadmap", subtitle: "Milestones along the journey" },

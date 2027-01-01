@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { cookies, headers } from "next/headers";
 import JsonLd from "@/components/JsonLd";
+import { updateContentOnce } from "@/lib/content-update";
 import { loadContent } from "@/lib/settings";
 import { langFromPath } from "@/lib/i18n";
 import { SITE_URL } from "@/lib/seo";
@@ -10,11 +11,11 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Yahya Khaled — Power System Protection and Study Engineer",
+    default: "Yahya Khaled — Power System Protection and Studies Engineer",
     template: "%s — Yahya Khaled",
   },
   description:
-    "Yahya Khaled (يحيى خالد) — Power System Protection and Study Engineer. Interactive CV covering his roadmap, achievements, and projects across protection systems, networking, and ELV & home automation.",
+    "Yahya Khaled (يحيى خالد) — Power System Protection and Studies Engineer. Interactive CV: protection design and coordination, arc-flash and power system studies, with light current, networking and AI applications.",
   applicationName: "Yahya Khaled",
   authors: [{ name: "Yahya Khaled", url: SITE_URL }],
   creator: "Yahya Khaled",
@@ -28,9 +29,12 @@ export const metadata: Metadata = {
     "Yahya Khaled engineer",
     "يحيى خالد",
     "Yahya Khaled Electrical Engineer",
-    "Power System Protection and Study Engineer",
+    "Power System Protection and Studies Engineer",
     "Electrical Power Engineer",
     "Protection Systems",
+    "Protection Coordination",
+    "Power System Studies",
+    "Arc Flash Study",
     "Networking",
     "ELV",
     "Home Automation",
@@ -44,13 +48,13 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "Yahya Khaled",
     url: SITE_URL,
-    title: "Yahya Khaled — Power System Protection and Study Engineer",
+    title: "Yahya Khaled — Power System Protection and Studies Engineer",
     description:
       "Interactive CV — roadmap, achievements, and journey of Yahya Khaled.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Yahya Khaled — Power System Protection and Study Engineer",
+    title: "Yahya Khaled — Power System Protection and Studies Engineer",
     description:
       "Interactive CV — roadmap, achievements, and journey of Yahya Khaled.",
   },
@@ -69,6 +73,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 
   const look = parseLook((await cookies()).get(LOOK_COOKIE)?.value);
 
+  await updateContentOnce(hdrs.get("host"));
   const content = await loadContent();
   const sameAs = [content.contact.github, content.contact.linkedin, content.contact.website]
     .filter((v): v is string => Boolean(v && v.trim()));
@@ -91,9 +96,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         alternateName: ["يحيى خالد", "Yahya Khaled Engineer"],
         givenName: "Yahya",
         familyName: "Khaled",
-        jobTitle: "Power System Protection and Study Engineer",
+        jobTitle: "Power System Protection and Studies Engineer",
         description:
-          "Yahya Khaled is a Power System Protection and Study Engineer working across protection systems, networking, and ELV & home automation.",
+          "Yahya Khaled is a Power System Protection and Studies Engineer: protection design and coordination, arc-flash and power system studies, with light current, networking and AI applications.",
         url: SITE_URL,
         image: `${SITE_URL}/profile.png`,
         email,
@@ -105,6 +110,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           "Power System Protection",
           "Electrical Power Engineering",
           "Protection Systems",
+          "Protection Coordination",
+          "Power System Studies",
+          "Arc Flash Studies",
           "Networking",
           "ELV Systems",
           "Home Automation",
@@ -126,7 +134,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         "@type": "ProfilePage",
         "@id": `${SITE_URL}/#profilepage`,
         url: SITE_URL,
-        name: "Yahya Khaled — Power System Protection and Study Engineer",
+        name: "Yahya Khaled — Power System Protection and Studies Engineer",
         isPartOf: { "@id": websiteId },
         about: { "@id": personId },
         mainEntity: { "@id": personId },

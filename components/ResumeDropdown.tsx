@@ -2,7 +2,7 @@
 
 // Dropdown of downloadable résumés, used on the home (Hero) and About slides.
 // The list and its order come from `lib/resumes` — protection first, then
-// networking, then ELV & home automation.
+// light current and networking, then AI applications.
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
@@ -104,7 +104,7 @@ export default function ResumeDropdown({ lang, resumes, variant = "solid", class
             animate={reduce ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
             exit={reduce ? { opacity: 0 } : { opacity: 0, y: -6, scale: 0.98 }}
             transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-            className={`absolute start-0 z-30 min-w-[15rem] overflow-hidden rounded-2xl border border-brand-300/60 bg-surface/95 backdrop-blur shadow-[0_24px_50px_-24px_var(--glow)] ${
+            className={`absolute start-0 z-30 w-max min-w-[15rem] max-w-[calc(100vw-3rem)] overflow-hidden rounded-2xl border border-brand-300/60 bg-surface/95 backdrop-blur shadow-[0_24px_50px_-24px_var(--glow)] ${
               above ? "bottom-full mb-2" : "mt-2"
             }`}
           >
