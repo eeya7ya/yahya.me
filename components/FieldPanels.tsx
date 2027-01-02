@@ -4,26 +4,28 @@ import { useRef, useState, type PointerEvent } from "react";
 import Link from "next/link";
 import LinkArrow from "@/components/LinkArrow";
 import MediaImage from "@/components/MediaImage";
+import { PlateRibbon } from "@/components/Plate";
 import type { Lang } from "@/lib/i18n";
 import { pictures } from "@/lib/media";
-import { countProjects, fieldCover, largestField, projectTitle, type Field } from "@/lib/projects";
+import { countProjects, fieldCover, projectTitle, type Field } from "@/lib/projects";
 import { useSize } from "@/lib/useSize";
 
 /**
  * One picture panel per field of work, side by side. The panel under the mouse
- * opens wide. On a phone, or when there are too many to stand side by side, they
- * lie under each other. One press on any of them leads to its projects.
+ * opens wide, and a click leads to its projects. A finger opens a panel with the
+ * first press and goes to its projects with the second. On a phone, or when there
+ * are too many to stand side by side, they lie under each other.
  */
 
 const NARROWEST = 76; // a closed panel standing
 const GAP = 10;
 const OPEN_SHARE = 0.5; // of the row
 const OPEN_LEAST = 300;
+const LYING = 768; // max-w-3xl
 
 export default function FieldPanels({ fields, lang, page }: { fields: Field[]; lang: Lang; page: string }) {
   const [row, size] = useSize<HTMLDivElement>();
-  // Open at first: the field with the most projects.
-  const [openId, setOpenId] = useState(() => largestField(fields).id);
+  const [openId, setOpenId] = useState(fields[0].id);
   const width = size?.width ?? 0;
   const closed = fields.length - 1;
   const openWidth = closed ? Math.max(OPEN_LEAST, Math.round(width * OPEN_SHARE)) : width;
@@ -31,8 +33,9 @@ export default function FieldPanels({ fields, lang, page }: { fields: Field[]; l
 
   return (
     <div className="flex flex-1 flex-col px-4 md:px-[4.5rem]">
+      {/* Measured here: the panels are narrower when they lie. */}
+      <div ref={row} />
       <div
-        ref={row}
         className={
           standing
             ? "flex min-h-[18rem] max-h-[36rem] flex-1 gap-2.5"
@@ -49,7 +52,7 @@ export default function FieldPanels({ fields, lang, page }: { fields: Field[]; l
               open={field.id === openId}
               onOpen={() => setOpenId(field.id)}
               standing={standing}
-              openWidth={standing ? openWidth : width}
+              openWidth={standing ? openWidth : Math.min(width, LYING)}
             />
           ))}
       </div>
@@ -78,7 +81,9 @@ function Panel({
   // pressed may have moved away before the button is let go, and the browser
   // then reports no click. It was meant all the same.
   const clicked = useRef(false);
+  const finger = useRef(false);
   const press = (e: PointerEvent<HTMLAnchorElement>) => {
+    finger.current = e.pointerType !== "mouse";
     if (e.pointerType !== "mouse" || e.button !== 0) return;
     const { currentTarget: link, clientX, clientY } = e;
     clicked.current = false;
@@ -95,7 +100,7 @@ function Panel({
 
   const size = standing
     ? open ? `0 0 ${openWidth}px` : "1 1 0px"
-    : open ? "1 0 13rem" : "0 0 3.75rem";
+    : open ? "1 0 clamp(8.5rem, 21svh, 13rem)" : "0 0 clamp(2.75rem, 6.7svh, 3.75rem)";
 
   return (
     <Link
@@ -106,8 +111,10 @@ function Panel({
       onPointerEnter={(e) => e.pointerType === "mouse" && onOpen()}
       onFocus={(e) => e.currentTarget.matches(":focus-visible") && onOpen()}
       // Not earlier than the click: the panels would move away under the finger.
-      onClick={() => {
+      onClick={(e) => {
         clicked.current = true;
+        if (finger.current && !open) e.preventDefault();
+        finger.current = false;
         onOpen();
       }}
       onPointerDown={press}
@@ -125,6 +132,7 @@ function Panel({
           />
         </span>
       )}
+      {!cover && <PlateRibbon className="absolute inset-x-0 top-[12%] h-3/5 w-full" />}
       <span
         className={`absolute inset-0 bg-deep transition-opacity duration-500 ${open ? "opacity-0" : "opacity-80"}`}
       />
@@ -140,12 +148,19 @@ function Panel({
         <span
           dir="auto"
           className={`font-semibold leading-tight ${
-            standing ? "max-h-full rotate-180 text-lg [writing-mode:vertical-rl]" : "min-w-0 line-clamp-2 text-base"
+            standing ? "max-h-full rotate-180 text-lg [writing-mode:vertical-rl]" : "min-w-0 line-clamp-2 text-[15px] sm:text-base"
           }`}
         >
           {field.name}
         </span>
-        {!standing && <span className="shrink-0 text-sm tabular-nums">{field.items.length}</span>}
+        {!standing && (
+          <span className="flex shrink-0 items-center gap-2.5 text-sm tabular-nums">
+            {field.items.length}
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" className="size-4">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </span>
+        )}
       </span>
 
       {/* Open: the name, how many, and the newest one. */}

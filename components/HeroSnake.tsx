@@ -13,8 +13,8 @@ const h = (x: number, y: number): Point => ({ x, y, heading: "h" });
 const SHAPES = [
   { box: "0 0 1600 900", show: "hidden md:landscape:block", widest: 190, ...snake([h(-120, 862), h(640, 826), h(1250, 185), h(1760, 245)], 10, 170) },
   { box: "0 0 768 1024", show: "hidden md:portrait:block", widest: 130, ...snake([h(-60, 960), h(300, 910), h(650, 330), h(840, 350)], 10, 110) },
-  // On a phone he stands under the text.
-  { box: "0 0 390 844", show: "md:hidden", widest: 90, ...snake([h(-40, 742), h(90, 700), h(300, 470), h(440, 520)], 14, 78) },
+  // On a phone he stands under the text, and the snake stays below it too.
+  { box: "0 0 390 844", show: "md:hidden", widest: 90, top: true, ...snake([h(-40, 742), h(90, 700), h(300, 470), h(440, 520)], 14, 78) },
 ];
 
 export default function HeroSnake() {
@@ -26,7 +26,7 @@ export default function HeroSnake() {
     <div aria-hidden className="pointer-events-none absolute inset-0 z-0 overflow-hidden rtl:-scale-x-100">
       <motion.div className="absolute inset-y-0 -inset-x-4" style={{ x: shift }}>
         {SHAPES.map((s, i) => (
-          <svg key={i} className={`size-full ${s.show}`} viewBox={s.box} preserveAspectRatio="xMidYMid slice">
+          <svg key={i} className={`size-full ${s.show}`} viewBox={s.box} preserveAspectRatio={"top" in s ? "xMidYMin slice" : "xMidYMid slice"}>
             <defs>
               <linearGradient id={`${id}-${i}`}>
                 <stop stopColor="var(--color-snake-1)" />

@@ -1,4 +1,5 @@
 import { asc } from "drizzle-orm";
+import { updateContentOnce } from "./content-update";
 import { getDb } from "./db";
 import { roadmap, achievements, projects, type RoadmapRow, type AchievementRow, type ProjectRow } from "./schema";
 import { seedRoadmap, seedAchievements, seedProjects } from "./seed-data";
@@ -28,6 +29,7 @@ export async function loadAchievements(): Promise<AchievementRow[]> {
 export async function loadProjects(): Promise<ProjectRow[]> {
   const db = getDb();
   if (!db) return seedProjects;
+  await updateContentOnce();
   try {
     const rows = await db.select().from(projects).orderBy(asc(projects.sortOrder));
     return rows;

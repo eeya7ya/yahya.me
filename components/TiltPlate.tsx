@@ -17,6 +17,7 @@ export default function TiltPlate({
   shape,
   ribbon = false,
   label,
+  fade = true,
   onClick,
 }: {
   media: MediaItem | undefined;
@@ -29,6 +30,8 @@ export default function TiltPlate({
   ribbon?: boolean;
   /** What a click does. */
   label?: string;
+  /** Appear slowly. Without it, what holds the plate does that. */
+  fade?: boolean;
   onClick?: () => void;
 }) {
   const mouse = useMouseTilt();
@@ -44,7 +47,7 @@ export default function TiltPlate({
       <div className="relative isolate mx-auto w-fit [perspective:2200px] [perspective-origin:-40%_35%] rtl:[perspective-origin:140%_35%]">
       {ribbon && <RibbonRound half="behind" />}
       <motion.div
-        initial={{ opacity: 0 }}
+        initial={fade && { opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.35 }}
         style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
